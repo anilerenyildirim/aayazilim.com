@@ -1,0 +1,51 @@
+sira: 7
+yol: { tr: interaktif-proje-tanitimi, en: interactive-project-presentation }
+ad: { tr: "İnteraktif Proje Tanıtımı", en: "Interactive Project Presentation" }
+kapsamOzet: { tr: "İnşaat firmaları için daire seçici, 360° gezi", en: "Apartment selectors and 360° tours for construction companies" }
+seoBaslik: { tr: "İnşaat Projeleri için Daire Seçici ve 360° Gezi", en: "Apartment Selector and 360° Tour for Construction Projects" }
+aciklama:
+  tr: "İnşaat firmaları için daire seçici ve 360° gezi ile interaktif proje tanıtım sitesi."
+  en: "Interactive project websites for construction companies, with an apartment selector and 360° tours."
+giris:
+  tr: "İnşaat firmalarının projelerini internette tanıtması için, alıcının bina üzerinden daire seçip bilgilerini görebildiği interaktif tanıtım sayfaları hazırlıyoruz."
+  en: "We build interactive presentation pages for construction companies, where buyers can pick an apartment on the building and see its details."
+kimIcin:
+  tr: "Satıştaki konut projelerini alıcıya internetten anlaşılır şekilde göstermek isteyen inşaat ve gayrimenkul firmaları için."
+  en: "For construction and real estate companies that want to show their residential projects to buyers clearly online."
+kapsam:
+  tr:
+    - "Bina görseli üzerinden daire seçici"
+    - "Daire bilgileri: kat, oda sayısı, metrekare, durum"
+    - "360° gezi entegrasyonu (görseller firmadan)"
+    - "Proje tanıtım sayfası ve iletişim formu"
+  en:
+    - "Apartment selector on the building image"
+    - "Apartment details: floor, rooms, area, availability"
+    - "360° tour integration (imagery supplied by the company)"
+    - "Project presentation page and contact form"
+surec:
+  tr:
+    - "Projenizi, görsellerinizi ve daire bilgilerinizi konuşuruz."
+    - "Kapsamı çıkarır, teklif veririz."
+    - "Tanıtım sayfasının tasarımını onayınıza sunarız."
+    - "Daire seçiciyi ve sayfayı geliştiririz."
+    - "Yayına alır, satış durumu değiştikçe güncelleriz."
+  en:
+    - "We talk about your project, imagery and apartment data."
+    - "We define the scope and send a quote."
+    - "We send the presentation page design for your approval."
+    - "We build the apartment selector and the page."
+    - "We launch it and update it as sales progress."
+sss:
+  - soru: { tr: "Görselleri ve 360° çekimleri siz mi hazırlıyorsunuz?", en: "Do you produce the renders and 360° imagery?" }
+    cevap:
+      tr: "Hayır. Görselleri ve 360° çekimleri firmanızdan alıyoruz, biz bunları interaktif sayfada bir araya getiriyoruz."
+      en: "No. We get the renders and 360° imagery from your company and bring them together on the interactive page."
+  - soru: { tr: "Satılan daireleri işaretleyebilir miyim?", en: "Can I mark apartments as sold?" }
+    cevap:
+      tr: "Evet. Daire durumları güncellenebilir şekilde kurulur."
+      en: "Yes. Apartment availability is set up to be updatable."
+  - soru: { tr: "Örnek bir çalışma görebilir miyim?", en: "Can I see an example?" }
+    cevap:
+      tr: "Akıntı 20 adlı konsept çalışmamızı inceleyebilirsiniz. Bu çalışma gerçek bir inşaat projesi değil, bir demodur."
+      en: "You can look at our concept work Akıntı 20. It is a demo, not a real construction project."

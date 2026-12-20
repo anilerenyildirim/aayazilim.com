@@ -1,0 +1,29 @@
+ad: "Sistem Simit / Pide ve Lahmacun Fırını"
+slug: sistem-simit
+sira: 13
+musteri: { tr: "Sistem Simit / Pide ve Lahmacun Fırını", en: "Sistem Simit / Pide ve Lahmacun Fırını" }
+kategoriler: [qr-menu]
+sektor: { tr: "Fırın", en: "Bakery" }
+durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+oneCikan: false
+url: "TEYİT: canlı adres (https://...)"
+ozet:
+  tr: "Bir fırın için QR menü."
+  en: "A QR menu for a bakery."
+ihtiyac: "TEYİT: müşterinin bu projeden önceki ihtiyacı (1-2 cümle)"
+yapilanlar:
+  tr:
+    - "QR menü"
+  en:
+    - "QR menu"
+logoIzni: false
+hizmetler: [dijital-menu-ve-nfc]
+kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+kapakAlt: { tr: "Sistem Simit / Pide ve Lahmacun Fırını ana ekranı", en: "Sistem Simit / Pide ve Lahmacun Fırını main screen" }
+ekranlar:
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+    tur: masaustu
+    alt: { tr: "Sistem Simit / Pide ve Lahmacun Fırını masaüstü ekranı", en: "Sistem Simit / Pide ve Lahmacun Fırını desktop screen" }
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    tur: mobil
+    alt: { tr: "Sistem Simit / Pide ve Lahmacun Fırını mobil ekranı", en: "Sistem Simit / Pide ve Lahmacun Fırını mobile screen" }

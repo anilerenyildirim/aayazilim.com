@@ -1,0 +1,59 @@
+sira: 3
+yol: { tr: ozel-yazilim-gelistirme, en: custom-software-development }
+ad: { tr: "Özel Yazılım Geliştirme", en: "Custom Software Development" }
+kapsamOzet: { tr: "Yönetim paneli, CRM, iş takibi, WhatsApp entegrasyonu", en: "Admin panels, CRM, job tracking, WhatsApp integration" }
+seoBaslik: { tr: "Özel Yazılım: Yönetim Paneli, CRM, İş Takibi", en: "Custom Software: Admin Panels, CRM, Job Tracking" }
+aciklama:
+  tr: "İşletmenizin kendi iş akışına göre yönetim paneli, müşteri takibi (CRM), iş takibi ve WhatsApp entegrasyonu geliştiriyoruz."
+  en: "We build admin panels, customer tracking (CRM), job tracking and WhatsApp integrations around your own workflow."
+giris:
+  tr: "Hazır programlar iş akışınıza uymuyorsa, işi sizin yaptığınız gibi yöneten bir yazılım geliştiriyoruz: yönetim paneli, müşteri takibi, iş takibi ve WhatsApp entegrasyonu."
+  en: "If off-the-shelf software doesn't fit the way you work, we build software that manages the work your way: admin panels, customer tracking, job tracking and WhatsApp integration."
+kimIcin:
+  tr: "İşlerini tablolar, kâğıt notlar ve dağınık mesajlarla takip eden işletmeler için. Müşterilerini, işlerini ve ekibini tek ekrandan görmek isteyen firmalar için."
+  en: "For businesses that track work with spreadsheets, paper notes and scattered messages, and for companies that want to see their customers, jobs and team on one screen."
+kapsam:
+  tr:
+    - "İşletmeye özel yönetim paneli"
+    - "Müşteri kaydı ve takibi (CRM)"
+    - "İş, görev ve randevu takibi"
+    - "WhatsApp üzerinden bildirim ve mesaj entegrasyonu"
+    - "Rol bazlı kullanıcı yetkileri"
+    - "Mevcut web sitesiyle bağlantı"
+  en:
+    - "An admin panel built for your business"
+    - "Customer records and tracking (CRM)"
+    - "Job, task and appointment tracking"
+    - "Notification and messaging integration with WhatsApp"
+    - "Role-based user permissions"
+    - "Connection to your existing website"
+surec:
+  tr:
+    - "Bugün işi nasıl yürüttüğünüzü adım adım dinleriz."
+    - "Yazılımın neleri yapacağını yazılı kapsam olarak çıkarır, teklif veririz."
+    - "Ekranların tasarımını hazırlar, onayınıza sunarız."
+    - "Yazılımı parça parça geliştirir, her aşamada size gösteririz."
+    - "Ekibinizle birlikte kullanıma alır, bakım ve geliştirmeye devam ederiz."
+  en:
+    - "We listen, step by step, to how you run the work today."
+    - "We write down what the software will do as a scope document, then send a quote."
+    - "We design the screens and send them for your approval."
+    - "We build the software in parts and show you each stage."
+    - "We roll it out with your team and continue with maintenance and improvements."
+sss:
+  - soru: { tr: "Hazır bir program yerine neden özel yazılım?", en: "Why custom software instead of an off-the-shelf product?" }
+    cevap:
+      tr: "Hazır program işinize uyuyorsa onu kullanmanızı öneririz. Özel yazılım, iş akışınız hazır programlara sığmadığında anlamlıdır."
+      en: "If an off-the-shelf product fits your work, we'll recommend using it. Custom software makes sense when your workflow doesn't fit existing products."
+  - soru: { tr: "WhatsApp entegrasyonu ne işe yarar?", en: "What does WhatsApp integration do?" }
+    cevap:
+      tr: "Müşterilerinize ve ekibinize randevu, iş durumu gibi bilgileri WhatsApp üzerinden iletmenizi sağlar. Kurulumu WhatsApp'ın iş kurallarına göre yapılır."
+      en: "It lets you send information such as appointments and job status to your customers and team over WhatsApp. It is set up according to WhatsApp's business rules."
+  - soru: { tr: "Verilerimiz kimde kalıyor?", en: "Who keeps our data?" }
+    cevap:
+      tr: "Yazılımdaki veriler işletmenize aittir. Verilerin nerede tutulacağını ve nasıl yedekleneceğini kapsamda birlikte belirleriz."
+      en: "The data in the software belongs to your business. We agree on where it is stored and how it is backed up as part of the scope."
+  - soru: { tr: "Yazılım bittikten sonra destek veriyor musunuz?", en: "Do you provide support after delivery?" }
+    cevap:
+      tr: "Evet. Bakım, hata düzeltme ve yeni özellikler için bir çalışma düzeni belirleriz."
+      en: "Yes. We agree on a routine for maintenance, bug fixes and new features."

@@ -1,0 +1,53 @@
+sira: 2
+yol: { tr: e-ticaret-cozumleri, en: e-commerce-solutions }
+ad: { tr: "E-Ticaret Çözümleri", en: "E-Commerce Solutions" }
+kapsamOzet: { tr: "Mağaza, yönetim paneli", en: "Online stores, admin panels" }
+seoBaslik: { tr: "E-Ticaret Sitesi ve Yönetim Paneli", en: "E-Commerce Store and Admin Panel" }
+aciklama:
+  tr: "Ürünlerinizi internetten satacağınız e-ticaret mağazası ve siparişlerinizi yöneteceğiniz yönetim paneli."
+  en: "An online store to sell your products and an admin panel to manage your orders."
+giris:
+  tr: "Ürünlerinizi internetten satmanız için mağaza sitesi ve siparişleri, ürünleri, stoğu yöneteceğiniz bir panel kuruyoruz."
+  en: "We build a store for selling your products online, and a panel for managing orders, products and stock."
+kimIcin:
+  tr: "Ürünlerini internetten satmak isteyen üreticiler, markalar ve mağazalar için. Pazaryerlerinin yanında kendi satış kanalını kurmak isteyen işletmeler için de uygundur."
+  en: "For manufacturers, brands and shops that want to sell online, including businesses that want their own sales channel alongside marketplaces."
+kapsam:
+  tr:
+    - "Ürün listeleme, kategori ve ürün detay sayfaları"
+    - "Sepet ve sipariş akışı"
+    - "Ödeme altyapısı entegrasyonu"
+    - "Sipariş, ürün ve stok yönetim paneli"
+    - "Mobil uyumlu mağaza tasarımı"
+  en:
+    - "Product listing, category and product pages"
+    - "Cart and checkout flow"
+    - "Payment provider integration"
+    - "Admin panel for orders, products and stock"
+    - "Mobile-friendly store design"
+surec:
+  tr:
+    - "Ürünlerinizi, satış şeklinizi ve kullandığınız ödeme altyapısını konuşuruz."
+    - "Mağaza ve panel kapsamını yazılı olarak çıkarır, teklif veririz."
+    - "Mağaza tasarımını hazırlar, onayınıza sunarız."
+    - "Mağazayı ve paneli geliştirir, ürünleri birlikte yükleriz."
+    - "Test siparişleriyle akışı denedikten sonra yayına alırız."
+  en:
+    - "We talk about your products, how you sell and which payment provider you use."
+    - "We write down the store and panel scope, then send a quote."
+    - "We prepare the store design and send it for your approval."
+    - "We build the store and panel, then upload the products together."
+    - "We test the flow with test orders, then launch."
+sss:
+  - soru: { tr: "Hangi ödeme altyapılarıyla çalışıyorsunuz?", en: "Which payment providers do you work with?" }
+    cevap:
+      tr: "Firmanızın anlaşma yaptığı ödeme kuruluşuna göre entegrasyon yapıyoruz. Bunu görüşmede birlikte netleştiriyoruz."
+      en: "We integrate with the payment provider your company has an agreement with. We confirm this together in our first meeting."
+  - soru: { tr: "Ürünleri kim yüklüyor?", en: "Who uploads the products?" }
+    cevap:
+      tr: "Panel sayesinde ürünleri siz yükleyip güncelleyebilirsiniz. İlk yüklemeyi birlikte yapabiliriz."
+      en: "With the panel you can add and update products yourself. We can do the first upload together."
+  - soru: { tr: "Siparişleri nasıl takip ederim?", en: "How do I track orders?" }
+    cevap:
+      tr: "Yönetim panelinden siparişleri, durumlarını ve müşteri bilgilerini görürsünüz."
+      en: "You see orders, their status and customer details in the admin panel."

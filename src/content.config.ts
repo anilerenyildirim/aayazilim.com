@@ -1,0 +1,182 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/** "TEYİT: <ne lazım>" biçimindeki işaret. */
+export const teyit = z.string().regex(/^TEYİT: .+/, 'TEYİT değeri "TEYİT: <ne lazım>" biçiminde olmalı');
+
+const ceviri = z.object({ tr: z.string().min(1), en: z.string().min(1) });
+const ceviriListe = z.object({ tr: z.array(z.string().min(1)), en: z.array(z.string().min(1)) });
+
+export const HIZMET_SLUGLARI = [
+  'web-tasarim-ve-gelistirme',
+  'e-ticaret-cozumleri',
+  'ozel-yazilim-gelistirme',
+  'isletme-yazilimlari',
+  'dijital-menu-ve-nfc',
+  'seo-ve-google-isletme-profili',
+  'interaktif-proje-tanitimi',
+] as const;
+
+export const KATEGORILER = ['ozel-yazilim', 'web', 'e-ticaret', 'qr-menu', 'urunumuz', 'interaktif'] as const;
+export const DURUMLAR = ['yayinda', 'gelistiriliyor', 'demo'] as const;
+
+const hizmetler = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/hizmetler' }),
+  schema: z.object({
+    sira: z.number().int(),
+    yol: z.object({ tr: z.enum(HIZMET_SLUGLARI), en: z.string().regex(/^[a-z0-9-]+$/) }),
+    ad: ceviri,
+    kapsamOzet: ceviri,
+    seoBaslik: ceviri,
+    aciklama: ceviri,
+    giris: ceviri,
+    kimIcin: ceviri,
+    kapsam: ceviriListe,
+    surec: ceviriListe,
+    sss: z.array(z.object({ soru: ceviri, cevap: ceviri })).min(3).max(5),
+  }),
+});
+
+const projeler = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/projeler' }),
+  schema: ({ image }) =>
+    z.object({
+      ad: z.string().min(1),
+      slug: z.string().regex(/^[a-z0-9-]+$/),
+      sira: z.number().int(),
+      musteri: z.union([ceviri, teyit]),
+      kategoriler: z.array(z.enum(KATEGORILER)).min(1),
+      sektor: ceviri,
+      durum: z.union([z.enum(DURUMLAR), teyit]),
+      oneCikan: z.boolean(),
+      url: z.union([z.url(), teyit]).optional(),
+      ozet: ceviri,
+      ihtiyac: z.union([ceviri, teyit]),
+      yapilanlar: ceviriListe,
+      kapak: image(),
+      kapakAlt: ceviri,
+      ekranlar: z.array(
+        z.object({
+          gorsel: image(),
+          tur: z.enum(['masaustu', 'mobil']),
+          alt: ceviri,
+        }),
+      ),
+      logoIzni: z.boolean(),
+      logo: image().optional(),
+      hizmetler: z.array(z.enum(HIZMET_SLUGLARI)),
+      not: z.string().optional(),
+    }),
+});
+
+const yasal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/yasal' }),
+  schema: z.object({
+    baslik: z.string(),
+    aciklama: z.string(),
+    guncelleme: z.string(),
+  }),
+});
+
+const firma = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/firma' }),
+  schema: z.object({
+    marka: z.literal('A&A Yazılım'),
+    unvan: z.string(),
+    sahibi: z.string(),
+    adres: z.string(),
+    vergiDairesi: z.string(),
+    vergiNo: z.string(),
+    eposta: z.email(),
+    telefon: z.string(),
+    whatsapp: z.string(),
+    sosyal: z.array(z.object({ ad: z.string(), url: z.url() })),
+    kurucular: z.array(z.object({ ad: z.string(), rol: ceviri })),
+  }),
+});
+
+// Arayüz ve sayfa metinleri. Şema, iki dilde de aynı anahtar yapısını zorlar.
+const s = z.string().min(1);
+const seo = { seoBaslik: s, seoAciklama: s.max(170) };
+const baslikAciklama = z.object({ baslik: s, aciklama: s });
+
+const metinler = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/metinler' }),
+  schema: z.strictObject({
+    genel: z.strictObject({
+      siteAdi: z.literal('A&A Yazılım'),
+      dilKodu: s,
+      digerDil: s,
+      digerDilKisa: s,
+      digerDilEtiket: s,
+      icerigeGec: s,
+      anaSayfa: s,
+      menuAc: s,
+      menuEtiket: s,
+      menu: z.strictObject({ hizmetler: s, projeler: s, hakkimizda: s, iletisim: s }),
+      teklifAl: s,
+      whatsapp: s,
+      yeniSekme: s,
+      yerTutucu: s,
+      durum: z.record(z.enum(DURUMLAR), s),
+      kategoriler: z.record(z.enum(KATEGORILER), s),
+      footer: z.strictObject({
+        aciklama: s, sayfalar: s, iletisim: s, kunye: s, unvan: s, adres: s, vergi: s,
+        eposta: s, telefon: s, kvkk: s, gizlilik: s, telif: s,
+      }),
+    }),
+    anasayfa: z.strictObject({
+      ...seo,
+      acilis: z.strictObject({ baslik: s, aciklama: s, ikincil: s }),
+      oneCikan: z.strictObject({ baslik: s, aciklama: s, incele: s, tumu: s }),
+      hizmetler: baslikAciklama,
+      urunler: z.strictObject({ baslik: s, aciklama: s, incele: s }),
+      surec: z.strictObject({ baslik: s, adimlar: z.array(baslikAciklama).length(6) }),
+      logolar: z.strictObject({ baslik: s }),
+      kapanis: z.strictObject({ baslik: s }),
+    }),
+    hizmetlerSayfasi: z.strictObject({
+      ...seo,
+      baslik: s,
+      aciklama: s,
+      detay: z.strictObject({
+        kimIcin: s, kapsam: s, surec: s, projeler: s, sss: s, digerHizmetler: s, cagriBaslik: s, cagriAciklama: s,
+      }),
+    }),
+    projelerSayfasi: z.strictObject({
+      ...seo,
+      baslik: s,
+      aciklama: s,
+      filtre: z.strictObject({ etiket: s, tumu: s, sonuc: s }),
+      detay: z.strictObject({
+        kunye: s, musteri: s, sektor: s, kapsam: s, durum: s, canliAdres: s, ihtiyac: s, yapilanlar: s,
+        ekranlar: s, ilgiliHizmetler: s, sonraki: s, tumProjeler: s, gelistiriliyorNotu: s, demoNotu: s,
+      }),
+    }),
+    hakkimizda: z.strictObject({
+      ...seo,
+      baslik: s,
+      giris: z.array(s).min(1),
+      kurucularBaslik: s,
+      yontemBaslik: s,
+      yontem: z.array(baslikAciklama).min(1),
+      cagriBaslik: s,
+    }),
+    iletisim: z.strictObject({
+      ...seo,
+      baslik: s,
+      aciklama: s,
+      bilgiBaslik: s,
+      form: z.strictObject({
+        adSoyad: s, eposta: s, telefon: s, firma: s, hizmet: s, hizmetSecin: s, hizmetDiger: s, mesaj: s,
+        mesajIpucu: s, zorunlu: s, istegeBagli: s, gonder: s, gonderiliyor: s, aydinlatma: s, aydinlatmaLink: s,
+        basariliBaslik: s, basariliAciklama: s, hataOzet: s, sunucuHata: s, hizSiniri: s, dogrulamaHata: s, jsYok: s,
+        hatalar: z.strictObject({ adSoyad: s, eposta: s, telefon: s, firma: s, hizmet: s, mesaj: s }),
+      }),
+    }),
+    s404: z.strictObject({ ...seo, baslik: s, aciklama: s, projeler: s, iletisim: s }),
+  }),
+});
+
+export const collections = { hizmetler, projeler, yasal, firma, metinler };

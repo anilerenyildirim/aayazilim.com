@@ -1,0 +1,51 @@
+sira: 4
+yol: { tr: isletme-yazilimlari, en: business-software }
+ad: { tr: "İşletme Yazılımları (SaaS)", en: "Business Software (SaaS)" }
+kapsamOzet: { tr: "Randevu/rezervasyon, restoran POS", en: "Appointments and bookings, restaurant POS" }
+seoBaslik: { tr: "Randevu ve Restoran POS Yazılımı", en: "Appointment and Restaurant POS Software" }
+aciklama:
+  tr: "Kendi geliştirdiğimiz işletme yazılımları: hizmet işletmeleri için randevu ve sıra yönetimi, restoranlar için POS."
+  en: "Business software we build ourselves: appointment and queue management for service businesses, and POS for restaurants."
+giris:
+  tr: "Kendi geliştirdiğimiz ve işletmelerin abonelikle kullandığı yazılımlar: hizmet işletmeleri için randevu ve sıra yönetimi, restoranlar için sipariş ve kasa sistemi."
+  en: "Software we build ourselves and businesses use by subscription: appointment and queue management for service businesses, and an ordering and checkout system for restaurants."
+kimIcin:
+  tr: "Randevuyla çalışan hizmet işletmeleri ve sipariş, mutfak ve kasayı tek sistemde toplamak isteyen restoran ve kafeler için."
+  en: "For service businesses that work by appointment, and restaurants and cafés that want orders, kitchen and checkout in one system."
+kapsam:
+  tr:
+    - "Randevu, sıra ve işletme yönetimi (ORDER)"
+    - "Garson mobil uygulaması, mutfak ekranı, kasa ve QR sipariş (ORDER POS, geliştiriliyor)"
+    - "Kurulum ve ilk ayarlar"
+    - "Kullanım desteği"
+  en:
+    - "Appointment, queue and business management (ORDER)"
+    - "Waiter mobile app, kitchen display, checkout and QR ordering (ORDER POS, in development)"
+    - "Setup and initial configuration"
+    - "Usage support"
+surec:
+  tr:
+    - "İşletmenizin nasıl çalıştığını ve ihtiyaçlarınızı konuşuruz."
+    - "Yazılımın işinize uyup uymadığını birlikte değerlendiririz."
+    - "Hesabınızı açar, hizmetlerinizi ve ayarlarınızı gireriz."
+    - "Ekibinize kullanımı gösteririz."
+    - "Kullanım sırasında destek veririz."
+  en:
+    - "We talk about how your business works and what you need."
+    - "We assess together whether the software fits your work."
+    - "We open your account and enter your services and settings."
+    - "We show your team how to use it."
+    - "We provide support while you use it."
+sss:
+  - soru: { tr: "Yazılımı kendi işletmeme göre uyarlayabilir misiniz?", en: "Can you adapt the software to my business?" }
+    cevap:
+      tr: "Ayarlar işletmeye göre yapılır. Ayarların karşılamadığı ihtiyaçlar için özel yazılım geliştirme seçeneğini konuşabiliriz."
+      en: "Settings are configured for each business. For needs the settings don't cover, we can discuss custom development."
+  - soru: { tr: "ORDER POS kullanıma açık mı?", en: "Is ORDER POS available?" }
+    cevap:
+      tr: "ORDER POS şu anda geliştiriliyor. Kullanıma açıldığında haber almak için bizimle iletişime geçebilirsiniz."
+      en: "ORDER POS is currently in development. Contact us if you'd like to hear when it becomes available."
+  - soru: { tr: "Kurulum için ne gerekiyor?", en: "What is needed for setup?" }
+    cevap:
+      tr: "Hizmet listeniz, çalışma saatleriniz ve kullanıcı bilgileri gibi temel bilgiler. Kurulumu birlikte yapıyoruz."
+      en: "Basic information such as your service list, opening hours and user details. We do the setup together."

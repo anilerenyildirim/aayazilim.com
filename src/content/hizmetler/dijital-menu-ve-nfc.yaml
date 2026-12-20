@@ -1,0 +1,53 @@
+sira: 5
+yol: { tr: dijital-menu-ve-nfc, en: digital-menu-and-nfc }
+ad: { tr: "Dijital Menü ve NFC", en: "Digital Menu and NFC" }
+kapsamOzet: { tr: "QR menü, baskılı menü, şifre korumalı özel baskılı NFC kart", en: "QR menus, printed menus, password-protected custom-printed NFC cards" }
+seoBaslik: { tr: "QR Menü, Baskılı Menü ve NFC Kart", en: "QR Menus, Printed Menus and NFC Cards" }
+aciklama:
+  tr: "Kafe ve restoranlar için QR menü, baskılı menü tasarımı ve şifre korumalı, özel baskılı NFC kart."
+  en: "QR menus, printed menu design and password-protected, custom-printed NFC cards for cafés and restaurants."
+giris:
+  tr: "Kafe ve restoranlar için telefondan açılan QR menüyü, masaya konan baskılı menüyü ve telefona dokundurularak açılan, şifre korumalı özel baskılı NFC kartları hazırlıyoruz."
+  en: "For cafés and restaurants, we prepare QR menus that open on the phone, printed menus for the table, and password-protected custom-printed NFC cards that open with a tap."
+kimIcin:
+  tr: "Menüsünü sık güncelleyen, fiyat değişikliklerinde yeniden baskı yaptırmak istemeyen kafe, restoran ve fırınlar için."
+  en: "For cafés, restaurants and bakeries that update their menu often and don't want to reprint it every time prices change."
+kapsam:
+  tr:
+    - "Telefondan açılan, kolay güncellenen QR menü"
+    - "Mekâna özel menü sitesi"
+    - "Baskılı menü tasarımı"
+    - "Şifre korumalı, özel baskılı NFC kart"
+    - "Menü güncelleme paneli"
+  en:
+    - "QR menu that opens on the phone and is easy to update"
+    - "A menu website for your venue"
+    - "Printed menu design"
+    - "Password-protected, custom-printed NFC cards"
+    - "Panel for updating the menu"
+surec:
+  tr:
+    - "Menünüzü, kategorilerinizi ve mekânınızın tarzını konuşuruz."
+    - "Kapsamı ve adetleri netleştirip teklif veririz."
+    - "Menü tasarımını hazırlar, onayınıza sunarız."
+    - "Menüyü yayına alır, QR kodları ve kartları hazırlarız."
+    - "Fiyat ve ürün güncellemelerinde destek veririz."
+  en:
+    - "We talk about your menu, categories and the style of your venue."
+    - "We confirm the scope and quantities, then send a quote."
+    - "We prepare the menu design and send it for your approval."
+    - "We publish the menu and prepare the QR codes and cards."
+    - "We help with price and product updates."
+sss:
+  - soru: { tr: "Fiyatları kendim güncelleyebilir miyim?", en: "Can I update prices myself?" }
+    cevap:
+      tr: "Evet. Menü panelinden ürün ve fiyatları güncelleyebilirsiniz. Değişiklik QR menüde hemen görünür."
+      en: "Yes. You can update products and prices from the menu panel. Changes appear in the QR menu right away."
+  - soru: { tr: "NFC kart nasıl çalışıyor?", en: "How does the NFC card work?" }
+    cevap:
+      tr: "Kart, telefona dokundurulduğunda menüyü veya tanımlı sayfayı açar. Kartın ayarı şifre korumalıdır, başkası tarafından değiştirilemez."
+      en: "When tapped with a phone, the card opens the menu or another set page. The card's settings are password-protected, so others cannot change them."
+  - soru: { tr: "Birden fazla şubem var, her biri için ayrı menü olur mu?", en: "I have several locations. Can each have its own menu?" }
+    cevap:
+      tr: "Evet. Her mekân için ayrı menü ve ayrı QR kod hazırlanabilir."
+      en: "Yes. Each venue can have its own menu and QR code."

@@ -1,0 +1,10 @@
+name = "aayazilim-web"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aayazilim-iletisim"
+# TEYİT: Cloudflare'de D1 oluşturulunca gelen database_id buraya yazılacak (wrangler d1 create aayazilim-iletisim)
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

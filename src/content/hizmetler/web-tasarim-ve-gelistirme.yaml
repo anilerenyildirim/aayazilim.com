@@ -1,0 +1,59 @@
+sira: 1
+yol: { tr: web-tasarim-ve-gelistirme, en: web-design-and-development }
+ad: { tr: "Web Tasarım ve Geliştirme", en: "Web Design and Development" }
+kapsamOzet: { tr: "Kurumsal site, landing page, bakım", en: "Company websites, landing pages, maintenance" }
+seoBaslik: { tr: "Web Tasarım ve Geliştirme", en: "Web Design and Development" }
+aciklama:
+  tr: "Kurumsal web sitesi ve landing page tasarımı, geliştirmesi ve bakımı. Hızlı açılan, mobilde düzgün çalışan, kendi içeriğinizi anlatan siteler."
+  en: "Design, development and maintenance of company websites and landing pages. Fast, mobile-friendly sites built around your own content."
+giris:
+  tr: "Firmanızı anlatan, hızlı açılan ve telefonda düzgün çalışan bir web sitesi tasarlayıp geliştiriyoruz. Yayından sonra bakımını da üstlenebiliyoruz."
+  en: "We design and build a website that explains your company, loads fast and works properly on phones. We can also maintain it after launch."
+kimIcin:
+  tr: "Kendini internette doğru anlatmak isteyen firmalar için. İlk sitesini yaptıracak işletmeler, eskiyen sitesini yenilemek isteyenler ve tek bir ürün ya da kampanya için ayrı bir sayfaya ihtiyaç duyanlar."
+  en: "For companies that want to present themselves properly online: businesses getting their first website, those replacing an outdated one, and those who need a separate page for a single product or campaign."
+kapsam:
+  tr:
+    - "Çok sayfalı kurumsal web sitesi"
+    - "Tek ürün, hizmet veya kampanya için landing page"
+    - "Mobil uyumlu, hızlı açılan tasarım"
+    - "İletişim ve teklif formları"
+    - "Arama motorları için temel teknik ayarlar"
+    - "Yayın sonrası bakım ve içerik güncellemesi"
+  en:
+    - "Multi-page company website"
+    - "Landing page for a single product, service or campaign"
+    - "Mobile-friendly, fast-loading design"
+    - "Contact and quote request forms"
+    - "Basic technical setup for search engines"
+    - "Maintenance and content updates after launch"
+surec:
+  tr:
+    - "Firmanızı, hedef kitlenizi ve sitede olması gerekenleri konuşuruz."
+    - "Sayfa listesini ve kapsamı yazılı olarak çıkarır, teklif veririz."
+    - "Tasarımı hazırlar, onayınıza sunarız."
+    - "Onaylanan tasarımı geliştirir, içerikleri yerleştiririz."
+    - "Siteyi yayına alır, bakım için birlikte bir düzen belirleriz."
+  en:
+    - "We talk about your company, your audience and what the site needs."
+    - "We write down the page list and scope, then send a quote."
+    - "We prepare the design and send it for your approval."
+    - "We build the approved design and add the content."
+    - "We launch the site and agree on a maintenance routine together."
+sss:
+  - soru: { tr: "Sitenin metinlerini ve görsellerini kim hazırlıyor?", en: "Who prepares the text and images for the site?" }
+    cevap:
+      tr: "Firmanıza ait bilgileri ve görselleri sizden alıyoruz. Metinleri sizin verdiğiniz bilgilerle birlikte düzenleyebiliyoruz. Fotoğraf çekimi hizmetimiz yok."
+      en: "We get information and images about your company from you. We can edit the text together based on what you provide. We do not offer photography."
+  - soru: { tr: "Mevcut sitemi yenileyebilir misiniz?", en: "Can you redesign my existing website?" }
+    cevap:
+      tr: "Evet. Mevcut sitenizi inceler, korunacak içerikleri ve adresleri belirleriz. Eski adreslerin yeni sayfalara yönlendirilmesini de planlarız."
+      en: "Yes. We review your current site and decide which content and addresses to keep. We also plan redirects from old addresses to the new pages."
+  - soru: { tr: "Site yayına girdikten sonra değişiklik yapabilir miyim?", en: "Can I make changes after the site goes live?" }
+    cevap:
+      tr: "Değişiklikleri bakım kapsamında biz yapabiliriz. Hangi değişikliklerin bakıma dahil olacağını teklifte açıkça yazarız."
+      en: "We can make the changes as part of maintenance. The quote states clearly which changes are covered."
+  - soru: { tr: "Fiyat neye göre belirleniyor?", en: "How is the price determined?" }
+    cevap:
+      tr: "Sayfa sayısına, özel işlevlere ve içerik durumuna göre. Görüşmeden sonra kapsamı yazılı olarak çıkarıp teklif veriyoruz."
+      en: "By the number of pages, custom features and the state of your content. After our meeting we write down the scope and send a quote."

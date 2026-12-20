@@ -1,0 +1,21 @@
+---
+import { teyitMi, type Metinler } from '../i18n';
+import type { Proje } from '../lib/projeler';
+
+interface Props {
+  durum: Proje['durum'];
+  m: Metinler;
+  class?: string;
+}
+const { durum, m, class: sinif = '' } = Astro.props;
+---
+
+{
+  teyitMi(durum) ? (
+    <span class:list={['durum', sinif]}>{durum}</span>
+  ) : (
+    <span class:list={['durum', sinif]} data-durum={durum}>
+      {m.genel.durum[durum]}
+    </span>
+  )
+}

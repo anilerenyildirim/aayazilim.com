@@ -1,0 +1,114 @@
+---
+import Logo from './Logo.astro';
+import { ROTALAR, type Dil, type Alternatifler, type Metinler } from '../i18n';
+
+interface Props {
+  dil: Dil;
+  m: Metinler;
+  alternatifler?: Alternatifler;
+}
+const { dil, m, alternatifler } = Astro.props;
+const digerDil: Dil = dil === 'tr' ? 'en' : 'tr';
+const yol = Astro.url.pathname;
+const ogeler = [
+  { yol: ROTALAR.hizmetler[dil], ad: m.genel.menu.hizmetler },
+  { yol: ROTALAR.projeler[dil], ad: m.genel.menu.projeler },
+  { yol: ROTALAR.hakkimizda[dil], ad: m.genel.menu.hakkimizda },
+  { yol: ROTALAR.iletisim[dil], ad: m.genel.menu.iletisim },
+];
+const aktifMi = (o: string) => (yol === o ? 'page' : yol.startsWith(o) ? 'true' : undefined);
+---
+
+<header class="ust border-b border-cizgi bg-zemin">
+  <div class="kap flex min-h-[4.75rem] flex-wrap items-center justify-between gap-x-8">
+    <a href={ROTALAR.anasayfa[dil]} class="-ml-2 inline-flex p-2">
+      <Logo class="h-auto w-[150px] sm:w-[176px]" />
+    </a>
+    <button
+      type="button"
+      class="menu-dugme inline-flex min-h-11 min-w-11 items-center gap-2 rounded px-3 font-medium lg:hidden"
+      aria-expanded="false"
+      aria-controls="ana-menu"
+    >
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="ikon-ac"
+        ><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"></path></svg
+      >
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="ikon-kapat"
+        ><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"></path></svg
+      >
+      {m.genel.menuAc}
+    </button>
+    <nav id="ana-menu" class="ana-menu w-full lg:w-auto" aria-label={m.genel.menuEtiket}>
+      <ul class="flex flex-col lg:flex-row lg:items-center lg:gap-1">
+        {
+          ogeler.map((o) => (
+            <li>
+              <a
+                href={o.yol}
+                aria-current={aktifMi(o.yol)}
+                class="menu-oge flex min-h-12 items-center border-b border-cizgi py-2 font-medium lg:min-h-11 lg:border-0 lg:px-3"
+              >
+                {o.ad}
+              </a>
+            </li>
+          ))
+        }
+        {
+          alternatifler && (
+            <li>
+              <a
+                href={alternatifler[digerDil]}
+                hreflang={digerDil}
+                lang={digerDil}
+                class="menu-oge flex min-h-12 items-center border-b border-cizgi py-2 font-medium lg:min-h-11 lg:border-0 lg:px-3"
+              >
+                <span aria-hidden="true">{m.genel.digerDilKisa}</span>
+                <span class="sr-only">{m.genel.digerDil}</span>
+              </a>
+            </li>
+          )
+        }
+        <li class="py-5 lg:py-0 lg:pl-3">
+          <a href={ROTALAR.iletisim[dil]} class="dugme w-full lg:w-auto">{m.genel.teklifAl}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .menu-oge[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  .menu-oge:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+  .ikon-kapat {
+    display: none;
+  }
+  .menu-dugme[aria-expanded='true'] .ikon-ac {
+    display: none;
+  }
+  .menu-dugme[aria-expanded='true'] .ikon-kapat {
+    display: block;
+  }
+  /* JavaScript yoksa menü düğmesi gizli, menü her zaman açık. */
+  @media (scripting: none) {
+    .menu-dugme {
+      display: none;
+    }
+  }
+  @media (scripting: enabled) and (max-width: 63.999rem) {
+    .ana-menu:not([data-acik]) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { menuyuBaglat } from '../scripts/menu';
+  menuyuBaglat();
+</script>

@@ -1,0 +1,104 @@
+---
+import Logo from './Logo.astro';
+import { ROTALAR, doldur, firma, type Dil, type Metinler } from '../i18n';
+import { telBaglantisi, whatsappBaglantisi } from '../lib/iletisim';
+
+interface Props {
+  dil: Dil;
+  m: Metinler;
+}
+const { dil, m } = Astro.props;
+const f = await firma();
+const tel = telBaglantisi(f.telefon);
+const wa = whatsappBaglantisi(f.whatsapp);
+const sayfalar = [
+  { yol: ROTALAR.hizmetler[dil], ad: m.genel.menu.hizmetler },
+  { yol: ROTALAR.projeler[dil], ad: m.genel.menu.projeler },
+  { yol: ROTALAR.hakkimizda[dil], ad: m.genel.menu.hakkimizda },
+  { yol: ROTALAR.iletisim[dil], ad: m.genel.menu.iletisim },
+];
+const yil = new Date().getFullYear();
+---
+
+<footer class="koyu">
+  <div class="kap grid gap-12 pt-16 pb-10 md:grid-cols-2 lg:grid-cols-12 lg:pt-20">
+    <div class="lg:col-span-4">
+      <a href={ROTALAR.anasayfa[dil]} class="-ml-2 inline-flex p-2">
+        <Logo renk="beyaz" class="h-auto w-[176px]" />
+      </a>
+      <p class="ikincil mt-6 max-w-[22rem]">{m.genel.footer.aciklama}</p>
+    </div>
+
+    <nav class="lg:col-span-2" aria-labelledby="footer-sayfalar">
+      <h2 id="footer-sayfalar" class="text-base font-medium">{m.genel.footer.sayfalar}</h2>
+      <ul class="mt-4">
+        {
+          sayfalar.map((s) => (
+            <li>
+              <a href={s.yol} class="baglanti inline-flex min-h-11 items-center">
+                {s.ad}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <h2 class="text-base font-medium">{m.genel.footer.iletisim}</h2>
+      <ul class="mt-4">
+        <li>
+          <a href={`mailto:${f.eposta}`} class="baglanti inline-flex min-h-11 items-center">{f.eposta}</a>
+        </li>
+        <li>
+          {tel ? <a href={tel} class="baglanti inline-flex min-h-11 items-center">{f.telefon}</a> : <span class="inline-flex min-h-11 items-center">{f.telefon}</span>}
+        </li>
+        <li>
+          {
+            wa ? (
+              <a href={wa} class="baglanti inline-flex min-h-11 items-center" rel="noopener" target="_blank">
+                {m.genel.whatsapp}
+                <span class="sr-only">{m.genel.yeniSekme}</span>
+              </a>
+            ) : (
+              <span class="inline-flex min-h-11 items-center">{f.whatsapp}</span>
+            )
+          }
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="text-base font-medium">{m.genel.footer.kunye}</h2>
+      <dl class="mt-4 space-y-3 text-[0.9375rem]">
+        <div>
+          <dt class="sr-only">{m.genel.footer.unvan}</dt>
+          <dd>{f.unvan}</dd>
+          <dd>{f.sahibi}</dd>
+        </div>
+        <div>
+          <dt class="sr-only">{m.genel.footer.adres}</dt>
+          <dd>{f.adres}</dd>
+        </div>
+        <div>
+          <dt class="sr-only">{m.genel.footer.vergi}</dt>
+          <dd>{f.vergiDairesi}</dd>
+          <dd>{f.vergiNo}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <div class="kap">
+    <div
+      class="flex flex-col gap-2 border-t border-beyaz py-6 text-[0.9375rem] sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>{doldur(m.genel.footer.telif, { yil })}</p>
+      <ul class="flex flex-wrap gap-x-6">
+        <li><a href={ROTALAR.kvkk[dil]} class="baglanti inline-flex min-h-11 items-center">{m.genel.footer.kvkk}</a></li>
+        <li>
+          <a href={ROTALAR.gizlilik[dil]} class="baglanti inline-flex min-h-11 items-center">{m.genel.footer.gizlilik}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>

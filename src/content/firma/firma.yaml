@@ -1,0 +1,17 @@
+# Firma künyesi. Kaynak: assets-kaynak/bilgi/firma.md (henüz yok). TEYİT olanlar doldurulmalı.
+# T.C. kimlik numarası hiçbir yere yazılmaz.
+marka: "A&A Yazılım"
+unvan: "TEYİT: şahıs işletmesi tam unvanı"
+sahibi: "TEYİT: işletme sahibinin adı soyadı"
+adres: "TEYİT: açık adres"
+vergiDairesi: "TEYİT: vergi dairesi"
+vergiNo: "TEYİT: vergi numarası"
+eposta: "satis@aayazilim.com"
+telefon: "TEYİT: telefon numarası (+90 ile)"
+whatsapp: "TEYİT: WhatsApp numarası (yalnızca rakam, 90 ile başlayan)"
+sosyal: []
+kurucular:
+  - ad: "TEYİT: 1. kurucunun adı soyadı"
+    rol: { tr: "TEYİT: 1. kurucunun rolü", en: "TEYİT: role of the first founder" }
+  - ad: "TEYİT: 2. kurucunun adı soyadı"
+    rol: { tr: "TEYİT: 2. kurucunun rolü", en: "TEYİT: role of the second founder" }

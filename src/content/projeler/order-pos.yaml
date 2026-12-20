@@ -1,0 +1,37 @@
+ad: "ORDER POS"
+slug: order-pos
+sira: 5
+musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)" }
+kategoriler: [urunumuz]
+sektor: { tr: "Restoran ve kafe", en: "Restaurants and cafés" }
+durum: gelistiriliyor
+oneCikan: false
+url: "https://pos.cabukrandevu.com"
+ozet:
+  tr: "Restoran ve kafeler için garson mobil uygulaması, mutfak ekranı, kasa ve QR sipariş sistemi. Şu anda geliştiriliyor."
+  en: "A waiter mobile app, kitchen display, checkout and QR ordering system for restaurants and cafés. Currently in development."
+ihtiyac:
+  tr: "Restoranlarda siparişin masadan mutfağa ve kasaya tek bir sistem üzerinden akması."
+  en: "Letting orders in restaurants flow from the table to the kitchen and checkout through one system."
+yapilanlar:
+  tr:
+    - "Garson mobil uygulaması"
+    - "Mutfak ekranı"
+    - "Kasa"
+    - "QR sipariş"
+  en:
+    - "Waiter mobile app"
+    - "Kitchen display"
+    - "Checkout"
+    - "QR ordering"
+logoIzni: true
+hizmetler: [isletme-yazilimlari]
+kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+kapakAlt: { tr: "ORDER POS ana ekranı", en: "ORDER POS main screen" }
+ekranlar:
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+    tur: masaustu
+    alt: { tr: "ORDER POS masaüstü ekranı", en: "ORDER POS desktop screen" }
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    tur: mobil
+    alt: { tr: "ORDER POS mobil ekranı", en: "ORDER POS mobile screen" }

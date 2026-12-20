@@ -1,0 +1,37 @@
+ad: "ORDER (Çabuk Randevu)"
+slug: order-cabuk-randevu
+sira: 2
+musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)" }
+kategoriler: [urunumuz]
+sektor: { tr: "Hizmet işletmeleri", en: "Service businesses" }
+durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+oneCikan: true
+url: "https://cabukrandevu.com"
+ozet:
+  tr: "Hizmet işletmeleri için randevu, sıra ve işletme yönetimi yazılımı."
+  en: "Appointment, queue and business management software for service businesses."
+ihtiyac:
+  tr: "Hizmet işletmelerinin randevularını, sıralarını ve işletme yönetimini tek bir yerden yürütebilmesi."
+  en: "Letting service businesses run their appointments, queues and day-to-day management from one place."
+yapilanlar:
+  tr:
+    - "Randevu yönetimi"
+    - "Sıra yönetimi"
+    - "İşletme yönetimi"
+    - "cabukrandevu.com tanıtım sitesi"
+  en:
+    - "Appointment management"
+    - "Queue management"
+    - "Business management"
+    - "The cabukrandevu.com product website"
+logoIzni: true
+hizmetler: [isletme-yazilimlari]
+kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+kapakAlt: { tr: "ORDER ana ekranı", en: "ORDER main screen" }
+ekranlar:
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+    tur: masaustu
+    alt: { tr: "ORDER masaüstü ekranı", en: "ORDER desktop screen" }
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    tur: mobil
+    alt: { tr: "ORDER mobil ekranı", en: "ORDER mobile screen" }

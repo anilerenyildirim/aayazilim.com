@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import Temel from '../layouts/Temel.astro';
+import ProjeGorsel from '../components/ProjeGorsel.astro';
+import DurumEtiketi from '../components/DurumEtiketi.astro';
+import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeYolu, rota, type Dil } from '../i18n';
+import { projeleriAl, urunMu } from '../lib/projeler';
+
+interface Props {
+  dil: Dil;
+}
+const { dil } = Astro.props;
+const m = await metinler(dil);
+const a = m.anasayfa;
+const projeler = await projeleriAl();
+const oneCikanlar = projeler.filter((p) => p.oneCikan).slice(0, 4);
+const urunler = projeler.filter(urunMu);
+const hizmetler = await hizmetleriAl();
+const logolar = projeler.filter((p) => p.logoIzni && p.logo);
+const acilisProjesi = oneCikanlar[0] ?? projeler[0];
+const acilisMasaustu = acilisProjesi?.ekranlar.find((e) => e.tur === 'masaustu');
+const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
+---
+
+<Temel dil={dil} baslik={a.seoBaslik} aciklama={a.seoAciklama} alternatifler={rota('anasayfa')} tamBaslik>
+  <section class="acilis pt-12 pb-16 sm:pt-16 lg:pt-24 lg:pb-24" aria-labelledby="acilis-baslik">
+    <div class="kap">
+      <div class="max-w-[62rem]">
+        <h1 id="acilis-baslik" class="bas-dev">{a.acilis.baslik}</h1>
+        <p class="giris mt-6 lg:mt-8">{a.acilis.aciklama}</p>
+        <div class="mt-8 flex flex-wrap gap-3 lg:mt-10">
+          <a href={ROTALAR.iletisim[dil]} class="dugme">{m.genel.teklifAl}</a>
+          <a href={ROTALAR.projeler[dil]} class="dugme dugme-ikincil">{a.acilis.ikincil}</a>
+        </div>
+      </div>
+
+      {
+        acilisProjesi && acilisMasaustu && (
+          <a
+            href={projeYolu(acilisProjesi.slug, dil)}
+            class="acilis-gorsel relative mt-12 grid grid-cols-12 items-end lg:mt-20"
+            aria-label={acilisProjesi.ad}
+          >
+            <ProjeGorsel
+              gorsel={acilisMasaustu.gorsel}
+              alt={ce(acilisMasaustu.alt, dil)}
+              m={m}
+              sizes="(min-width: 90rem) 1100px, 84vw"
+              oncelikli
+              class="col-span-11 col-start-1 row-start-1 md:col-span-10"
+            />
+            {acilisMobil && (
+              <ProjeGorsel
+                gorsel={acilisMobil.gorsel}
+                alt={ce(acilisMobil.alt, dil)}
+                m={m}
+                tur="mobil"
+                sizes="(min-width: 90rem) 230px, 18vw"
+                class="acilis-mobil col-span-3 col-start-10 row-start-1 translate-y-10 self-end md:col-span-2 md:col-start-10"
+              />
+            )}
+          </a>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    oneCikanlar.length > 0 && (
+      <section class="bolum border-t border-cizgi" aria-labelledby="projeler-baslik">
+        <div class="kap">
+          <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-8">
+              <h2 id="projeler-baslik" class="bas-1">
+                {a.oneCikan.baslik}
+              </h2>
+              <p class="giris mt-5">{a.oneCikan.aciklama}</p>
+            </div>
+            <div class="lg:col-span-4 lg:justify-self-end">
+              <a href={ROTALAR.projeler[dil]} class="baglanti inline-flex min-h-11 items-center font-medium">
+                {a.oneCikan.tumu}
+              </a>
+            </div>
+          </div>
+
+          <ul class="mt-14 space-y-20 lg:mt-20 lg:space-y-28">
+            {oneCikanlar.map((p) => (
+              <li class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+                <a href={projeYolu(p.slug, dil)} class="block lg:col-span-8" tabindex="-1" aria-hidden="true">
+                  <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 90rem) 900px, (min-width: 64rem) 62vw, 92vw" />
+                </a>
+                <div class="lg:col-span-4 lg:pt-2">
+                  <p class="ikincil">{ce(p.sektor, dil)}</p>
+                  <h3 class="bas-2 mt-2">
+                    <a href={projeYolu(p.slug, dil)} class="hover:underline hover:underline-offset-4">
+                      {p.ad}
+                    </a>
+                  </h3>
+                  <p class="mt-4">{ce(p.ozet, dil)}</p>
+                  <DurumEtiketi durum={p.durum} m={m} class="mt-5" />
+                  <p class="mt-6">
+                    <a href={projeYolu(p.slug, dil)} class="baglanti inline-flex min-h-11 items-center font-medium">
+                      {a.oneCikan.incele}
+                      <span class="sr-only">: {p.ad}</span>
+                    </a>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bolum bg-zemin-2" aria-labelledby="hizmetler-baslik">
+    <div class="kap grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2 id="hizmetler-baslik" class="bas-1">{a.hizmetler.baslik}</h2>
+        <p class="giris mt-5">{a.hizmetler.aciklama}</p>
+      </div>
+      <ul class="border-t border-cizgi lg:col-span-8">
+        {
+          hizmetler.map((h) => (
+            <li class="border-b border-cizgi">
+              <a
+                href={hizmetYolu(h, dil)}
+                class="hizmet-satir grid gap-1 py-5 sm:grid-cols-[1fr_1fr] sm:gap-8 sm:py-6"
+              >
+                <span class="bas-3">{h.ad[dil]}</span>
+                <span class="ikincil sm:pt-1">{h.kapsamOzet[dil]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    urunler.length > 0 && (
+      <section class="koyu bolum" aria-labelledby="urunler-baslik">
+        <div class="kap">
+          <div class="max-w-[46rem]">
+            <h2 id="urunler-baslik" class="bas-1">
+              {a.urunler.baslik}
+            </h2>
+            <p class="giris mt-5">{a.urunler.aciklama}</p>
+          </div>
+          <ul class="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+            {urunler.map((p) => (
+              <li class="flex flex-col border-t border-beyaz pt-6">
+                <h3 class="bas-2">{p.ad}</h3>
+                <DurumEtiketi durum={p.durum} m={m} class="mt-4 self-start" />
+                <p class="mt-5 flex-1">{ce(p.ozet, dil)}</p>
+                <p class="mt-6">
+                  <a href={projeYolu(p.slug, dil)} class="baglanti inline-flex min-h-11 items-center font-medium">
+                    {a.urunler.incele}
+                    <span class="sr-only">: {p.ad}</span>
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bolum" aria-labelledby="surec-baslik">
+    <div class="kap">
+      <h2 id="surec-baslik" class="bas-1">{a.surec.baslik}</h2>
+      <ol class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        {
+          a.surec.adimlar.map((adim, i) => (
+            <li class="border-t-2 border-marka pt-5">
+              <span class="block text-[2rem] leading-none font-medium" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="bas-3 mt-4">{adim.baslik}</h3>
+              <p class="ikincil mt-2">{adim.aciklama}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    logolar.length >= 5 && (
+      <section class="bolum border-t border-cizgi" aria-labelledby="logolar-baslik">
+        <div class="kap">
+          <h2 id="logolar-baslik" class="bas-2">
+            {a.logolar.baslik}
+          </h2>
+          <ul class="mt-10 grid grid-cols-2 items-center gap-10 sm:grid-cols-3 lg:grid-cols-5">
+            {logolar.map((p) =>
+              p.logo ? (
+                <li>
+                  <Image src={p.logo} alt={p.ad} class="h-12 w-auto" loading="lazy" />
+                </li>
+              ) : null,
+            )}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <TeklifCagrisi dil={dil} m={m} baslik={a.kapanis.baslik} />
+</Temel>
+
+<style>
+  .hizmet-satir:hover .bas-3,
+  .hizmet-satir:focus-visible .bas-3 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .acilis-gorsel :global(.acilis-mobil) {
+    box-shadow:
+      0 0 0 1px var(--cizgi),
+      0 0 0 6px var(--zemin);
+  }
+</style>

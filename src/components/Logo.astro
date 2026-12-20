@@ -1,0 +1,28 @@
+---
+// Logo SVG'si satır içi basılır (img değil). Dosyalar kilitli marka paketinden kopyalandı, değiştirilmez.
+import yatayLacivert from '../assets/marka/aa-yazilim-yatay-lacivert.svg?raw';
+import yatayBeyaz from '../assets/marka/aa-yazilim-yatay-beyaz.svg?raw';
+import isaretLacivert from '../assets/marka/aa-yazilim-isaret-lacivert.svg?raw';
+import isaretBeyaz from '../assets/marka/aa-yazilim-isaret-beyaz.svg?raw';
+
+interface Props {
+  tur?: 'yatay' | 'isaret';
+  renk?: 'lacivert' | 'beyaz';
+  class?: string;
+  /** Bağlantı içinde ve yanında metin varsa süs olarak gizlenebilir. */
+  susle?: boolean;
+}
+
+const { tur = 'yatay', renk = 'lacivert', class: sinif = '', susle = false } = Astro.props;
+const kaynaklar = {
+  yatay: { lacivert: yatayLacivert, beyaz: yatayBeyaz },
+  isaret: { lacivert: isaretLacivert, beyaz: isaretBeyaz },
+};
+const erisim = susle ? 'aria-hidden="true" focusable="false"' : 'role="img" aria-label="A&amp;A Yazılım"';
+const svg = kaynaklar[tur][renk]
+  .replace(/<title>.*?<\/title>/, '')
+  .replace(/\s(width|height)="[^"]*"/g, '')
+  .replace('<svg ', `<svg class="${sinif}" ${erisim} `);
+---
+
+<Fragment set:html={svg} />

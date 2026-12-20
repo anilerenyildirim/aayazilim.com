@@ -1,0 +1,31 @@
+ad: "Nurcan Kurt Bilim ve Sanat Akademi"
+slug: nurcan-kurt-bilim-ve-sanat-akademi
+sira: 7
+musteri: { tr: "Nurcan Kurt Bilim ve Sanat Akademi", en: "Nurcan Kurt Bilim ve Sanat Akademi" }
+kategoriler: [web, e-ticaret]
+sektor: { tr: "Eğitim", en: "Education" }
+durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+oneCikan: false
+url: "TEYİT: canlı adres (https://...)"
+ozet:
+  tr: "Patent ve buluş odaklı bir akademi için web sitesi ve e-ticaret."
+  en: "A website and online store for an academy focused on patents and inventions."
+ihtiyac: "TEYİT: müşterinin bu projeden önceki ihtiyacı (1-2 cümle)"
+yapilanlar:
+  tr:
+    - "Web sitesi"
+    - "E-ticaret"
+  en:
+    - "Website"
+    - "Online store"
+logoIzni: false
+hizmetler: [web-tasarim-ve-gelistirme, e-ticaret-cozumleri]
+kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+kapakAlt: { tr: "Nurcan Kurt Bilim ve Sanat Akademi ana ekranı", en: "Nurcan Kurt Bilim ve Sanat Akademi main screen" }
+ekranlar:
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+    tur: masaustu
+    alt: { tr: "Nurcan Kurt Bilim ve Sanat Akademi masaüstü ekranı", en: "Nurcan Kurt Bilim ve Sanat Akademi desktop screen" }
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    tur: mobil
+    alt: { tr: "Nurcan Kurt Bilim ve Sanat Akademi mobil ekranı", en: "Nurcan Kurt Bilim ve Sanat Akademi mobile screen" }

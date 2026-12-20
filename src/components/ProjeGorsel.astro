@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { yerTutucuMu } from '../lib/projeler';
+import type { Metinler } from '../i18n';
+
+interface Props {
+  gorsel: ImageMetadata;
+  alt: string;
+  m: Metinler;
+  tur?: 'masaustu' | 'mobil';
+  sizes: string;
+  oncelikli?: boolean;
+  class?: string;
+}
+const { gorsel, alt, m, tur = 'masaustu', sizes, oncelikli = false, class: sinif = '' } = Astro.props;
+const yerTutucu = yerTutucuMu(gorsel);
+// Yer tutucu kullanılıyorsa alt metni TEYİT olur: production build bunu yakalar.
+const altMetin = yerTutucu ? `TEYİT: ${alt} (gerçek görsel eklenecek)` : alt;
+const genislikler = tur === 'mobil' ? [320, 480, 780] : [480, 800, 1200, 1600];
+---
+
+<div class:list={['ekran relative', tur === 'mobil' && 'ekran-mobil', sinif]}>
+  <Picture
+    src={gorsel}
+    alt={altMetin}
+    formats={['avif', 'webp']}
+    fallbackFormat="png"
+    widths={genislikler}
+    sizes={sizes}
+    loading={oncelikli ? 'eager' : 'lazy'}
+    fetchpriority={oncelikli ? 'high' : 'auto'}
+    decoding={oncelikli ? 'sync' : 'async'}
+  />
+  {
+    yerTutucu && (
+      <span aria-hidden="true" class="ikincil absolute inset-0 grid place-items-center p-4 text-center text-sm">
+        {m.genel.yerTutucu}
+      </span>
+    )
+  }
+</div>

@@ -1,0 +1,28 @@
+---
+import type { Kirinti } from '../lib/jsonld';
+
+interface Props {
+  kirintilar: Kirinti[];
+  etiket: string;
+}
+const { kirintilar, etiket } = Astro.props;
+---
+
+<nav aria-label={etiket} class="ikincil text-[0.9375rem]">
+  <ol class="flex flex-wrap items-center gap-x-2">
+    {
+      kirintilar.map((k, i) => (
+        <li class="flex items-center gap-x-2">
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {i === kirintilar.length - 1 ? (
+            <span aria-current="page">{k.ad}</span>
+          ) : (
+            <a href={k.yol} class="baglanti inline-flex min-h-11 items-center">
+              {k.ad}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

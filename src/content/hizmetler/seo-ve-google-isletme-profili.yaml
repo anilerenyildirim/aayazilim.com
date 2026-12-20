@@ -1,0 +1,53 @@
+sira: 6
+yol: { tr: seo-ve-google-isletme-profili, en: seo-and-google-business-profile }
+ad: { tr: "SEO ve Google İşletme Profili", en: "SEO and Google Business Profile" }
+kapsamOzet: { tr: "Teknik SEO, profil açma ve düzenleme", en: "Technical SEO, profile setup and editing" }
+seoBaslik: { tr: "Teknik SEO ve Google İşletme Profili", en: "Technical SEO and Google Business Profile" }
+aciklama:
+  tr: "Sitenizin arama motorlarında doğru okunması için teknik SEO çalışması ve Google İşletme Profili açma, düzenleme."
+  en: "Technical SEO so search engines read your site correctly, plus setting up and editing your Google Business Profile."
+giris:
+  tr: "Sitenizin arama motorları tarafından doğru okunması için teknik düzenlemeleri yapıyor, Google İşletme Profilinizi açıp bilgilerini düzenliyoruz."
+  en: "We make the technical changes that help search engines read your site correctly, and we set up and edit your Google Business Profile."
+kimIcin:
+  tr: "Google'da ve Google Haritalar'da doğru bilgilerle görünmek isteyen işletmeler için."
+  en: "For businesses that want to appear on Google and Google Maps with correct information."
+kapsam:
+  tr:
+    - "Sayfa başlıkları, açıklamalar ve site haritası"
+    - "Site hızı ve mobil uyumluluk kontrolü"
+    - "Arama motoru için yapılandırılmış veri"
+    - "Google Search Console kurulumu"
+    - "Google İşletme Profili açma ve bilgi düzenleme"
+  en:
+    - "Page titles, descriptions and sitemap"
+    - "Site speed and mobile-friendliness checks"
+    - "Structured data for search engines"
+    - "Google Search Console setup"
+    - "Google Business Profile setup and editing"
+surec:
+  tr:
+    - "Sitenizin ve profilinizin mevcut durumunu inceleriz."
+    - "Yapılacakları liste hâlinde çıkarır, teklif veririz."
+    - "Teknik düzenlemeleri yaparız."
+    - "Google İşletme Profilini açar veya düzenleriz."
+    - "Yapılanları size rapor olarak teslim ederiz."
+  en:
+    - "We review the current state of your site and profile."
+    - "We list what needs to be done and send a quote."
+    - "We make the technical changes."
+    - "We set up or edit your Google Business Profile."
+    - "We hand over a report of the work done."
+sss:
+  - soru: { tr: "Google'da ilk sıraya çıkmayı garanti ediyor musunuz?", en: "Do you guarantee the first position on Google?" }
+    cevap:
+      tr: "Hayır. Sıralamayı Google belirler, kimse garanti veremez. Biz sitenizin doğru okunması için gereken teknik işleri yapıyoruz."
+      en: "No. Google decides rankings and no one can guarantee them. We do the technical work needed for your site to be read correctly."
+  - soru: { tr: "Google İşletme Profilim zaten var, yine de yardımcı olur musunuz?", en: "I already have a Google Business Profile. Can you still help?" }
+    cevap:
+      tr: "Evet. Mevcut profilinizdeki bilgileri, kategorileri ve çalışma saatlerini düzenleyebiliriz."
+      en: "Yes. We can edit the information, categories and opening hours in your existing profile."
+  - soru: { tr: "Başka bir firmanın yaptığı siteyle çalışır mısınız?", en: "Do you work with sites built by other companies?" }
+    cevap:
+      tr: "Sitenin altyapısına erişim varsa çalışabiliriz. İlk incelemede ne yapılabileceğini size söyleriz."
+      en: "If we can access the site's platform, yes. We'll tell you what can be done after the first review."

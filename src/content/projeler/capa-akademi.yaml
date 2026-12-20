@@ -1,0 +1,31 @@
+ad: "Çapa Akademi"
+slug: capa-akademi
+sira: 8
+musteri: { tr: "Çapa Akademi", en: "Çapa Akademi" }
+kategoriler: [web]
+sektor: { tr: "Eğitim", en: "Education" }
+durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+oneCikan: false
+url: "TEYİT: canlı adres (https://...)"
+ozet:
+  tr: "Bir eğitim kurumu için yöntem tanıtımı ve program başvurusu içeren web sitesi."
+  en: "A website for an education institution, presenting its method and taking programme applications."
+ihtiyac: "TEYİT: müşterinin bu projeden önceki ihtiyacı (1-2 cümle)"
+yapilanlar:
+  tr:
+    - "Yöntem tanıtım sayfaları"
+    - "Program başvurusu"
+  en:
+    - "Pages presenting the method"
+    - "Programme applications"
+logoIzni: false
+hizmetler: [web-tasarim-ve-gelistirme]
+kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+kapakAlt: { tr: "Çapa Akademi ana ekranı", en: "Çapa Akademi main screen" }
+ekranlar:
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+    tur: masaustu
+    alt: { tr: "Çapa Akademi masaüstü ekranı", en: "Çapa Akademi desktop screen" }
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    tur: mobil
+    alt: { tr: "Çapa Akademi mobil ekranı", en: "Çapa Akademi mobile screen" }

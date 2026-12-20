@@ -1,0 +1,23 @@
+---
+import { ROTALAR, type Dil, type Metinler } from '../i18n';
+
+interface Props {
+  dil: Dil;
+  m: Metinler;
+  baslik: string;
+  aciklama?: string;
+}
+const { dil, m, baslik, aciklama } = Astro.props;
+---
+
+<section class="koyu bolum" aria-labelledby="kapanis-baslik">
+  <div class="kap grid gap-8 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-8">
+      <h2 id="kapanis-baslik" class="bas-1 max-w-[18em]">{baslik}</h2>
+      {aciklama && <p class="giris mt-6">{aciklama}</p>}
+    </div>
+    <div class="lg:col-span-4 lg:justify-self-end">
+      <a href={ROTALAR.iletisim[dil]} class="dugme">{m.genel.teklifAl}</a>
+    </div>
+  </div>
+</section>

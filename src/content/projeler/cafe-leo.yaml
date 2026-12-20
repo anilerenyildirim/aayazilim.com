@@ -1,0 +1,31 @@
+ad: "Cafe Leo Teras ve Leo Lounge"
+slug: cafe-leo
+sira: 3
+musteri: { tr: "Cafe Leo Teras ve Leo Lounge", en: "Cafe Leo Teras and Leo Lounge" }
+kategoriler: [qr-menu, web]
+sektor: { tr: "Kafe ve lounge, Büyükçekmece", en: "Café and lounge, Büyükçekmece" }
+durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+oneCikan: true
+url: "https://cafe-leo.onlinemenu-qr.com"
+ozet:
+  tr: "Büyükçekmece'deki iki mekân için QR menü ve mekân sitesi."
+  en: "A QR menu and venue website for two venues in Büyükçekmece."
+ihtiyac: "TEYİT: müşterinin bu projeden önceki ihtiyacı (1-2 cümle)"
+yapilanlar:
+  tr:
+    - "İki mekân için QR menü"
+    - "Mekân sitesi"
+  en:
+    - "QR menus for two venues"
+    - "Venue website"
+logoIzni: false
+hizmetler: [dijital-menu-ve-nfc, web-tasarim-ve-gelistirme]
+kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+kapakAlt: { tr: "Cafe Leo QR menü ana ekranı", en: "Cafe Leo QR menu main screen" }
+ekranlar:
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+    tur: masaustu
+    alt: { tr: "Cafe Leo QR menü masaüstü ekranı", en: "Cafe Leo QR menu desktop screen" }
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    tur: mobil
+    alt: { tr: "Cafe Leo QR menü mobil ekranı", en: "Cafe Leo QR menu mobile screen" }

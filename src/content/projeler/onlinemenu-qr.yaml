@@ -1,0 +1,33 @@
+ad: "onlinemenu-qr"
+slug: onlinemenu-qr
+sira: 6
+musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)" }
+kategoriler: [urunumuz, qr-menu]
+sektor: { tr: "Kafe ve restoran", en: "Cafés and restaurants" }
+durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+oneCikan: false
+url: "https://onlinemenu-qr.com"
+ozet:
+  tr: "Kafe ve restoranlar için QR menü ve mekân siteleri."
+  en: "QR menus and venue websites for cafés and restaurants."
+ihtiyac:
+  tr: "Mekânların menülerini baskıya gerek kalmadan güncel tutabilmesi."
+  en: "Letting venues keep their menus up to date without reprinting."
+yapilanlar:
+  tr:
+    - "QR menü"
+    - "Mekân siteleri"
+  en:
+    - "QR menus"
+    - "Venue websites"
+logoIzni: true
+hizmetler: [dijital-menu-ve-nfc]
+kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+kapakAlt: { tr: "onlinemenu-qr ana ekranı", en: "onlinemenu-qr main screen" }
+ekranlar:
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+    tur: masaustu
+    alt: { tr: "onlinemenu-qr masaüstü ekranı", en: "onlinemenu-qr desktop screen" }
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    tur: mobil
+    alt: { tr: "onlinemenu-qr mobil ekranı", en: "onlinemenu-qr mobile screen" }

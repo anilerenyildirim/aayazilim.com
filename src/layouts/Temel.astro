@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, firma, metinler, type Alternatifler, type Dil } from '../i18n';
+import { kurumSemasi, kirintiSemasi, jsonGuvenli, type Kirinti } from '../lib/jsonld';
+
+interface Props {
+  dil: Dil;
+  baslik: string;
+  aciklama: string;
+  /** Sayfanın TR/EN yolları. Verilmezse canonical ve hreflang yazılmaz (404). */
+  alternatifler?: Alternatifler;
+  kirintilar?: Kirinti[];
+  ekSema?: Record<string, unknown>[];
+  tamBaslik?: boolean;
+  noindex?: boolean;
+  ogGorsel?: string;
+}
+
+const {
+  dil,
+  baslik,
+  aciklama,
+  alternatifler,
+  kirintilar,
+  ekSema = [],
+  tamBaslik = false,
+  noindex = false,
+  ogGorsel = '/og-image.png',
+} = Astro.props;
+
+const m = await metinler(dil);
+const f = await firma();
+const sayfaBasligi = tamBaslik ? baslik : `${baslik} | A&A Yazılım`;
+const kanonik = alternatifler ? `${SITE}${alternatifler[dil]}` : undefined;
+const sema = {
+  '@context': 'https://schema.org',
+  '@graph': [...kurumSemasi(f), ...(kirintilar ? [kirintiSemasi(kirintilar)] : []), ...ekSema],
+};
+const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+---
+
+<!doctype html>
+<html lang={dil === 'tr' ? 'tr' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{sayfaBasligi}</title>
+    <meta name="description" content={aciklama} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {kanonik && <link rel="canonical" href={kanonik} />}
+    {
+      alternatifler && (
+        <>
+          <link rel="alternate" hreflang="tr" href={`${SITE}${alternatifler.tr}`} />
+          <link rel="alternate" hreflang="en" href={`${SITE}${alternatifler.en}`} />
+          <link rel="alternate" hreflang="x-default" href={`${SITE}${alternatifler.tr}`} />
+        </>
+      )
+    }
+
+    <link rel="preload" href="/fonts/red-hat-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/red-hat-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/red-hat-display-latin-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#020035" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A&A Yazılım" />
+    <meta property="og:title" content={sayfaBasligi} />
+    <meta property="og:description" content={aciklama} />
+    {kanonik && <meta property="og:url" content={kanonik} />}
+    <meta property="og:image" content={`${SITE}${ogGorsel}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A&A Yazılım" />
+    <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={dil === 'tr' ? 'en_US' : 'tr_TR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={jsonGuvenli(sema)} />
+    <slot name="head" />
+    {
+      analitik && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analitik })}
+        />
+      )
+    }
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#icerik"
+      class="sr-only z-50 bg-marka px-4 py-3 text-beyaz focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+      >{m.genel.icerigeGec}</a
+    >
+    <Header dil={dil} m={m} alternatifler={alternatifler} />
+    <main id="icerik" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <Footer dil={dil} m={m} />
+  </body>
+</html>

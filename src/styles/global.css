@@ -1,0 +1,298 @@
+@import 'tailwindcss';
+
+/* Red Hat Display: kendi sunucumuzdan, latin + latin-ext. Dış istek yok. */
+@font-face {
+  font-family: 'Red Hat Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/red-hat-display-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Red Hat Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/red-hat-display-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Red Hat Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/red-hat-display-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Red Hat Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/red-hat-display-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Red Hat Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/red-hat-display-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Red Hat Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/red-hat-display-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Font yüklenene kadar metrikleri yakın tutan yedek: düzen kaymasını azaltır. */
+@font-face {
+  font-family: 'Red Hat Display Yedek';
+  src: local('Arial');
+  size-adjust: 99%;
+  ascent-override: 102%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+
+/* Kilitli marka token'ları (görev dokümanı 8. bölüm). Palette başka renk yok. */
+:root {
+  --marka: #020035;
+  --zemin: #ffffff;
+  --zemin-2: #f3f4f8;
+  --murekkep: #020035;
+  --metin-2: #4b5068;
+  --cizgi: #dadde6;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-marka: var(--marka);
+  --color-zemin: var(--zemin);
+  --color-zemin-2: var(--zemin-2);
+  --color-murekkep: var(--murekkep);
+  --color-metin-2: var(--metin-2);
+  --color-cizgi: var(--cizgi);
+  --color-beyaz: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-*: initial;
+  --font-sans: 'Red Hat Display', 'Red Hat Display Yedek', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color: var(--murekkep);
+    background: var(--zemin);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-weight: 400;
+    overflow-x: clip;
+  }
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+  h1,
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h3,
+  h4 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--marka);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .koyu :focus-visible {
+    outline-color: #ffffff;
+  }
+  ::selection {
+    background: var(--marka);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .kap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  /* Tipografi ölçeği: 1.25 oranlı, ekranla büyüyen başlıklar. */
+  .bas-dev {
+    font-size: clamp(2.375rem, 1.6rem + 3.9vw, 5.25rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .bas-1 {
+    font-size: clamp(2.125rem, 1.6rem + 2.6vw, 4rem);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .bas-2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .bas-3 {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .giris {
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--metin-2);
+    max-width: 38em;
+  }
+  .ikincil {
+    color: var(--metin-2);
+  }
+  .olcu {
+    max-width: 38em;
+  }
+
+  /* Butonlar: dokunma alanı en az 48 px. */
+  .dugme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 2px solid var(--marka);
+    background: var(--marka);
+    color: #ffffff;
+  }
+  .dugme:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .dugme-ikincil {
+    background: transparent;
+    color: var(--marka);
+  }
+  .koyu .dugme {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--marka);
+  }
+  .koyu .dugme-ikincil {
+    background: transparent;
+    color: #ffffff;
+  }
+
+  .baglanti {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .baglanti:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Durum etiketi: renk değil metin ve işaretle ayrışır. */
+  .durum {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 0.3em 0.7em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    max-width: 100%;
+  }
+  .durum::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .durum[data-durum='gelistiriliyor']::before {
+    background: transparent;
+    border: 1.5px solid currentColor;
+  }
+  .durum[data-durum='demo']::before {
+    border-radius: 1px;
+  }
+
+  .koyu {
+    background: var(--marka);
+    color: #ffffff;
+  }
+  /* Koyu bölümde palet dışı gri yok: tüm metin beyaz. */
+  .koyu .ikincil,
+  .koyu .giris {
+    color: #ffffff;
+  }
+
+  .bolum {
+    padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+  }
+
+  /* Proje görseli: arayüz geri planda, görsel öne çıkar. */
+  .ekran {
+    display: block;
+    background: var(--zemin-2);
+    overflow: hidden;
+    border-radius: 0.375rem;
+    box-shadow: 0 0 0 1px var(--cizgi);
+  }
+  .ekran img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ekran-mobil {
+    border-radius: 1rem;
+  }
+}
+
+/* Hareket yalnızca isteyen kullanıcıya; durağan sürüm varsayılan. */
+@media (prefers-reduced-motion: no-preference) {
+  .ekran img {
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  a:hover .ekran img,
+  a:focus-visible .ekran img {
+    transform: scale(1.015);
+  }
+}
