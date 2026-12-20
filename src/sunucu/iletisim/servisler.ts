@@ -27,7 +27,7 @@ export async function turnstileDogrula(
   }
 }
 
-export const BILDIRIM_ALICI = 'satis@aayazilim.com';
+export const BILDIRIM_ALICI = 'destek@aayazilim.com';
 export const BILDIRIM_GONDEREN = 'A&A Yazılım Web Sitesi <bildirim@send.aayazilim.com>';
 
 export function bildirimIcerigi(b: Basvuru, hizmetAdi: string) {

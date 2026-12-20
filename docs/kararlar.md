@@ -37,8 +37,24 @@ IP bazlı hız sınırı için ayrı bir servis yerine aynı D1 veritabanında `
 ### K11. Hata rengi
 Palete kırmızı eklenmedi. Form hataları ikon, kalın kenarlık ve metinle belirtiliyor.
 
-### K12. İletişim e-postası
-Footer ve iletişim sayfasındaki e-posta adresi `satis@aayazilim.com` (dokümanda bildirimlerin gittiği adres). Farklı bir genel adres istenirse `src/content/firma/firma.yaml`'dan değiştirilir.
+### K12. İletişim e-postası ve form bildirimleri
+Sitede gösterilen iletişim adresi ve form bildirimlerinin gittiği adres `destek@aayazilim.com` (proje sahibinin talimatı, 2026-12-21: "destek kullanılacak, satış değil"). Görev dokümanı bildirim alıcısı olarak `satis@aayazilim.com` diyordu.
 
 ### K13. EN slug'ları
 `/en/services/`, `/en/projects/`, `/en/about/`, `/en/contact/`, `/en/privacy-notice/` (KVKK aydınlatma metni), `/en/privacy-policy/`. Proje slug'ları özel ad olduğu için iki dilde aynı.
+
+## 2026-12-21
+
+### K14. Çerez şeridi
+Görev dokümanı, site çerezsiz olduğu için şerit gerekmediğini söylüyordu. Proje sahibi şerit istedi. Altta kısa bir şerit var: "Sadece zorunlu olanlar" ve "Kabul et" (ayrı bir "Reddet" düğmesi yok, istenen buydu). Seçimin bir karşılığı olsun diye Cloudflare Web Analytics artık build'de `<head>`'e eklenmiyor; yalnızca "Kabul et" seçilince yükleniyor. Seçim `localStorage`'da 12 ay tutuluyor, footer'daki "Çerez tercihleri" ile değiştirilebiliyor. Çerez politikası sayfası eklendi (`/cerez-politikasi/`, `/en/cookie-policy/`).
+
+Not: Şerit KVKK açık rızası yerine geçmez. KVKK kapsamındaki işlemler aydınlatma metnindeki hukuki sebeplere dayanıyor; şerit yalnızca bilgilendiriyor ve isteğe bağlı istatistiği açıp kapatıyor.
+
+### K15. Proje görselleri canlı sitelerden
+Proje sahibinin talimatıyla ekran görüntüleri yerel projelerde bulunamadığı için canlı sitelerden alındı (`scripts/site-ekran-al.mjs`; masaüstü 1600×1000, mobil 780×1688). Sitelerin kendi çerez bantları kapatılarak çekildi. Konfor Temizlik için yalnızca herkese açık site kullanıldı, yönetim paneli çekilmedi. Leo logoları yerel `Demos/cafe-leo` ve `Demos/leo-lounge` projelerinden alındı; Leo Lounge logosu koyu zemin için tasarlandığından lacivert karoda gösteriliyor.
+
+### K16. Proje başlığı altında kısa açıklama
+Projelere `kisaAciklama` alanı eklendi; başlığın altında tek satır olarak gösteriliyor (ör. ORBIT-360: "İnşaat projeleri için interaktif web sunumu").
+
+### K17. Firma künyesi
+Unvan: Anıl Eren YILDIRIM. Ofis olmadığı için adres yalnızca "Büyükçekmece / İstanbul". Vergi bilgisi istenmediği için şemadan ve footer'dan kaldırıldı. İki telefon numarası var.

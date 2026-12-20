@@ -1,6 +1,7 @@
 ad: "onlinemenu-qr"
 slug: onlinemenu-qr
 sira: 4
+kisaAciklama: { tr: "QR menü, NFC stant ve mekân siteleri", en: "QR menus, NFC stands and venue websites" }
 musteri: { tr: "A&A Yazılım (kendi ürünümüz, ORDER altyapısı)", en: "A&A Yazılım (our own product, built on ORDER)" }
 kategoriler: [urunumuz, qr-menu]
 sektor: { tr: "Yeme-içme işletmeleri", en: "Food and beverage businesses" }
@@ -35,14 +36,24 @@ hizmetler: [dijital-menu-ve-nfc, web-tasarim-ve-gelistirme]
 kullananlar:
   - ad: "Cafe Leo Teras"
     url: "https://cafe-leo.onlinemenu-qr.com"
+    logo: ../../assets/projeler/onlinemenu-qr/logo-cafe-leo-teras.svg
+    logoZemin: acik
   - ad: "Leo Lounge"
     url: "https://leo-lounge.onlinemenu-qr.com"
-kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
-kapakAlt: { tr: "onlinemenu-qr ana ekranı", en: "onlinemenu-qr main screen" }
+    logo: ../../assets/projeler/onlinemenu-qr/logo-leo-lounge.png
+    logoZemin: koyu
+kapak: ../../assets/projeler/onlinemenu-qr/masaustu-1.png
+kapakAlt: { tr: "onlinemenu-qr.com ana sayfası", en: "onlinemenu-qr.com home page" }
 ekranlar:
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+  - gorsel: ../../assets/projeler/onlinemenu-qr/masaustu-1.png
     tur: masaustu
-    alt: { tr: "onlinemenu-qr masaüstü ekranı", en: "onlinemenu-qr desktop screen" }
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    alt: { tr: "onlinemenu-qr.com masaüstü ana sayfası", en: "onlinemenu-qr.com desktop home page" }
+  - gorsel: ../../assets/projeler/onlinemenu-qr/mobil-1.png
     tur: mobil
-    alt: { tr: "onlinemenu-qr mobil ekranı", en: "onlinemenu-qr mobile screen" }
+    alt: { tr: "onlinemenu-qr.com mobil ana sayfası", en: "onlinemenu-qr.com mobile home page" }
+  - gorsel: ../../assets/projeler/onlinemenu-qr/mobil-cafe-leo.png
+    tur: mobil
+    alt: { tr: "Cafe Leo Teras QR menüsü", en: "Cafe Leo Teras QR menu" }
+  - gorsel: ../../assets/projeler/onlinemenu-qr/mobil-leo-lounge.png
+    tur: mobil
+    alt: { tr: "Leo Lounge QR menüsü", en: "Leo Lounge QR menu" }

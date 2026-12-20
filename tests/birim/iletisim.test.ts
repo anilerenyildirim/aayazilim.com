@@ -85,7 +85,7 @@ describe('iletisimIsle', () => {
     expect(kayit?.adSoyad).toBe('Ayşe Yılmaz');
     const resend = cagrilar.find((c) => c.url.includes('resend'));
     const gonderilen = JSON.parse(String(resend?.govde));
-    expect(gonderilen.to).toEqual(['satis@aayazilim.com']);
+    expect(gonderilen.to).toEqual(['destek@aayazilim.com']);
     expect(gonderilen.from).toContain('bildirim@send.aayazilim.com');
     expect(gonderilen.reply_to).toBe('ayse@ornek.com');
   });

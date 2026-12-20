@@ -1,0 +1,52 @@
+---
+import { ROTALAR, type Dil, type Metinler } from '../i18n';
+
+interface Props {
+  dil: Dil;
+  m: Metinler;
+  analitikToken?: string;
+}
+const { dil, m, analitikToken } = Astro.props;
+const c = m.genel.cerez;
+---
+
+<section
+  id="cerez-seridi"
+  class="cerez-seridi border-t border-cizgi bg-zemin"
+  aria-label={c.etiket}
+  data-analitik={analitikToken || undefined}
+  hidden
+>
+  <div class="kap flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-4">
+    <p class="text-sm leading-snug lg:text-[0.9375rem]">
+      {c.metin}{' '}
+      <a href={ROTALAR.cerez[dil]} class="baglanti">{c.politika}</a>, <a href={ROTALAR.kvkk[dil]} class="baglanti"
+        >{c.kvkk}</a
+      >.
+    </p>
+    <div class="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:gap-3">
+      <button type="button" class="dugme dugme-ikincil cursor-pointer" data-cerez="zorunlu">{c.zorunlu}</button>
+      <button type="button" class="dugme cursor-pointer" data-cerez="kabul">{c.kabul}</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cerez-seridi {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    box-shadow: 0 -1px 0 var(--cizgi);
+  }
+  .cerez-seridi .dugme {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+</style>
+
+<script>
+  import { cerezSeridiniBaglat } from '../scripts/cerez';
+  cerezSeridiniBaglat();
+</script>

@@ -8,7 +8,7 @@ guncelleme: "TEYİT: effective date"
 
 ## Data controller
 
-Under Turkish Personal Data Protection Law No. 6698 ("KVKK"), the data controller is TEYİT: full legal name of the sole proprietorship and owner's name, trading as A&A Yazılım ("A&A Yazılım"), address: TEYİT: full address.
+Under Turkish Personal Data Protection Law No. 6698 ("KVKK"), the data controller is Anıl Eren YILDIRIM, a sole proprietorship trading as A&A Yazılım ("A&A Yazılım"). Location: Büyükçekmece / İstanbul. Contact: destek@aayazilim.com.
 
 ## What data we process
 
@@ -16,9 +16,9 @@ Under Turkish Personal Data Protection Law No. 6698 ("KVKK"), the data controlle
 
 **Technical data processed for security:** when you submit the form, your IP address is irreversibly transformed with a secret key (HMAC) to apply a short-term submission limit. Your raw IP address is not stored. For bot protection, Cloudflare Turnstile processes technical signals from your browser and connection.
 
-**Site usage data:** Cloudflare Web Analytics records aggregate visit statistics (such as page visited, referring site, browser type and country) without cookies and without identifying you.
+**Site usage data:** only if you choose "Accept" in the cookie strip, Cloudflare Web Analytics records aggregate visit statistics (such as page visited, referring site, browser type and country) without cookies and without identifying you.
 
-The site does not use cookies.
+The site does not use advertising or tracking cookies. See the [cookie policy](/en/cookie-policy/) for details.
 
 ## Purposes and legal grounds
 
@@ -47,4 +47,4 @@ Form submissions are kept for TEYİT: retention period and deleted when it ends.
 
 Under KVKK Art. 11, you have the right to learn whether your personal data is processed; to request information if it is; to learn the purpose of processing and whether it is used accordingly; to know the third parties it is transferred to; to request correction if it is incomplete or inaccurate, and deletion or destruction; to request that these actions be notified to third parties it was transferred to; to object to a result against you arising solely from automated analysis; and to claim compensation for damage caused by unlawful processing.
 
-You can send your requests by email to satis@aayazilim.com or in writing to the address above. Requests are answered free of charge within 30 days at most.
+You can send your requests by email to destek@aayazilim.com. Requests are answered free of charge within 30 days at most.

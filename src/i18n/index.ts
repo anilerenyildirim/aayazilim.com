@@ -14,6 +14,7 @@ export const ROTALAR = {
   iletisim: { tr: '/iletisim/', en: '/en/contact/' },
   kvkk: { tr: '/kvkk-aydinlatma-metni/', en: '/en/privacy-notice/' },
   gizlilik: { tr: '/gizlilik-politikasi/', en: '/en/privacy-policy/' },
+  cerez: { tr: '/cerez-politikasi/', en: '/en/cookie-policy/' },
 } as const satisfies Record<string, Record<Dil, string>>;
 
 export type SayfaAnahtari = keyof typeof ROTALAR;

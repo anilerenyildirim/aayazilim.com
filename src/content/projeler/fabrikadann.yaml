@@ -1,6 +1,7 @@
 ad: "fabrikadann"
 slug: fabrikadann
 sira: 1
+kisaAciklama: { tr: "Canlı e-ticaret platformumuz", en: "Our live e-commerce platform" }
 musteri: { tr: "fabrikadann markası (A&A Yazılım e-ticaret platformu)", en: "The fabrikadann brand (A&A Yazılım e-commerce platform)" }
 kategoriler: [e-ticaret, urunumuz]
 sektor: { tr: "Ayakkabı e-ticareti", en: "Footwear e-commerce" }
@@ -29,12 +30,12 @@ yapilanlar:
     - "Mobile app (in development)"
 logoIzni: true
 hizmetler: [e-ticaret-cozumleri]
-kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
-kapakAlt: { tr: "fabrikadann mağazası ana ekranı", en: "fabrikadann store main screen" }
+kapak: ../../assets/projeler/fabrikadann/masaustu-1.png
+kapakAlt: { tr: "fabrikadann.com ana sayfası", en: "fabrikadann.com home page" }
 ekranlar:
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+  - gorsel: ../../assets/projeler/fabrikadann/masaustu-1.png
     tur: masaustu
-    alt: { tr: "fabrikadann mağazası masaüstü ekranı", en: "fabrikadann store desktop screen" }
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    alt: { tr: "fabrikadann.com masaüstü ana sayfası", en: "fabrikadann.com desktop home page" }
+  - gorsel: ../../assets/projeler/fabrikadann/mobil-1.png
     tur: mobil
-    alt: { tr: "fabrikadann mağazası mobil ekranı", en: "fabrikadann store mobile screen" }
+    alt: { tr: "fabrikadann.com mobil ana sayfası", en: "fabrikadann.com mobile home page" }

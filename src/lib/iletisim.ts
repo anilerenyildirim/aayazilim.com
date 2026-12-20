@@ -1,8 +1,7 @@
 import { teyitMi } from '../i18n';
 
-/** tel: bağlantısı; numara TEYİT ise yok. */
-export function telBaglantisi(telefon: string): string | undefined {
-  if (teyitMi(telefon)) return undefined;
+/** tel: bağlantısı. */
+export function telBaglantisi(telefon: string): string {
   return `tel:${telefon.replace(/[^\d+]/g, '')}`;
 }
 

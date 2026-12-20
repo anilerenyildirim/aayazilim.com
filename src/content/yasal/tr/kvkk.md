@@ -8,7 +8,7 @@ guncelleme: "TEYİT: yürürlük tarihi"
 
 ## Veri sorumlusu
 
-6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında veri sorumlusu, A&A Yazılım markasıyla faaliyet gösteren TEYİT: şahıs işletmesi tam unvanı ve sahibinin adı soyadı ("A&A Yazılım"), adres: TEYİT: açık adres.
+6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında veri sorumlusu, A&A Yazılım markasıyla faaliyet gösteren şahıs işletmesi Anıl Eren YILDIRIM'dır ("A&A Yazılım"). Konum: Büyükçekmece / İstanbul. İletişim: destek@aayazilim.com.
 
 ## Hangi verileri işliyoruz
 
@@ -16,9 +16,9 @@ guncelleme: "TEYİT: yürürlük tarihi"
 
 **Güvenlik için işlenen teknik veriler:** formu gönderdiğinizde IP adresiniz, kısa süreli gönderim sınırı uygulamak için gizli bir anahtarla geri döndürülemez biçimde dönüştürülür (HMAC). Ham IP adresiniz kaydedilmez. Bot koruması için Cloudflare Turnstile, tarayıcınıza ve bağlantınıza ait teknik sinyalleri işler.
 
-**Site kullanım verileri:** Cloudflare Web Analytics ile çerez kullanmadan, kimliğinizi belirlemeye yönelik olmayan toplu ziyaret istatistikleri (ziyaret edilen sayfa, yönlendiren site, tarayıcı türü, ülke gibi) tutulur.
+**Site kullanım verileri:** yalnızca çerez şeridinde "Kabul et" seçilirse, Cloudflare Web Analytics ile çerez kullanmadan, kimliğinizi belirlemeye yönelik olmayan toplu ziyaret istatistikleri (ziyaret edilen sayfa, yönlendiren site, tarayıcı türü, ülke gibi) tutulur.
 
-Sitede çerez kullanılmaz.
+Sitede reklam veya takip çerezi kullanılmaz. Ayrıntılar için [çerez politikasını](/cerez-politikasi/) okuyabilirsiniz.
 
 ## Hangi amaçla ve hangi hukuki sebeple
 
@@ -47,4 +47,4 @@ Form kayıtları TEYİT: saklama süresi boyunca saklanır, süre dolduğunda si
 
 KVKK m.11 uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.
 
-Başvurularınızı satis@aayazilim.com adresine e-posta ile veya yukarıdaki adrese yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+Başvurularınızı destek@aayazilim.com adresine e-posta ile iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.

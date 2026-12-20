@@ -10,7 +10,7 @@ This policy explains how your data is processed when you visit the website at aa
 
 ## Cookies
 
-This site does not use cookies. Visit statistics are measured with Cloudflare Web Analytics, which does not use cookies. For this reason no cookie consent is requested.
+This site does not use advertising or tracking cookies. On your first visit you choose "Necessary only" or "Accept" in the strip at the bottom; your choice is stored in your browser. Visit statistics (Cloudflare Web Analytics, which does not use cookies) run only if you choose "Accept". See the [cookie policy](/en/cookie-policy/) for details.
 
 ## Contact form
 
@@ -22,7 +22,7 @@ Cloudflare Turnstile protects the form against automated submissions. Turnstile 
 
 ## Visit statistics
 
-Cloudflare Web Analytics measures aggregate information such as page visited, referring site, browser type and country, without identifying you and without cookies.
+If you choose "Accept", Cloudflare Web Analytics measures aggregate information such as page visited, referring site, browser type and country, without identifying you and without cookies.
 
 ## Retention
 
@@ -34,4 +34,4 @@ The site is served over HTTPS only. Only A&A Yazılım can access form submissio
 
 ## Contact
 
-For privacy questions, write to satis@aayazilim.com.
+For privacy questions, write to destek@aayazilim.com.

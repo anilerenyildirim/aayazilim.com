@@ -28,6 +28,14 @@ genel:
     qr-menu: "QR menü"
     urunumuz: "Kendi ürünümüz"
     interaktif: "İnteraktif tanıtım"
+  cerez:
+    etiket: "Çerez tercihi"
+    metin: "Bu site, çalışması için gereken zorunlu teknik verileri kullanır. Kabul ederseniz çerez kullanmayan ziyaret istatistikleri de açılır."
+    politika: "Çerez politikası"
+    kvkk: "KVKK aydınlatma metni"
+    zorunlu: "Sadece zorunlu olanlar"
+    kabul: "Kabul et"
+    degistir: "Çerez tercihleri"
   footer:
     aciklama: "İşletmeler için web sitesi, e-ticaret, özel yazılım ve işletme yazılımları geliştiriyoruz."
     sayfalar: "Sayfalar"
@@ -35,11 +43,11 @@ genel:
     kunye: "Künye"
     unvan: "Unvan"
     adres: "Adres"
-    vergi: "Vergi dairesi ve numarası"
     eposta: "E-posta"
     telefon: "Telefon"
     kvkk: "KVKK aydınlatma metni"
     gizlilik: "Gizlilik politikası"
+    cerez: "Çerez politikası"
     telif: "© {yil} A&A Yazılım"
 
 anasayfa:

@@ -10,7 +10,7 @@ Bu politika, aayazilim.com adresindeki web sitesini ziyaret ettiğinizde ve ilet
 
 ## Çerezler
 
-Bu site çerez kullanmaz. Ziyaret istatistikleri için çerez kullanmayan Cloudflare Web Analytics kullanılır. Bu nedenle çerez onayı istenmez.
+Bu site reklam veya takip çerezi kullanmaz. Siteye ilk girişinizde alttaki şeritten "Sadece zorunlu olanlar" ya da "Kabul et" seçeneğini seçersiniz; seçiminiz tarayıcınızda saklanır. Ziyaret istatistikleri (çerez kullanmayan Cloudflare Web Analytics) yalnızca "Kabul et" seçildiğinde çalışır. Ayrıntılar için [çerez politikasını](/cerez-politikasi/) okuyabilirsiniz.
 
 ## İletişim formu
 
@@ -22,7 +22,7 @@ Formun otomatik gönderimlere karşı korunması için Cloudflare Turnstile kull
 
 ## Ziyaret istatistikleri
 
-Cloudflare Web Analytics; ziyaret edilen sayfa, yönlendiren site, tarayıcı türü ve ülke gibi toplu bilgileri, sizi tanımlamadan ve çerez kullanmadan ölçer.
+"Kabul et" seçildiğinde Cloudflare Web Analytics; ziyaret edilen sayfa, yönlendiren site, tarayıcı türü ve ülke gibi toplu bilgileri, sizi tanımlamadan ve çerez kullanmadan ölçer.
 
 ## Saklama süresi
 
@@ -34,4 +34,4 @@ Site yalnızca HTTPS üzerinden sunulur. Form kayıtlarına yalnızca A&A Yazıl
 
 ## İletişim
 
-Gizlilikle ilgili sorularınız için satis@aayazilim.com adresine yazabilirsiniz.
+Gizlilikle ilgili sorularınız için destek@aayazilim.com adresine yazabilirsiniz.

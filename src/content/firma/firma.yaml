@@ -1,17 +1,16 @@
-# Firma künyesi. Kaynak: assets-kaynak/bilgi/firma.md (henüz yok). TEYİT olanlar doldurulmalı.
-# T.C. kimlik numarası hiçbir yere yazılmaz.
+# Firma künyesi. T.C. kimlik numarası hiçbir yere yazılmaz. Ofis olmadığı için yalnızca genel konum yazılır.
 marka: "A&A Yazılım"
-unvan: "TEYİT: şahıs işletmesi tam unvanı"
-sahibi: "TEYİT: işletme sahibinin adı soyadı"
-adres: "TEYİT: açık adres"
-vergiDairesi: "TEYİT: vergi dairesi"
-vergiNo: "TEYİT: vergi numarası"
-eposta: "satis@aayazilim.com"
-telefon: "TEYİT: telefon numarası (+90 ile)"
-whatsapp: "TEYİT: WhatsApp numarası (yalnızca rakam, 90 ile başlayan)"
+unvan: "Anıl Eren YILDIRIM"
+sahibi: "Anıl Eren YILDIRIM"
+adres: "Büyükçekmece / İstanbul"
+eposta: "destek@aayazilim.com"
+telefonlar:
+  - "+90 543 817 22 35"
+  - "+90 546 729 57 48"
+whatsapp: "TEYİT: WhatsApp hattı hangi numara (yalnızca rakam, 90 ile başlayan)"
 sosyal: []
 kurucular:
-  - ad: "TEYİT: 1. kurucunun adı soyadı"
-    rol: { tr: "TEYİT: 1. kurucunun rolü", en: "TEYİT: role of the first founder" }
-  - ad: "TEYİT: 2. kurucunun adı soyadı"
-    rol: { tr: "TEYİT: 2. kurucunun rolü", en: "TEYİT: role of the second founder" }
+  - ad: "Anıl Eren YILDIRIM"
+    rol: { tr: "Kurucu, Proje Yöneticisi", en: "Founder, Project Manager" }
+  - ad: "Alperen GÖKDUMAN"
+    rol: { tr: "Kurucu Ortak, Yazılım Geliştirici", en: "Co-Founder, Software Developer" }

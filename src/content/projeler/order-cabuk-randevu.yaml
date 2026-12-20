@@ -1,6 +1,7 @@
 ad: "ORDER (Çabuk Randevu)"
 slug: order-cabuk-randevu
 sira: 3
+kisaAciklama: { tr: "Hizmet işletmeleri için randevu ve müşteri takip sistemi", en: "Booking and customer management system for service businesses" }
 musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)" }
 kategoriler: [urunumuz]
 sektor: { tr: "Hizmet işletmeleri", en: "Service businesses" }
@@ -32,12 +33,12 @@ yapilanlar:
     - "Modules for specific business types: queue and appointments, tattoo sessions and deposits, car wash packages and vehicle tracking, gym memberships and classes"
 logoIzni: true
 hizmetler: [isletme-yazilimlari]
-kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
-kapakAlt: { tr: "ORDER ana ekranı", en: "ORDER main screen" }
+kapak: ../../assets/projeler/order-cabuk-randevu/masaustu-1.png
+kapakAlt: { tr: "ORDER tanıtım sitesi ana sayfası", en: "ORDER product website home page" }
 ekranlar:
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/masaustu-1.png
     tur: masaustu
-    alt: { tr: "ORDER masaüstü ekranı", en: "ORDER desktop screen" }
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    alt: { tr: "ORDER tanıtım sitesi masaüstü ana sayfası", en: "ORDER product website desktop home page" }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/mobil-1.png
     tur: mobil
-    alt: { tr: "ORDER mobil ekranı", en: "ORDER mobile screen" }
+    alt: { tr: "ORDER tanıtım sitesi, mobil", en: "ORDER product website, mobile" }

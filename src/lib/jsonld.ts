@@ -2,7 +2,7 @@ import { SITE, teyitMi, type Dil } from '../i18n';
 
 type Firma = {
   eposta: string;
-  telefon: string;
+  telefonlar: string[];
   adres: string;
   unvan: string;
   sosyal: { url: string }[];
@@ -18,9 +18,10 @@ export function kurumSemasi(f: Firma) {
     logo: `${SITE}/icon-512.png`,
     email: f.eposta,
   };
-  if (!teyitMi(f.telefon)) org.telephone = f.telefon;
+  org.telephone = f.telefonlar[0];
+  org.contactPoint = f.telefonlar.map((t) => ({ '@type': 'ContactPoint', telephone: t, email: f.eposta, contactType: 'customer service', availableLanguage: ['Turkish', 'English'] }));
   if (!teyitMi(f.unvan)) org.legalName = f.unvan;
-  if (!teyitMi(f.adres)) org.address = { '@type': 'PostalAddress', streetAddress: f.adres, addressCountry: 'TR' };
+  if (!teyitMi(f.adres)) org.address = { '@type': 'PostalAddress', addressLocality: 'Büyükçekmece', addressRegion: 'İstanbul', addressCountry: 'TR' };
   if (f.sosyal.length) org.sameAs = f.sosyal.map((s) => s.url);
 
   const site = {

@@ -45,6 +45,8 @@ const projeler = defineCollection({
       ad: z.string().min(1),
       slug: z.string().regex(/^[a-z0-9-]+$/),
       sira: z.number().int(),
+      /** Başlığın altında görünen tek satırlık açıklama. */
+      kisaAciklama: ceviri,
       musteri: z.union([ceviri, teyit]),
       kategoriler: z.array(z.enum(KATEGORILER)).min(1),
       sektor: ceviri,
@@ -68,7 +70,13 @@ const projeler = defineCollection({
       logo: image().optional(),
       /** Ürünü kullanan işletmeler (yalnızca izinli olanlar). Logo yoksa ad yazılır. */
       kullananlar: z
-        .array(z.object({ ad: z.string().min(1), url: z.url().optional(), logo: image().optional() }))
+        .array(z.object({
+            ad: z.string().min(1),
+            url: z.url().optional(),
+            logo: image().optional(),
+            /** Logo hangi zeminde okunuyor: koyu zemin için tasarlanmış logolar lacivert karoda gösterilir. */
+            logoZemin: z.enum(['acik', 'koyu']).default('acik'),
+          }))
         .optional(),
       hizmetler: z.array(z.enum(HIZMET_SLUGLARI)),
       not: z.string().optional(),
@@ -91,10 +99,8 @@ const firma = defineCollection({
     unvan: z.string(),
     sahibi: z.string(),
     adres: z.string(),
-    vergiDairesi: z.string(),
-    vergiNo: z.string(),
     eposta: z.email(),
-    telefon: z.string(),
+    telefonlar: z.array(z.string()).min(1),
     whatsapp: z.string(),
     sosyal: z.array(z.object({ ad: z.string(), url: z.url() })),
     kurucular: z.array(z.object({ ad: z.string(), rol: ceviri })),
@@ -126,9 +132,10 @@ const metinler = defineCollection({
       yerTutucu: s,
       durum: z.record(z.enum(DURUMLAR), s),
       kategoriler: z.record(z.enum(KATEGORILER), s),
+      cerez: z.strictObject({ etiket: s, metin: s, politika: s, kvkk: s, zorunlu: s, kabul: s, degistir: s }),
       footer: z.strictObject({
-        aciklama: s, sayfalar: s, iletisim: s, kunye: s, unvan: s, adres: s, vergi: s,
-        eposta: s, telefon: s, kvkk: s, gizlilik: s, telif: s,
+        aciklama: s, sayfalar: s, iletisim: s, kunye: s, unvan: s, adres: s,
+        eposta: s, telefon: s, kvkk: s, gizlilik: s, cerez: s, telif: s,
       }),
     }),
     anasayfa: z.strictObject({

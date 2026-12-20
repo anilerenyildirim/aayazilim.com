@@ -28,6 +28,14 @@ genel:
     qr-menu: "QR menu"
     urunumuz: "Our product"
     interaktif: "Interactive presentation"
+  cerez:
+    etiket: "Cookie preference"
+    metin: "This site uses technical data it needs to work. If you accept, cookieless visit statistics are also enabled."
+    politika: "Cookie policy"
+    kvkk: "Privacy notice"
+    zorunlu: "Necessary only"
+    kabul: "Accept"
+    degistir: "Cookie preferences"
   footer:
     aciklama: "We build websites, online stores, custom software and business software for companies."
     sayfalar: "Pages"
@@ -35,11 +43,11 @@ genel:
     kunye: "Company details"
     unvan: "Legal name"
     adres: "Address"
-    vergi: "Tax office and number"
     eposta: "Email"
     telefon: "Phone"
     kvkk: "Privacy notice (KVKK)"
     gizlilik: "Privacy policy"
+    cerez: "Cookie policy"
     telif: "© {yil} A&A Yazılım"
 
 anasayfa:

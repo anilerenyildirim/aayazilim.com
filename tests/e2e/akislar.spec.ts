@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
 
+// Çerez şeridi akış testlerinde tıklamaların önüne geçmesin: tercih önceden verilmiş sayılır.
+// (Şeridin kendisi aşağıdaki "çerez şeridi" testlerinde ayrıca sınanır.)
+test.beforeEach(async ({ context }, info) => {
+  if (info.title.startsWith('çerez')) return;
+  await context.addInitScript(() =>
+    localStorage.setItem('aa-cerez-tercihi', JSON.stringify({ secim: 'zorunlu', zaman: Date.now() })),
+  );
+});
+
 test('ana sayfa açılır, teklif al iletişime götürür', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('İşletmenizin her gün kullandığı yazılımı yapıyoruz.');
@@ -103,10 +112,33 @@ test.describe('iletişim formu', () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto('/iletisim/');
-    await expect(page.locator('main').getByRole('link', { name: 'satis@aayazilim.com' })).toBeVisible();
+    await expect(page.locator('main').getByRole('link', { name: 'destek@aayazilim.com' })).toBeVisible();
     // Playwright'ın JS kapatması ayrıştırıcıyı etkilemiyor (<noscript> çizilmiyor);
     // gerçek tarayıcıda çizilen uyarının HTML'de olduğunu doğruluyoruz.
     expect(await page.content()).toMatch(/<noscript>[^]*Formu kullanmak için tarayıcınızda JavaScript açık olmalı\./);
     await ctx.close();
+  });
+});
+
+test.describe('çerez şeridi', () => {
+  test('çerez: ilk girişte görünür, "Sadece zorunlu olanlar" ile kapanır ve analitik yüklenmez', async ({ page }) => {
+    await page.goto('/');
+    const serit = page.getByRole('region', { name: 'Çerez tercihi' });
+    await expect(serit).toBeVisible();
+    await expect(serit.getByRole('link', { name: 'Çerez politikası' })).toHaveAttribute('href', '/cerez-politikasi/');
+    await serit.getByRole('button', { name: 'Sadece zorunlu olanlar' }).click();
+    await expect(serit).toBeHidden();
+    await page.goto('/projeler/');
+    await expect(page.getByRole('region', { name: 'Çerez tercihi' })).toBeHidden();
+    expect(await page.locator('script[src*="cloudflareinsights"]').count()).toBe(0);
+  });
+
+  test('çerez: "Kabul et" seçimi saklanır, footer bağlantısı şeridi yeniden açar', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Kabul et' }).click();
+    const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem('aa-cerez-tercihi') ?? '{}').secim);
+    expect(kayit).toBe('kabul');
+    await page.getByRole('button', { name: 'Çerez tercihleri' }).click();
+    await expect(page.getByRole('region', { name: 'Çerez tercihi' })).toBeVisible();
   });
 });

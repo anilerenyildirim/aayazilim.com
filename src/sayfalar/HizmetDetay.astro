@@ -106,6 +106,7 @@ const kirintilar = [
                   <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw" />
                   <h3 class="bas-3 mt-5 group-hover:underline group-hover:underline-offset-4">{p.ad}</h3>
                 </a>
+                <p class="mt-1 font-medium">{p.kisaAciklama[dil]}</p>
                 <p class="ikincil mt-1">{ce(p.sektor, dil)}</p>
                 <DurumEtiketi durum={p.durum} m={m} class="mt-3" />
               </li>

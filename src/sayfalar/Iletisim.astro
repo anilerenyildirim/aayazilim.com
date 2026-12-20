@@ -14,7 +14,6 @@ const s = m.iletisim;
 const fm = s.form;
 const f = await firma();
 const hizmetler = await hizmetleriAl();
-const tel = telBaglantisi(f.telefon);
 const wa = whatsappBaglantisi(f.whatsapp);
 const kirintilar = [
   { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
@@ -199,9 +198,15 @@ const alanSinifi =
             </div>
             <div>
               <dt class="ikincil text-[0.9375rem]">{m.genel.footer.telefon}</dt>
-              <dd>
-                {tel ? <a href={tel} class="baglanti inline-flex min-h-11 items-center text-lg">{f.telefon}</a> : <span class="text-lg">{f.telefon}</span>}
-              </dd>
+              {
+                f.telefonlar.map((t) => (
+                  <dd>
+                    <a href={telBaglantisi(t)} class="baglanti inline-flex min-h-11 items-center text-lg">
+                      {t}
+                    </a>
+                  </dd>
+                ))
+              }
             </div>
             <div>
               <dt class="ikincil text-[0.9375rem]">WhatsApp</dt>

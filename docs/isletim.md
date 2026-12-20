@@ -76,11 +76,12 @@ Mail gitmese de kayıt D1'de durur; bu sorguyla kaçan talepler bulunur. Functio
 ## Resend
 
 - `send.aayazilim.com` alt alanını Resend'de doğrulayın (SPF, DKIM DNS kayıtları).
-- Gönderen: `bildirim@send.aayazilim.com`, alıcı: `satis@aayazilim.com`, `reply_to`: formu dolduranın adresi.
+- Gönderen: `bildirim@send.aayazilim.com`, alıcı: `destek@aayazilim.com`, `reply_to`: formu dolduranın adresi.
 
 ## Turnstile
 
 - Cloudflare > Turnstile'da `aayazilim.com` için bir site oluşturun, site ve gizli anahtarı ortam değişkenlerine girin.
+- Web Analytics beacon'ı yalnızca ziyaretçi çerez şeridinde "Kabul et" derse yüklenir (`src/scripts/cerez.ts`). Cloudflare panelinde Web Analytics'in otomatik enjeksiyonunu kapalı tutun.
 - Preview build'de anahtar yoksa Cloudflare'in her zaman geçen test anahtarı kullanılır. Production build'de anahtar yoksa sayfaya TEYİT yazılır ve build durur.
 
 ## Alan adı

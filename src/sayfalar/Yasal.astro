@@ -6,7 +6,7 @@ import { ROTALAR, metinler, rota, type Dil } from '../i18n';
 
 interface Props {
   dil: Dil;
-  sayfa: 'kvkk' | 'gizlilik';
+  sayfa: 'kvkk' | 'gizlilik' | 'cerez';
 }
 const { dil, sayfa } = Astro.props;
 const m = await metinler(dil);
@@ -52,6 +52,35 @@ const kirintilar = [
   .yasal-metin :global(a) {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+  .yasal-metin :global(table) {
+    width: 100%;
+    table-layout: fixed;
+    margin-top: 1rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .yasal-metin :global(th),
+  .yasal-metin :global(td) {
+    border: 1px solid var(--cizgi);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  @media (max-width: 40rem) {
+    .yasal-metin :global(th),
+    .yasal-metin :global(td) {
+      padding: 0.4rem;
+      font-size: 0.8125rem;
+    }
+  }
+  .yasal-metin :global(code) {
+    font-size: 0.875em;
+    background: var(--zemin-2);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
   }
   .yasal-metin :global(strong) {
     font-weight: 700;

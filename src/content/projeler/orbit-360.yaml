@@ -1,6 +1,7 @@
 ad: "ORBIT-360"
 slug: orbit-360
 sira: 6
+kisaAciklama: { tr: "İnşaat projeleri için interaktif web sunumu", en: "Interactive web presentation for construction projects" }
 musteri: { tr: "A&A Yazılım (kendi projemiz)", en: "A&A Yazılım (our own project)" }
 kategoriler: [interaktif]
 sektor: { tr: "İnşaat ve gayrimenkul", en: "Construction and real estate" }

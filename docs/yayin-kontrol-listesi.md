@@ -22,7 +22,7 @@ Deploy ve push yalnızca proje sahibinin onayıyla yapılır.
 
 ## Yayından sonra
 
-- [ ] Canlı sitede formdan deneme gönderimi: D1'de kayıt `gonderildi`, `satis@aayazilim.com`'a mail geldi, "Yanıtla" müşteri adresine gidiyor
+- [ ] Canlı sitede formdan deneme gönderimi: D1'de kayıt `gonderildi`, `destek@aayazilim.com`'a mail geldi, "Yanıtla" müşteri adresine gidiyor
 - [ ] `https://www.aayazilim.com/` → `https://aayazilim.com/` 301
 - [ ] `*.pages.dev` adresinde `X-Robots-Tag: noindex` var, ana alan adında yok
 - [ ] Canlı sitede güvenlik başlıkları (securityheaders.com veya `curl -I`)

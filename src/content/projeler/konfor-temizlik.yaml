@@ -1,6 +1,7 @@
 ad: "Konfor Temizlik"
 slug: konfor-temizlik
 sira: 2
+kisaAciklama: { tr: "Muhasebe, sipariş ve müşteri paneli, WhatsApp entegrasyonu", en: "Accounting, order and customer panel with WhatsApp integration" }
 musteri: { tr: "Konfor Temizlik", en: "Konfor Temizlik" }
 kategoriler: [ozel-yazilim, web]
 sektor: { tr: "Temizlik hizmetleri", en: "Cleaning services" }
@@ -29,12 +30,12 @@ yapilanlar:
 logoIzni: false
 hizmetler: [ozel-yazilim-gelistirme, web-tasarim-ve-gelistirme]
 not: "Panel yalnızca genel işleviyle anlatılır; altyapı ve güvenlik ayrıntısı yazılmaz. Panel görselleri yalnızca sahte veriyle çekilmiş olmalı."
-kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
-kapakAlt: { tr: "Konfor Temizlik ana ekranı", en: "Konfor Temizlik main screen" }
+kapak: ../../assets/projeler/konfor-temizlik/masaustu-1.png
+kapakAlt: { tr: "konfortemizlik.com ana sayfası", en: "konfortemizlik.com home page" }
 ekranlar:
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+  - gorsel: ../../assets/projeler/konfor-temizlik/masaustu-1.png
     tur: masaustu
-    alt: { tr: "Konfor Temizlik masaüstü ekranı", en: "Konfor Temizlik desktop screen" }
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    alt: { tr: "konfortemizlik.com masaüstü ana sayfası", en: "konfortemizlik.com desktop home page" }
+  - gorsel: ../../assets/projeler/konfor-temizlik/mobil-1.png
     tur: mobil
-    alt: { tr: "Konfor Temizlik mobil ekranı", en: "Konfor Temizlik mobile screen" }
+    alt: { tr: "konfortemizlik.com mobil ana sayfası", en: "konfortemizlik.com mobile home page" }

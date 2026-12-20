@@ -8,6 +8,7 @@ const yollar = [
   '/yok/',
 ];
 
+// Şerit açıkken de denetlensin: tercih kaydedilmez.
 for (const yol of yollar) {
   test(`axe ${yol}`, async ({ page }) => {
     await page.goto(yol);

@@ -40,6 +40,7 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
     <div class="kap">
       <Kirinti kirintilar={kirintilar} etiket={m.genel.anaSayfa} />
       <h1 id="sayfa-baslik" class="bas-dev mt-8 lg:mt-12">{p.ad}</h1>
+      <p class="bas-3 mt-4">{p.kisaAciklama[dil]}</p>
       <p class="giris mt-6">{ce(p.ozet, dil)}</p>
       {p.durum === 'gelistiriliyor' && <p class="mt-6 font-medium">{d.gelistiriliyorNotu}</p>}
       {p.durumNotu && <p class="mt-6 font-medium">{p.durumNotu[dil]}</p>}
@@ -116,9 +117,15 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
           p.kullananlar && p.kullananlar.length > 0 && (
             <div>
               <h2 class="bas-2">{d.kullananlar}</h2>
-              <ul class="mt-6 flex flex-wrap items-center gap-x-10 gap-y-6">
+              <ul class="mt-6 flex flex-wrap items-center gap-6">
                 {p.kullananlar.map((k) => {
-                  const icerik = k.logo ? <Image src={k.logo} alt={k.ad} class="h-14 w-auto" loading="lazy" /> : <span class="bas-3">{k.ad}</span>;
+                  const icerik = k.logo ? (
+                    <span class:list={['logo-karo', k.logoZemin === 'koyu' ? 'bg-marka' : 'bg-zemin-2']}>
+                      <Image src={k.logo} alt={k.ad} class="h-20 w-auto" loading="lazy" />
+                    </span>
+                  ) : (
+                    <span class="bas-3">{k.ad}</span>
+                  );
                   return (
                     <li>
                       {k.url ? (
@@ -202,3 +209,13 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
 
   <TeklifCagrisi dil={dil} m={m} baslik={m.anasayfa.kapanis.baslik} />
 </Temel>
+
+<style>
+  .logo-karo {
+    display: grid;
+    place-items: center;
+    width: 11rem;
+    height: 8rem;
+    border-radius: 0.375rem;
+  }
+</style>

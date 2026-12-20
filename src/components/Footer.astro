@@ -9,7 +9,6 @@ interface Props {
 }
 const { dil, m } = Astro.props;
 const f = await firma();
-const tel = telBaglantisi(f.telefon);
 const wa = whatsappBaglantisi(f.whatsapp);
 const sayfalar = [
   { yol: ROTALAR.hizmetler[dil], ad: m.genel.menu.hizmetler },
@@ -51,9 +50,15 @@ const yil = new Date().getFullYear();
         <li>
           <a href={`mailto:${f.eposta}`} class="baglanti inline-flex min-h-11 items-center">{f.eposta}</a>
         </li>
-        <li>
-          {tel ? <a href={tel} class="baglanti inline-flex min-h-11 items-center">{f.telefon}</a> : <span class="inline-flex min-h-11 items-center">{f.telefon}</span>}
-        </li>
+        {
+          f.telefonlar.map((t) => (
+            <li>
+              <a href={telBaglantisi(t)} class="baglanti inline-flex min-h-11 items-center">
+                {t}
+              </a>
+            </li>
+          ))
+        }
         <li>
           {
             wa ? (
@@ -75,16 +80,10 @@ const yil = new Date().getFullYear();
         <div>
           <dt class="sr-only">{m.genel.footer.unvan}</dt>
           <dd>{f.unvan}</dd>
-          <dd>{f.sahibi}</dd>
         </div>
         <div>
           <dt class="sr-only">{m.genel.footer.adres}</dt>
           <dd>{f.adres}</dd>
-        </div>
-        <div>
-          <dt class="sr-only">{m.genel.footer.vergi}</dt>
-          <dd>{f.vergiDairesi}</dd>
-          <dd>{f.vergiNo}</dd>
         </div>
       </dl>
     </div>
@@ -98,6 +97,14 @@ const yil = new Date().getFullYear();
         <li><a href={ROTALAR.kvkk[dil]} class="baglanti inline-flex min-h-11 items-center">{m.genel.footer.kvkk}</a></li>
         <li>
           <a href={ROTALAR.gizlilik[dil]} class="baglanti inline-flex min-h-11 items-center">{m.genel.footer.gizlilik}</a>
+        </li>
+        <li>
+          <a href={ROTALAR.cerez[dil]} class="baglanti inline-flex min-h-11 items-center">{m.genel.footer.cerez}</a>
+        </li>
+        <li>
+          <button type="button" data-cerez-ac class="baglanti inline-flex min-h-11 cursor-pointer items-center">
+            {m.genel.cerez.degistir}
+          </button>
         </li>
       </ul>
     </div>
