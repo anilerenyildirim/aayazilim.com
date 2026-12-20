@@ -47,5 +47,5 @@ sss:
       en: "Yes. Apartment availability is set up to be updatable."
   - soru: { tr: "Örnek bir çalışma görebilir miyim?", en: "Can I see an example?" }
     cevap:
-      tr: "Akıntı 20 adlı konsept çalışmamızı inceleyebilirsiniz. Bu çalışma gerçek bir inşaat projesi değil, bir demodur."
-      en: "You can look at our concept work Akıntı 20. It is a demo, not a real construction project."
+      tr: "ORBIT-360 adlı interaktif sunum projemizi inceleyebilirsiniz. Gösterilen çalışma gerçek bir inşaat projesi değil, bir demodur."
+      en: "You can look at ORBIT-360, our interactive presentation project. The work shown is a demo, not a real construction project."

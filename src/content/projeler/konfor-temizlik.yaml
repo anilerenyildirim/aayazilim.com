@@ -1,28 +1,34 @@
 ad: "Konfor Temizlik"
 slug: konfor-temizlik
-sira: 1
+sira: 2
 musteri: { tr: "Konfor Temizlik", en: "Konfor Temizlik" }
 kategoriler: [ozel-yazilim, web]
 sektor: { tr: "Temizlik hizmetleri", en: "Cleaning services" }
-durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+durum: yayinda
 oneCikan: true
 url: "https://konfortemizlik.com"
 ozet:
-  tr: "Bir temizlik firması için kurumsal web sitesi, işlerin yönetildiği bir yönetim paneli ve WhatsApp entegrasyonu."
-  en: "A company website, an admin panel for managing jobs and WhatsApp integration for a cleaning company."
-ihtiyac: "TEYİT: müşterinin bu projeden önceki ihtiyacı (1-2 cümle)"
+  tr: "Bir temizlik firması için kurumsal web sitesi ve muhasebe, sipariş ve müşteri yönetim paneli. Panelin içine WhatsApp Business Platform entegrasyonu ve mesajlaşma arayüzü yerleşik."
+  en: "A company website and an accounting, order and customer management panel for a cleaning company, with a built-in WhatsApp Business Platform integration and messaging interface."
+ihtiyac:
+  tr: "Siparişleri, müşterileri ve muhasebeyi tek yerden yönetmek; müşterilere sipariş aşamalarını otomatik bildirmek ve WhatsApp yazışmalarını ayrı bir uygulamaya geçmeden yürütmek."
+  en: "Managing orders, customers and accounting in one place; notifying customers of each order stage automatically, and handling WhatsApp conversations without switching to a separate app."
 yapilanlar:
   tr:
     - "konfortemizlik.com kurumsal web sitesi"
-    - "Firmanın işlerini yönettiği yönetim paneli"
-    - "WhatsApp entegrasyonu"
+    - "Muhasebe, sipariş ve müşteri yönetim paneli"
+    - "WhatsApp Business Platform (API) entegrasyonu: sipariş aşamalarında müşteriye otomatik bildirim"
+    - "Panel içi WhatsApp mesajlaşma arayüzü: müşterilerin işletme hattına yazdığı yanıtlar ve sorular panelde görüntülenir"
+    - "Meta'nın mesajlaşma kuralları çerçevesinde (müşterinin son mesajından sonraki 24 saatlik hizmet penceresinde) panelden serbest metinle yanıt verme"
   en:
     - "The konfortemizlik.com company website"
-    - "An admin panel the company uses to manage its work"
-    - "WhatsApp integration"
+    - "Accounting, order and customer management panel"
+    - "WhatsApp Business Platform (API) integration: automatic customer notifications at each order stage"
+    - "In-panel WhatsApp messaging interface: replies and questions customers send to the business number are shown in the panel"
+    - "Free-form replies from the panel within Meta's messaging rules (in the 24-hour customer service window after the customer's last message)"
 logoIzni: false
 hizmetler: [ozel-yazilim-gelistirme, web-tasarim-ve-gelistirme]
-not: "Panel yalnızca genel işleviyle anlatılır. Panel görselleri yalnızca sahte veriyle çekilmiş olmalı."
+not: "Panel yalnızca genel işleviyle anlatılır; altyapı ve güvenlik ayrıntısı yazılmaz. Panel görselleri yalnızca sahte veriyle çekilmiş olmalı."
 kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
 kapakAlt: { tr: "Konfor Temizlik ana ekranı", en: "Konfor Temizlik main screen" }
 ekranlar:

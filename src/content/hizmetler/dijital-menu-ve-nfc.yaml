@@ -7,8 +7,8 @@ aciklama:
   tr: "Kafe ve restoranlar için QR menü, baskılı menü tasarımı ve şifre korumalı, özel baskılı NFC kart."
   en: "QR menus, printed menu design and password-protected, custom-printed NFC cards for cafés and restaurants."
 giris:
-  tr: "Kafe ve restoranlar için telefondan açılan QR menüyü, masaya konan baskılı menüyü ve telefona dokundurularak açılan, şifre korumalı özel baskılı NFC kartları hazırlıyoruz."
-  en: "For cafés and restaurants, we prepare QR menus that open on the phone, printed menus for the table, and password-protected custom-printed NFC cards that open with a tap."
+  tr: "onlinemenu-qr ürünümüzle kafe ve restoranlar için telefondan açılan QR menüyü, masaya konan baskılı menüyü ve telefona dokundurularak açılan, şifre korumalı özel baskılı NFC kartları hazırlıyoruz."
+  en: "With our onlinemenu-qr product, we prepare QR menus that open on the phone, printed menus for the table, and password-protected custom-printed NFC cards that open with a tap, for cafés and restaurants."
 kimIcin:
   tr: "Menüsünü sık güncelleyen, fiyat değişikliklerinde yeniden baskı yaptırmak istemeyen kafe, restoran ve fırınlar için."
   en: "For cafés, restaurants and bakeries that update their menu often and don't want to reprint it every time prices change."
@@ -19,12 +19,16 @@ kapsam:
     - "Baskılı menü tasarımı"
     - "Şifre korumalı, özel baskılı NFC kart"
     - "Menü güncelleme paneli"
+    - "Türkçe, İngilizce ve Arapça menü, şube bazında ayrı menüler"
+    - "Google yorum ve Instagram için NFC + QR masa stantları"
   en:
     - "QR menu that opens on the phone and is easy to update"
     - "A menu website for your venue"
     - "Printed menu design"
     - "Password-protected, custom-printed NFC cards"
     - "Panel for updating the menu"
+    - "Menus in Turkish, English and Arabic, with separate menus per branch"
+    - "NFC + QR table stands for Google reviews and Instagram"
 surec:
   tr:
     - "Menünüzü, kategorilerinizi ve mekânınızın tarzını konuşuruz."

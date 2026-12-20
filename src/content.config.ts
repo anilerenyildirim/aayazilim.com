@@ -63,8 +63,13 @@ const projeler = defineCollection({
           alt: ceviri,
         }),
       ),
+      durumNotu: ceviri.optional(),
       logoIzni: z.boolean(),
       logo: image().optional(),
+      /** Ürünü kullanan işletmeler (yalnızca izinli olanlar). Logo yoksa ad yazılır. */
+      kullananlar: z
+        .array(z.object({ ad: z.string().min(1), url: z.url().optional(), logo: image().optional() }))
+        .optional(),
       hizmetler: z.array(z.enum(HIZMET_SLUGLARI)),
       not: z.string().optional(),
     }),
@@ -131,7 +136,7 @@ const metinler = defineCollection({
       acilis: z.strictObject({ baslik: s, aciklama: s, ikincil: s }),
       oneCikan: z.strictObject({ baslik: s, aciklama: s, incele: s, tumu: s }),
       hizmetler: baslikAciklama,
-      urunler: z.strictObject({ baslik: s, aciklama: s, incele: s }),
+      urunler: z.strictObject({ baslik: s, aciklama: s, incele: s, kullananlar: s }),
       surec: z.strictObject({ baslik: s, adimlar: z.array(baslikAciklama).length(6) }),
       logolar: z.strictObject({ baslik: s }),
       kapanis: z.strictObject({ baslik: s }),
@@ -151,7 +156,7 @@ const metinler = defineCollection({
       filtre: z.strictObject({ etiket: s, tumu: s, sonuc: s }),
       detay: z.strictObject({
         kunye: s, musteri: s, sektor: s, kapsam: s, durum: s, canliAdres: s, ihtiyac: s, yapilanlar: s,
-        ekranlar: s, ilgiliHizmetler: s, sonraki: s, tumProjeler: s, gelistiriliyorNotu: s, demoNotu: s,
+        ekranlar: s, ilgiliHizmetler: s, sonraki: s, tumProjeler: s, gelistiriliyorNotu: s, demoNotu: s, kullananlar: s,
       }),
     }),
     hakkimizda: z.strictObject({

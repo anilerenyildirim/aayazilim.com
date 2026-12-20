@@ -31,25 +31,19 @@ Her eksik asset için aynı ölçüde nötr bir yer tutucu konuldu. Yer tutucu k
 
 ## Projeler: `src/content/projeler/<slug>.yaml`
 
-| Proje | Eksik |
-|---|---|
-| Konfor Temizlik | durum, ihtiyaç |
-| ORDER (Çabuk Randevu) | durum |
-| Cafe Leo Teras ve Leo Lounge | durum, ihtiyaç |
-| fabrikadann | durum, ihtiyaç, **"kendi markamız" mı "müşteri" mi** (`musteri` alanı) |
-| ORDER POS | (tamam: geliştiriliyor) |
-| onlinemenu-qr | durum |
-| Nurcan Kurt Bilim ve Sanat Akademi | durum, canlı adres, ihtiyaç |
-| Çapa Akademi | durum, canlı adres, ihtiyaç |
-| STC Cam Balkon | durum, canlı adres, ihtiyaç |
-| H&H Sezginel Gayrimenkul | durum, canlı adres, ihtiyaç |
-| Jungle Unit | durum, canlı adres, ihtiyaç |
-| Gölet Cafe | durum, ihtiyaç |
-| Sistem Simit / Pide ve Lahmacun Fırını | durum, canlı adres, ihtiyaç |
-| Kır Kahvesi | durum, canlı adres, ihtiyaç |
-| Akıntı 20 | demo adresi (yayında bir demo yoksa `url` satırını silin) |
+Siteden kaldırılanlar (2026-12-21, proje sahibinin talimatı): Nurcan Kurt Bilim ve Sanat Akademi, Çapa Akademi, Jungle Unit, Gölet Cafe, Kır Kahvesi, H&H Sezginel Gayrimenkul, Sistem Simit / Pide ve Lahmacun Fırını. Cafe Leo Teras ve Leo Lounge ayrı proje olarak değil, onlinemenu-qr'ı kullanan işletmeler olarak gösteriliyor. Akıntı 20'nin adı ORBIT-360 oldu.
 
-Durum değerleri: `yayinda`, `gelistiriliyor`, `demo`. Canlı adresi olmayan bir proje için `url` satırı tamamen silinebilir. İhtiyaç alanı `{ tr: "...", en: "..." }` biçiminde yazılır. Durumu ya da URL'si teyitsiz kalan proje production'da hiç görünmez, ama ihtiyaç gibi diğer TEYİT'ler o projeyle birlikte build'i durdurur.
+| Proje | Durum | Eksik |
+|---|---|---|
+| fabrikadann | yayında (mobil uygulama geliştiriliyor) | görseller, logo dosyası |
+| Konfor Temizlik | yayında | görseller (panel yalnızca sahte veriyle) |
+| ORDER (Çabuk Randevu) | yayında | görseller, logo dosyası |
+| onlinemenu-qr | yayında | görseller, logo dosyası; Cafe Leo Teras ve Leo Lounge logoları |
+| ORDER POS | geliştiriliyor | görseller, logo dosyası |
+| ORBIT-360 | demo | demo adresi (yayında bir demo yoksa `url` satırı silinir), görseller |
+| STC Cam Balkon | TEYİT | durum, canlı adres, ihtiyaç; ya da siteden kaldırılması |
+
+Leo mekânlarının logoları gelene kadar onlinemenu-qr sayfasında adları yazıyla gösteriliyor. Logo dosyaları `src/assets/projeler/onlinemenu-qr/` altına konup `onlinemenu-qr.yaml` içindeki `kullananlar` kayıtlarına `logo:` olarak eklenir. Ana sayfadaki müşteri logoları bölümü, dokümandaki kural gereği izinli logo sayısı 5'e ulaşınca görünür.
 
 ## Yasal: `src/content/yasal/`
 

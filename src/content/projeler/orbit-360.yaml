@@ -1,0 +1,33 @@
+ad: "ORBIT-360"
+slug: orbit-360
+sira: 6
+musteri: { tr: "A&A Yazılım (kendi projemiz)", en: "A&A Yazılım (our own project)" }
+kategoriler: [interaktif]
+sektor: { tr: "İnşaat ve gayrimenkul", en: "Construction and real estate" }
+durum: demo
+oneCikan: false
+url: "TEYİT: ORBIT-360 demo adresi (yayında bir demo yoksa bu satır silinsin)"
+ozet:
+  tr: "İnşaat projeleri için interaktif web sunumu. Alıcı, bina üzerinden daireyi seçip bilgilerini görür. Gösterilen çalışma bir demodur, gerçek bir inşaat projesi değildir."
+  en: "An interactive web presentation for construction projects. Buyers pick an apartment on the building and see its details. The work shown is a demo, not a real construction project."
+ihtiyac:
+  tr: "İnşaat firmalarının satıştaki dairelerini alıcıya internetten anlaşılır şekilde gösterebilmesi."
+  en: "Letting construction companies show their apartments for sale to buyers clearly online."
+yapilanlar:
+  tr:
+    - "Bina görseli üzerinden daire seçici"
+    - "Daire bilgi ekranı"
+  en:
+    - "Apartment selector on the building image"
+    - "Apartment detail screen"
+logoIzni: false
+hizmetler: [interaktif-proje-tanitimi]
+kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+kapakAlt: { tr: "ORBIT-360 daire seçici ana ekranı", en: "ORBIT-360 apartment selector main screen" }
+ekranlar:
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+    tur: masaustu
+    alt: { tr: "ORBIT-360 daire seçici masaüstü ekranı", en: "ORBIT-360 apartment selector desktop screen" }
+  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    tur: mobil
+    alt: { tr: "ORBIT-360 daire seçici mobil ekranı", en: "ORBIT-360 apartment selector mobile screen" }

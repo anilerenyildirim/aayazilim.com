@@ -61,6 +61,7 @@ anasayfa:
     baslik: "Our own products"
     aciklama: "Software we build ourselves and businesses use by subscription."
     incele: "View product"
+    kullananlar: "Used by:"
   surec:
     baslik: "How we work"
     adimlar:
@@ -120,13 +121,14 @@ projelerSayfasi:
     tumProjeler: "All projects"
     gelistiriliyorNotu: "This project is in development and not yet available."
     demoNotu: "This is a demo, not a real project that is live."
+    kullananlar: "Used by"
 
 hakkimizda:
   seoBaslik: "About us"
   seoAciklama: "About A&A Yazılım, its founders and how we run a project."
   baslik: "About us"
   giris:
-    - "A&A Yazılım builds websites, online stores, admin panels and business software for companies. Alongside client work, we build our own products: ORDER, ORDER POS and onlinemenu-qr."
+    - "A&A Yazılım builds websites, online stores, admin panels and business software for companies. Alongside client work, we build our own products: the fabrikadann e-commerce platform, ORDER, ORDER POS, onlinemenu-qr and ORBIT-360."
     - "TEYİT: short company story in English (how it started, where it works; 2-3 sentences without years or numbers)"
   kurucularBaslik: "Founders"
   yontemBaslik: "How we work"

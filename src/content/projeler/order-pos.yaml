@@ -8,22 +8,24 @@ durum: gelistiriliyor
 oneCikan: false
 url: "https://pos.cabukrandevu.com"
 ozet:
-  tr: "Restoran ve kafeler için garson mobil uygulaması, mutfak ekranı, kasa ve QR sipariş sistemi. Şu anda geliştiriliyor."
-  en: "A waiter mobile app, kitchen display, checkout and QR ordering system for restaurants and cafés. Currently in development."
+  tr: "Restoran ve kafeler için garson mobil uygulaması, mutfak ekranı, kasa ve QR sipariş sistemi. onlinemenu-qr ile bağlantılı çalışır; ödeme çözümlerini Pavo iş birliğiyle sunar."
+  en: "A waiter mobile app, kitchen display, checkout and QR ordering system for restaurants and cafés. It works together with onlinemenu-qr and offers payment solutions in partnership with Pavo."
 ihtiyac:
-  tr: "Restoranlarda siparişin masadan mutfağa ve kasaya tek bir sistem üzerinden akması."
-  en: "Letting orders in restaurants flow from the table to the kitchen and checkout through one system."
+  tr: "Restoranlarda siparişin masadan mutfağa ve kasaya, ödemeyle birlikte tek bir sistem üzerinden akması."
+  en: "Letting orders in restaurants flow from the table to the kitchen and checkout, including payment, through one system."
 yapilanlar:
   tr:
     - "Garson mobil uygulaması"
     - "Mutfak ekranı"
     - "Kasa"
-    - "QR sipariş"
+    - "onlinemenu-qr menüsü üzerinden QR sipariş"
+    - "Pavo iş birliğiyle ödeme çözümleri"
   en:
     - "Waiter mobile app"
     - "Kitchen display"
     - "Checkout"
-    - "QR ordering"
+    - "QR ordering through the onlinemenu-qr menu"
+    - "Payment solutions in partnership with Pavo"
 logoIzni: true
 hizmetler: [isletme-yazilimlari]
 kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png

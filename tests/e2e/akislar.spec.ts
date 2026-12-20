@@ -46,7 +46,7 @@ test('proje listesi kategoriye göre süzülür', async ({ page }) => {
   await expect(gorunur.first()).toBeVisible();
   expect(await gorunur.count()).toBeLessThan(toplam);
   for (const ad of await gorunur.locator('h2').allTextContents()) {
-    expect(['ORDER (Çabuk Randevu)', 'ORDER POS', 'onlinemenu-qr']).toContain(ad.trim());
+    expect(['fabrikadann', 'ORDER (Çabuk Randevu)', 'ORDER POS', 'onlinemenu-qr']).toContain(ad.trim());
   }
   await page.getByRole('button', { name: 'Tümü' }).click();
   await expect(page.locator('.proje-kart:visible')).toHaveCount(toplam);

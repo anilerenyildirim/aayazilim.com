@@ -1,22 +1,33 @@
 ad: "fabrikadann"
 slug: fabrikadann
-sira: 4
-musteri: "TEYİT: fabrikadann kendi markamız mı, müşteri mi"
-kategoriler: [e-ticaret]
+sira: 1
+musteri: { tr: "fabrikadann markası (A&A Yazılım e-ticaret platformu)", en: "The fabrikadann brand (A&A Yazılım e-commerce platform)" }
+kategoriler: [e-ticaret, urunumuz]
 sektor: { tr: "Ayakkabı e-ticareti", en: "Footwear e-commerce" }
-durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+durum: yayinda
+durumNotu: { tr: "Mobil uygulaması geliştirme aşamasında.", en: "The mobile app is in development." }
 oneCikan: true
 url: "https://fabrikadann.com"
 ozet:
-  tr: "İnternetten ayakkabı satışı yapan bir e-ticaret mağazası."
-  en: "An online store selling shoes."
-ihtiyac: "TEYİT: projenin çıkış ihtiyacı (1-2 cümle)"
+  tr: "Canlıda çalışan e-ticaret platformumuz. fabrikadann markası için kurduğumuz satış sitesi, pazaryeri ve mağaza entegrasyonlarıyla çift yönlü, otomatik veri alışverişi yapıyor."
+  en: "Our e-commerce platform, live in production. The store we built for the fabrikadann brand exchanges data automatically and in both directions with its marketplace and store integrations."
+ihtiyac:
+  tr: "Markanın ürünlerini hem kendi sitesinden hem de pazaryerlerinden satarken ürün, stok, fiyat ve siparişleri tek merkezden, kanallar arasında tutarsızlık olmadan yönetebilmesi."
+  en: "Letting the brand sell on its own site and on marketplaces while managing products, stock, prices and orders from one place, without inconsistencies between channels."
 yapilanlar:
   tr:
-    - "Ayakkabı satış mağazası"
+    - "fabrikadann.com e-ticaret sitesi: ürün listeleme, sepet, ödeme ve sipariş akışı"
+    - "Ürün, stok, fiyat ve sipariş yönetim paneli"
+    - "Pazaryeri ve mağaza entegrasyonları: ürün, stok, fiyat ve sipariş verisinin kanallar arasında çift yönlü, otomatik eşitlenmesi"
+    - "Tüm kanalların siparişlerinin tek panelde toplanması"
+    - "Mobil uygulama (geliştirme aşamasında)"
   en:
-    - "Online shoe store"
-logoIzni: false
+    - "The fabrikadann.com online store: product listing, cart, payment and order flow"
+    - "Admin panel for products, stock, prices and orders"
+    - "Marketplace and store integrations: automatic, two-way synchronisation of product, stock, price and order data across channels"
+    - "Orders from every channel collected in one panel"
+    - "Mobile app (in development)"
+logoIzni: true
 hizmetler: [e-ticaret-cozumleri]
 kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
 kapakAlt: { tr: "fabrikadann mağazası ana ekranı", en: "fabrikadann store main screen" }

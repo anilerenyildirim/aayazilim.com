@@ -1,27 +1,42 @@
 ad: "onlinemenu-qr"
 slug: onlinemenu-qr
-sira: 6
-musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)" }
+sira: 4
+musteri: { tr: "A&A Yazılım (kendi ürünümüz, ORDER altyapısı)", en: "A&A Yazılım (our own product, built on ORDER)" }
 kategoriler: [urunumuz, qr-menu]
-sektor: { tr: "Kafe ve restoran", en: "Cafés and restaurants" }
-durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
-oneCikan: false
+sektor: { tr: "Yeme-içme işletmeleri", en: "Food and beverage businesses" }
+durum: yayinda
+oneCikan: true
 url: "https://onlinemenu-qr.com"
 ozet:
-  tr: "Kafe ve restoranlar için QR menü ve mekân siteleri."
-  en: "QR menus and venue websites for cafés and restaurants."
+  tr: "Kafe ve restoranlar için QR menü, NFC masa stantları ve menüyle aynı tasarım dilinde mekân siteleri. ORDER altyapısı üzerinde çalışan ürünümüz."
+  en: "QR menus, NFC table stands and venue websites in the same design language as the menu, for cafés and restaurants. Our product, built on the ORDER platform."
 ihtiyac:
-  tr: "Mekânların menülerini baskıya gerek kalmadan güncel tutabilmesi."
-  en: "Letting venues keep their menus up to date without reprinting."
+  tr: "Yeme-içme işletmelerinin menülerini baskıya gerek kalmadan güncel tutması ve misafirlerini Google yorumlarına, Instagram'a ve web sitesine tek dokunuşla yönlendirebilmesi."
+  en: "Letting food and beverage businesses keep their menus up to date without reprinting, and send guests to their Google reviews, Instagram and website with a single tap."
 yapilanlar:
   tr:
-    - "QR menü"
-    - "Mekân siteleri"
+    - "Uygulama veya üyelik gerektirmeden tarayıcıda açılan QR menü"
+    - "Yönetim paneli: ürün, fiyat, açıklama, fotoğraf ve kategori düzenleme; değişiklikler kaydedildiği anda menüye yansır"
+    - "İşletmenin logosu ve kurumsal renklerine göre, şablon kullanmadan çizilen menü tasarımı"
+    - "Türkçe, İngilizce ve Arapça menü (Arapça için sağdan sola düzen)"
+    - "Şube ve bölüm bazında ayrı menüler"
+    - "Google yorum ve Instagram için şifre korumalı NFC + QR masa stantları"
+    - "Menüyle aynı tasarım dilinde, mobil öncelikli mekân siteleri"
   en:
-    - "QR menus"
-    - "Venue websites"
+    - "A QR menu that opens in the browser, with no app or sign-up"
+    - "Admin panel to edit products, prices, descriptions, photos and categories; changes appear in the menu as soon as they are saved"
+    - "Menu design drawn for each business's logo and brand colours, without templates"
+    - "Menus in Turkish, English and Arabic (right-to-left layout for Arabic)"
+    - "Separate menus per branch or section"
+    - "Password-protected NFC + QR table stands for Google reviews and Instagram"
+    - "Mobile-first venue websites in the same design language as the menu"
 logoIzni: true
-hizmetler: [dijital-menu-ve-nfc]
+hizmetler: [dijital-menu-ve-nfc, web-tasarim-ve-gelistirme]
+kullananlar:
+  - ad: "Cafe Leo Teras"
+    url: "https://cafe-leo.onlinemenu-qr.com"
+  - ad: "Leo Lounge"
+    url: "https://leo-lounge.onlinemenu-qr.com"
 kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
 kapakAlt: { tr: "onlinemenu-qr ana ekranı", en: "onlinemenu-qr main screen" }
 ekranlar:

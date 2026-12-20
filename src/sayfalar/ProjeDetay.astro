@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Temel from '../layouts/Temel.astro';
 import Kirinti from '../components/Kirinti.astro';
 import ProjeGorsel from '../components/ProjeGorsel.astro';
@@ -41,6 +42,7 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
       <h1 id="sayfa-baslik" class="bas-dev mt-8 lg:mt-12">{p.ad}</h1>
       <p class="giris mt-6">{ce(p.ozet, dil)}</p>
       {p.durum === 'gelistiriliyor' && <p class="mt-6 font-medium">{d.gelistiriliyorNotu}</p>}
+      {p.durumNotu && <p class="mt-6 font-medium">{p.durumNotu[dil]}</p>}
       {p.durum === 'demo' && <p class="mt-6 font-medium">{d.demoNotu}</p>}
     </div>
   </section>
@@ -110,6 +112,30 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
             }
           </ul>
         </div>
+        {
+          p.kullananlar && p.kullananlar.length > 0 && (
+            <div>
+              <h2 class="bas-2">{d.kullananlar}</h2>
+              <ul class="mt-6 flex flex-wrap items-center gap-x-10 gap-y-6">
+                {p.kullananlar.map((k) => {
+                  const icerik = k.logo ? <Image src={k.logo} alt={k.ad} class="h-14 w-auto" loading="lazy" /> : <span class="bas-3">{k.ad}</span>;
+                  return (
+                    <li>
+                      {k.url ? (
+                        <a href={k.url} rel="noopener" target="_blank" class="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">
+                          {icerik}
+                          <span class="sr-only"> {m.genel.yeniSekme}</span>
+                        </a>
+                      ) : (
+                        icerik
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
       </div>
     </div>
   </section>

@@ -98,6 +98,7 @@ const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
                     </a>
                   </h3>
                   <p class="mt-4">{ce(p.ozet, dil)}</p>
+                  {p.durumNotu && <p class="mt-3 font-medium">{p.durumNotu[dil]}</p>}
                   <DurumEtiketi durum={p.durum} m={m} class="mt-5" />
                   <p class="mt-6">
                     <a href={projeYolu(p.slug, dil)} class="baglanti inline-flex min-h-11 items-center font-medium">
@@ -148,12 +149,19 @@ const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
             </h2>
             <p class="giris mt-5">{a.urunler.aciklama}</p>
           </div>
-          <ul class="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+          <ul class="mt-14 grid gap-12 md:grid-cols-2 md:gap-x-12">
             {urunler.map((p) => (
               <li class="flex flex-col border-t border-beyaz pt-6">
                 <h3 class="bas-2">{p.ad}</h3>
                 <DurumEtiketi durum={p.durum} m={m} class="mt-4 self-start" />
-                <p class="mt-5 flex-1">{ce(p.ozet, dil)}</p>
+                <p class="mt-5">{ce(p.ozet, dil)}</p>
+                {p.durumNotu && <p class="mt-3 font-medium">{p.durumNotu[dil]}</p>}
+                {p.kullananlar && p.kullananlar.length > 0 && (
+                  <p class="mt-3">
+                    {a.urunler.kullananlar} {p.kullananlar.map((k) => k.ad).join(', ')}
+                  </p>
+                )}
+                <span class="flex-1" />
                 <p class="mt-6">
                   <a href={projeYolu(p.slug, dil)} class="baglanti inline-flex min-h-11 items-center font-medium">
                     {a.urunler.incele}

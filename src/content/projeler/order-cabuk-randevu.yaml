@@ -1,29 +1,35 @@
 ad: "ORDER (Çabuk Randevu)"
 slug: order-cabuk-randevu
-sira: 2
+sira: 3
 musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)" }
 kategoriler: [urunumuz]
 sektor: { tr: "Hizmet işletmeleri", en: "Service businesses" }
-durum: "TEYİT: yayın durumu (yayinda / gelistiriliyor / demo)"
+durum: yayinda
 oneCikan: true
 url: "https://cabukrandevu.com"
 ozet:
-  tr: "Hizmet işletmeleri için randevu, sıra ve işletme yönetimi yazılımı."
-  en: "Appointment, queue and business management software for service businesses."
+  tr: "Hizmet işletmeleri için müşteri takip sistemi: randevu, müşteri, çalışan ve tahsilat tek yerde. Randevu linki, onayı ve hatırlatması WhatsApp'ta otomatik."
+  en: "A customer management system for service businesses: appointments, customers, staff and payments in one place. Booking links, confirmations and reminders go out automatically on WhatsApp."
 ihtiyac:
-  tr: "Hizmet işletmelerinin randevularını, sıralarını ve işletme yönetimini tek bir yerden yürütebilmesi."
-  en: "Letting service businesses run their appointments, queues and day-to-day management from one place."
+  tr: "Randevuyla çalışan işletmelerin randevularını, müşterilerini, çalışanlarını ve tahsilatlarını tek yerden yönetebilmesi; müşteri iletişimini WhatsApp üzerinden otomatikleştirmesi."
+  en: "Letting appointment-based businesses manage bookings, customers, staff and payments from one place, and automate customer communication over WhatsApp."
 yapilanlar:
   tr:
-    - "Randevu yönetimi"
-    - "Sıra yönetimi"
-    - "İşletme yönetimi"
-    - "cabukrandevu.com tanıtım sitesi"
+    - "WhatsApp otomasyonu: müşteri \"randevu\" yazar, randevu linki, onay ve hatırlatma otomatik gönderilir"
+    - "İşletmeye özel online rezervasyon sayfası: hizmet, çalışan, tarih ve iletişim adımları"
+    - "Randevu takibi ve düzenleme, gün içi randevu durumları"
+    - "Çalışan yönetimi ve haftalık çalışma saatleri"
+    - "Muhasebe: ciro, gider, kasa ve komisyonun otomatik hesaplanması, çalışan performansı"
+    - "Yeni randevu bildirimleri"
+    - "İşletme türüne özel modüller: sıra ve randevu, dövme seansı ve kapora, oto yıkama paket ve araç takibi, spor salonu üyelik ve ders"
   en:
-    - "Appointment management"
-    - "Queue management"
-    - "Business management"
-    - "The cabukrandevu.com product website"
+    - "WhatsApp automation: the customer types \"randevu\" and the booking link, confirmation and reminder are sent automatically"
+    - "A dedicated online booking page for each business: service, staff, date and contact steps"
+    - "Appointment tracking and editing, with daily appointment statuses"
+    - "Staff management and weekly working hours"
+    - "Accounting: revenue, expenses, cash and commissions calculated automatically, plus staff performance"
+    - "New appointment notifications"
+    - "Modules for specific business types: queue and appointments, tattoo sessions and deposits, car wash packages and vehicle tracking, gym memberships and classes"
 logoIzni: true
 hizmetler: [isletme-yazilimlari]
 kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png

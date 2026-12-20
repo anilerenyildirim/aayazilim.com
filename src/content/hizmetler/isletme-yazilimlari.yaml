@@ -14,13 +14,13 @@ kimIcin:
   en: "For service businesses that work by appointment, and restaurants and cafés that want orders, kitchen and checkout in one system."
 kapsam:
   tr:
-    - "Randevu, sıra ve işletme yönetimi (ORDER)"
-    - "Garson mobil uygulaması, mutfak ekranı, kasa ve QR sipariş (ORDER POS, geliştiriliyor)"
+    - "Randevu, sıra, müşteri, çalışan ve tahsilat yönetimi; WhatsApp ile otomatik randevu onayı ve hatırlatma (ORDER)"
+    - "Garson mobil uygulaması, mutfak ekranı, kasa, QR sipariş ve Pavo iş birliğiyle ödeme çözümleri (ORDER POS, geliştiriliyor)"
     - "Kurulum ve ilk ayarlar"
     - "Kullanım desteği"
   en:
-    - "Appointment, queue and business management (ORDER)"
-    - "Waiter mobile app, kitchen display, checkout and QR ordering (ORDER POS, in development)"
+    - "Appointment, queue, customer, staff and payment management, with automatic booking confirmations and reminders on WhatsApp (ORDER)"
+    - "Waiter mobile app, kitchen display, checkout, QR ordering and payment solutions in partnership with Pavo (ORDER POS, in development)"
     - "Setup and initial configuration"
     - "Usage support"
 surec:
