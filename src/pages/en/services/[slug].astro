@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import HizmetDetay from '../../../sayfalar/HizmetDetay.astro';
+import { hizmetleriAl } from '../../../i18n';
+
+export const getStaticPaths = (async () => {
+  const hizmetler = await hizmetleriAl();
+  return hizmetler.map((hizmet) => ({ params: { slug: hizmet.yol.en }, props: { hizmet } }));
+}) satisfies GetStaticPaths;
+
+const { hizmet } = Astro.props;
+---
+
+<HizmetDetay dil="en" hizmet={hizmet} />

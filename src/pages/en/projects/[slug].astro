@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProjeDetay from '../../../sayfalar/ProjeDetay.astro';
+import { projeleriAl } from '../../../lib/projeler';
+
+export const getStaticPaths = (async () => {
+  const projeler = await projeleriAl();
+  return projeler.map((proje) => ({ params: { slug: proje.slug }, props: { proje } }));
+}) satisfies GetStaticPaths;
+
+const { proje } = Astro.props;
+---
+
+<ProjeDetay dil="en" proje={proje} />

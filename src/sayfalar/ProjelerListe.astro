@@ -1,0 +1,115 @@
+---
+import Temel from '../layouts/Temel.astro';
+import ProjeGorsel from '../components/ProjeGorsel.astro';
+import DurumEtiketi from '../components/DurumEtiketi.astro';
+import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import { ROTALAR, ce, doldur, metinler, projeYolu, rota, type Dil } from '../i18n';
+import { projeleriAl } from '../lib/projeler';
+import { KATEGORILER } from '../content.config';
+
+interface Props {
+  dil: Dil;
+}
+const { dil } = Astro.props;
+const m = await metinler(dil);
+const s = m.projelerSayfasi;
+const projeler = await projeleriAl();
+const kullanilan = KATEGORILER.filter((k) => projeler.some((p) => p.kategoriler.includes(k)));
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
+  { ad: s.baslik, yol: ROTALAR.projeler[dil] },
+];
+---
+
+<Temel dil={dil} baslik={s.seoBaslik} aciklama={s.seoAciklama} alternatifler={rota('projeler')} kirintilar={kirintilar}>
+  <section class="pt-12 pb-10 sm:pt-16 lg:pt-24" aria-labelledby="sayfa-baslik">
+    <div class="kap">
+      <h1 id="sayfa-baslik" class="bas-dev">{s.baslik}</h1>
+      <p class="giris mt-6">{s.aciklama}</p>
+    </div>
+  </section>
+
+  <section class="pb-20 lg:pb-28">
+    <div class="kap">
+      {
+        kullanilan.length > 1 && (
+          <div class="filtre border-y border-cizgi py-4" data-sonuc-sablonu={s.filtre.sonuc}>
+            <p id="filtre-etiket" class="sr-only">
+              {s.filtre.etiket}
+            </p>
+            <ul class="flex flex-wrap gap-2" role="list" aria-labelledby="filtre-etiket">
+              <li>
+                <button type="button" class="filtre-dugme" data-kategori="" aria-pressed="true">
+                  {s.filtre.tumu}
+                </button>
+              </li>
+              {kullanilan.map((k) => (
+                <li>
+                  <button type="button" class="filtre-dugme" data-kategori={k} aria-pressed="false">
+                    {m.genel.kategoriler[k]}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p class="filtre-sonuc sr-only" role="status" aria-live="polite" />
+          </div>
+        )
+      }
+
+      <ul class="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:mt-16 lg:gap-y-20">
+        {
+          projeler.map((p) => (
+            <li class="proje-kart" data-kategoriler={p.kategoriler.join(' ')}>
+              <a href={projeYolu(p.slug, dil)} class="group block">
+                <ProjeGorsel
+                  gorsel={p.kapak}
+                  alt={ce(p.kapakAlt, dil)}
+                  m={m}
+                  sizes="(min-width: 90rem) 660px, (min-width: 48rem) 46vw, 92vw"
+                />
+                <h2 class="bas-2 mt-6 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                  {p.ad}
+                </h2>
+              </a>
+              <p class="ikincil mt-2">{ce(p.sektor, dil)}</p>
+              <p class="mt-3 olcu">{ce(p.ozet, dil)}</p>
+              <DurumEtiketi durum={p.durum} m={m} class="mt-4" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <TeklifCagrisi dil={dil} m={m} baslik={m.anasayfa.kapanis.baslik} />
+</Temel>
+
+<style>
+  .filtre-dugme {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--cizgi);
+    border-radius: 999px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .filtre-dugme:hover {
+    border-color: var(--marka);
+  }
+  .filtre-dugme[aria-pressed='true'] {
+    background: var(--marka);
+    border-color: var(--marka);
+    color: #ffffff;
+  }
+  /* JavaScript yoksa filtre gizli, tüm projeler görünür. */
+  @media (scripting: none) {
+    .filtre {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { filtreyiBaglat } from '../scripts/proje-filtre';
+  filtreyiBaglat();
+</script>

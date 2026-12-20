@@ -1,0 +1,57 @@
+---
+import Temel from '../layouts/Temel.astro';
+import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import { ROTALAR, hizmetYolu, hizmetleriAl, metinler, rota, type Dil } from '../i18n';
+
+interface Props {
+  dil: Dil;
+}
+const { dil } = Astro.props;
+const m = await metinler(dil);
+const s = m.hizmetlerSayfasi;
+const hizmetler = await hizmetleriAl();
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
+  { ad: s.baslik, yol: ROTALAR.hizmetler[dil] },
+];
+---
+
+<Temel dil={dil} baslik={s.seoBaslik} aciklama={s.seoAciklama} alternatifler={rota('hizmetler')} kirintilar={kirintilar}>
+  <section class="pt-12 pb-10 sm:pt-16 lg:pt-24" aria-labelledby="sayfa-baslik">
+    <div class="kap">
+      <h1 id="sayfa-baslik" class="bas-dev">{s.baslik}</h1>
+      <p class="giris mt-6">{s.aciklama}</p>
+    </div>
+  </section>
+
+  <section class="pb-20 lg:pb-28">
+    <div class="kap">
+      <ul class="border-t border-cizgi">
+        {
+          hizmetler.map((h) => (
+            <li class="border-b border-cizgi">
+              <a href={hizmetYolu(h, dil)} class="hizmet-satir grid gap-2 py-7 lg:grid-cols-12 lg:gap-10 lg:py-9">
+                <h2 class="bas-2 lg:col-span-5">{h.ad[dil]}</h2>
+                <div class="lg:col-span-7 lg:pt-1">
+                  <p class="giris">{h.giris[dil]}</p>
+                  <p class="ikincil mt-3">{h.kapsamOzet[dil]}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <TeklifCagrisi dil={dil} m={m} baslik={m.anasayfa.kapanis.baslik} />
+</Temel>
+
+<style>
+  .hizmet-satir:hover h2,
+  .hizmet-satir:focus-visible h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+</style>

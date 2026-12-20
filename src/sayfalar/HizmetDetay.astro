@@ -1,0 +1,174 @@
+---
+import Temel from '../layouts/Temel.astro';
+import Kirinti from '../components/Kirinti.astro';
+import ProjeGorsel from '../components/ProjeGorsel.astro';
+import DurumEtiketi from '../components/DurumEtiketi.astro';
+import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import {
+  ROTALAR,
+  ce,
+  hizmetAlternatifleri,
+  hizmetYolu,
+  hizmetleriAl,
+  metinler,
+  projeYolu,
+  type Dil,
+} from '../i18n';
+import { projeleriAl } from '../lib/projeler';
+import { hizmetSemasi } from '../lib/jsonld';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  dil: Dil;
+  hizmet: CollectionEntry<'hizmetler'>['data'];
+}
+const { dil, hizmet: h } = Astro.props;
+const m = await metinler(dil);
+const d = m.hizmetlerSayfasi.detay;
+const ilgili = (await projeleriAl()).filter((p) => p.hizmetler.includes(h.yol.tr)).slice(0, 3);
+const digerleri = (await hizmetleriAl()).filter((x) => x.yol.tr !== h.yol.tr);
+const yol = hizmetYolu(h, dil);
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
+  { ad: m.hizmetlerSayfasi.baslik, yol: ROTALAR.hizmetler[dil] },
+  { ad: h.ad[dil], yol },
+];
+---
+
+<Temel
+  dil={dil}
+  baslik={h.seoBaslik[dil]}
+  aciklama={h.aciklama[dil]}
+  alternatifler={hizmetAlternatifleri(h)}
+  kirintilar={kirintilar}
+  ekSema={[hizmetSemasi(h.ad[dil], h.aciklama[dil], yol, dil)]}
+>
+  <section class="pt-6 pb-14 lg:pb-20" aria-labelledby="sayfa-baslik">
+    <div class="kap">
+      <Kirinti kirintilar={kirintilar} etiket={m.genel.anaSayfa} />
+      <h1 id="sayfa-baslik" class="bas-dev mt-8 max-w-[16em] lg:mt-12">{h.ad[dil]}</h1>
+      <p class="giris mt-6">{h.giris[dil]}</p>
+      <a href={ROTALAR.iletisim[dil]} class="dugme mt-8">{m.genel.teklifAl}</a>
+    </div>
+  </section>
+
+  <section class="bolum border-t border-cizgi">
+    <div class="kap grid gap-16 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-5">
+        <h2 class="bas-2">{d.kimIcin}</h2>
+        <p class="mt-5 olcu">{h.kimIcin[dil]}</p>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <h2 class="bas-2">{d.kapsam}</h2>
+        <ul class="mt-5 border-t border-cizgi">
+          {
+            h.kapsam[dil].map((k) => (
+              <li class="flex gap-4 border-b border-cizgi py-4">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="mt-1 shrink-0">
+                  <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span>{k}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum bg-zemin-2">
+    <div class="kap">
+      <h2 class="bas-2">{d.surec}</h2>
+      <ol class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          h.surec[dil].map((adim, i) => (
+            <li class="border-t-2 border-marka pt-4">
+              <span class="block text-2xl font-medium" aria-hidden="true">
+                {i + 1}
+              </span>
+              <p class="mt-3">{adim}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    ilgili.length > 0 && (
+      <section class="bolum">
+        <div class="kap">
+          <h2 class="bas-2">{d.projeler}</h2>
+          <ul class="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {ilgili.map((p) => (
+              <li>
+                <a href={projeYolu(p.slug, dil)} class="group block">
+                  <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw" />
+                  <h3 class="bas-3 mt-5 group-hover:underline group-hover:underline-offset-4">{p.ad}</h3>
+                </a>
+                <p class="ikincil mt-1">{ce(p.sektor, dil)}</p>
+                <DurumEtiketi durum={p.durum} m={m} class="mt-3" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bolum border-t border-cizgi" aria-labelledby="sss-baslik">
+    <div class="kap grid gap-10 lg:grid-cols-12">
+      <h2 id="sss-baslik" class="bas-2 lg:col-span-4">{d.sss}</h2>
+      <div class="lg:col-span-8">
+        {
+          h.sss.map((s) => (
+            <details class="sss border-b border-cizgi first:border-t">
+              <summary class="bas-3 flex min-h-14 cursor-pointer items-center justify-between gap-6 py-5">
+                {s.soru[dil]}
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="ok shrink-0">
+                  <path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </summary>
+              <p class="olcu pb-6">{s.cevap[dil]}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 lg:pb-28">
+    <div class="kap">
+      <h2 class="bas-3">{d.digerHizmetler}</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+        {
+          digerleri.map((x) => (
+            <li>
+              <a href={hizmetYolu(x, dil)} class="baglanti inline-flex min-h-11 items-center">
+                {x.ad[dil]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <TeklifCagrisi dil={dil} m={m} baslik={d.cagriBaslik} aciklama={d.cagriAciklama} />
+</Temel>
+
+<style>
+  .sss summary {
+    list-style: none;
+  }
+  .sss summary::-webkit-details-marker {
+    display: none;
+  }
+  .sss[open] .ok {
+    transform: rotate(180deg);
+  }
+  .sss summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

@@ -1,0 +1,178 @@
+---
+import Temel from '../layouts/Temel.astro';
+import Kirinti from '../components/Kirinti.astro';
+import ProjeGorsel from '../components/ProjeGorsel.astro';
+import DurumEtiketi from '../components/DurumEtiketi.astro';
+import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeAlternatifleri, projeYolu, teyitMi, type Dil } from '../i18n';
+import { gecerliUrl, gorunenAdres, projeleriAl, type Proje } from '../lib/projeler';
+
+interface Props {
+  dil: Dil;
+  proje: Proje;
+}
+const { dil, proje: p } = Astro.props;
+const m = await metinler(dil);
+const d = m.projelerSayfasi.detay;
+const tumu = await projeleriAl();
+const sira = tumu.findIndex((x) => x.slug === p.slug);
+const sonraki = tumu.length > 1 ? tumu[(sira + 1) % tumu.length] : undefined;
+const hizmetler = (await hizmetleriAl()).filter((h) => p.hizmetler.includes(h.yol.tr));
+const url = gecerliUrl(p);
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
+  { ad: m.projelerSayfasi.baslik, yol: ROTALAR.projeler[dil] },
+  { ad: p.ad, yol: projeYolu(p.slug, dil) },
+];
+const masaustuler = p.ekranlar.filter((e) => e.tur === 'masaustu');
+const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
+---
+
+<Temel
+  dil={dil}
+  baslik={p.ad}
+  aciklama={ce(p.ozet, dil)}
+  alternatifler={projeAlternatifleri(p.slug)}
+  kirintilar={kirintilar}
+>
+  <section class="pt-6 pb-12 lg:pb-16" aria-labelledby="sayfa-baslik">
+    <div class="kap">
+      <Kirinti kirintilar={kirintilar} etiket={m.genel.anaSayfa} />
+      <h1 id="sayfa-baslik" class="bas-dev mt-8 lg:mt-12">{p.ad}</h1>
+      <p class="giris mt-6">{ce(p.ozet, dil)}</p>
+      {p.durum === 'gelistiriliyor' && <p class="mt-6 font-medium">{d.gelistiriliyorNotu}</p>}
+      {p.durum === 'demo' && <p class="mt-6 font-medium">{d.demoNotu}</p>}
+    </div>
+  </section>
+
+  <div class="kap">
+    <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 90rem) 1340px, 92vw" oncelikli />
+  </div>
+
+  <section class="bolum" aria-labelledby="kunye-baslik">
+    <div class="kap grid gap-14 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-4">
+        <h2 id="kunye-baslik" class="bas-3">{d.kunye}</h2>
+        <dl class="mt-5 border-t border-cizgi">
+          <div class="border-b border-cizgi py-4">
+            <dt class="ikincil text-[0.9375rem]">{d.musteri}</dt>
+            <dd class="mt-1">{ce(p.musteri, dil)}</dd>
+          </div>
+          <div class="border-b border-cizgi py-4">
+            <dt class="ikincil text-[0.9375rem]">{d.sektor}</dt>
+            <dd class="mt-1">{ce(p.sektor, dil)}</dd>
+          </div>
+          <div class="border-b border-cizgi py-4">
+            <dt class="ikincil text-[0.9375rem]">{d.kapsam}</dt>
+            <dd class="mt-1">{p.kategoriler.map((k) => m.genel.kategoriler[k]).join(', ')}</dd>
+          </div>
+          <div class="border-b border-cizgi py-4">
+            <dt class="ikincil text-[0.9375rem]">{d.durum}</dt>
+            <dd class="mt-2"><DurumEtiketi durum={p.durum} m={m} /></dd>
+          </div>
+          {
+            p.url && (
+              <div class="border-b border-cizgi py-4">
+                <dt class="ikincil text-[0.9375rem]">{d.canliAdres}</dt>
+                <dd class="mt-1">
+                  {url ? (
+                    <a href={url} class="baglanti inline-flex min-h-11 items-center break-all" rel="noopener" target="_blank">
+                      {gorunenAdres(url)}
+                      <span class="sr-only"> {m.genel.yeniSekme}</span>
+                    </a>
+                  ) : (
+                    p.url
+                  )}
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+
+      <div class="space-y-14 lg:col-span-7 lg:col-start-6">
+        <div>
+          <h2 class="bas-2">{d.ihtiyac}</h2>
+          <p class="olcu mt-5 text-xl">{teyitMi(p.ihtiyac) ? p.ihtiyac : p.ihtiyac[dil]}</p>
+        </div>
+        <div>
+          <h2 class="bas-2">{d.yapilanlar}</h2>
+          <ul class="mt-5 border-t border-cizgi">
+            {
+              p.yapilanlar[dil].map((y) => (
+                <li class="flex gap-4 border-b border-cizgi py-4">
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="mt-1 shrink-0">
+                    <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  <span>{y}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    p.ekranlar.length > 0 && (
+      <section class="bolum bg-zemin-2" aria-labelledby="ekranlar-baslik">
+        <div class="kap">
+          <h2 id="ekranlar-baslik" class="bas-2">
+            {d.ekranlar}
+          </h2>
+          <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div class="space-y-8 lg:col-span-9">
+              {masaustuler.map((e) => (
+                <ProjeGorsel gorsel={e.gorsel} alt={ce(e.alt, dil)} m={m} sizes="(min-width: 90rem) 1000px, (min-width: 64rem) 72vw, 92vw" />
+              ))}
+            </div>
+            <div class="grid grid-cols-2 gap-6 lg:col-span-3 lg:grid-cols-1">
+              {mobiller.map((e) => (
+                <ProjeGorsel gorsel={e.gorsel} alt={ce(e.alt, dil)} m={m} tur="mobil" sizes="(min-width: 64rem) 22vw, 44vw" />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bolum">
+    <div class="kap grid gap-14 lg:grid-cols-12 lg:gap-10">
+      {
+        hizmetler.length > 0 && (
+          <div class="lg:col-span-5">
+            <h2 class="bas-3">{d.ilgiliHizmetler}</h2>
+            <ul class="mt-4">
+              {hizmetler.map((h) => (
+                <li>
+                  <a href={hizmetYolu(h, dil)} class="baglanti inline-flex min-h-11 items-center">
+                    {h.ad[dil]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        sonraki && sonraki.slug !== p.slug && (
+          <div class="lg:col-span-6 lg:col-start-7">
+            <p class="ikincil">{d.sonraki}</p>
+            <a href={projeYolu(sonraki.slug, dil)} class="bas-1 mt-2 inline-block hover:underline hover:decoration-2 hover:underline-offset-8">
+              {sonraki.ad}
+            </a>
+            <p class="mt-6">
+              <a href={ROTALAR.projeler[dil]} class="baglanti inline-flex min-h-11 items-center">
+                {d.tumProjeler}
+              </a>
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <TeklifCagrisi dil={dil} m={m} baslik={m.anasayfa.kapanis.baslik} />
+</Temel>

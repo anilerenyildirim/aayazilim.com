@@ -1,0 +1,112 @@
+import { expect, test } from '@playwright/test';
+
+test('ana sayfa açılır, teklif al iletişime götürür', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('İşletmenizin her gün kullandığı yazılımı yapıyoruz.');
+  await page.locator('main').getByRole('link', { name: 'Teklif al' }).first().click();
+  await expect(page).toHaveURL(/\/iletisim\/$/);
+});
+
+test('ana sayfada yatay kaydırma yok', async ({ page }) => {
+  await page.goto('/');
+  const tasma = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(tasma).toBeLessThanOrEqual(0);
+});
+
+test('içeriğe geç bağlantısı klavyeyle çalışır', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const atla = page.getByRole('link', { name: 'İçeriğe geç' });
+  await expect(atla).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#icerik')).toBeFocused();
+});
+
+test('mobil menü açılır ve Escape ile kapanır', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'yalnızca mobil');
+  await page.goto('/');
+  const dugme = page.getByRole('button', { name: 'Menü' });
+  const menu = page.getByRole('navigation', { name: 'Ana menü' });
+  await expect(menu).toBeHidden();
+  await dugme.click();
+  await expect(menu).toBeVisible();
+  await expect(dugme).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(dugme).toBeFocused();
+});
+
+test('proje listesi kategoriye göre süzülür', async ({ page }) => {
+  await page.goto('/projeler/');
+  const kartlar = page.locator('.proje-kart');
+  const toplam = await kartlar.count();
+  await page.getByRole('button', { name: 'Kendi ürünümüz' }).click();
+  await expect(page).toHaveURL(/kategori=urunumuz/);
+  const gorunur = page.locator('.proje-kart:visible');
+  await expect(gorunur.first()).toBeVisible();
+  expect(await gorunur.count()).toBeLessThan(toplam);
+  for (const ad of await gorunur.locator('h2').allTextContents()) {
+    expect(['ORDER (Çabuk Randevu)', 'ORDER POS', 'onlinemenu-qr']).toContain(ad.trim());
+  }
+  await page.getByRole('button', { name: 'Tümü' }).click();
+  await expect(page.locator('.proje-kart:visible')).toHaveCount(toplam);
+});
+
+test('proje detayından sonraki projeye geçilir', async ({ page }) => {
+  await page.goto('/projeler/order-pos/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ORDER POS');
+  await expect(page.getByText('Bu proje geliştirme aşamasında')).toBeVisible();
+  await expect(page.locator('.durum[data-durum="gelistiriliyor"]').first()).toHaveText('Geliştiriliyor');
+});
+
+test('dil değiştirici sayfanın karşılığına gider', async ({ page, isMobile }) => {
+  await page.goto('/hizmetler/ozel-yazilim-gelistirme/');
+  if (isMobile) await page.getByRole('button', { name: 'Menü' }).click();
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/en\/services\/custom-software-development\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  const hreflang = await page.locator('link[hreflang="tr"]').getAttribute('href');
+  expect(hreflang).toBe('https://aayazilim.com/hizmetler/ozel-yazilim-gelistirme/');
+});
+
+test('olmayan sayfa 404 döner ve yönlendirir', async ({ page }) => {
+  const yanit = await page.goto('/boyle-bir-sayfa-yok/');
+  expect(yanit?.status()).toBe(404);
+  await expect(page.getByRole('link', { name: 'Projeleri gör' })).toBeVisible();
+  await expect(page.locator('main').getByRole('link', { name: 'İletişime geç' })).toBeVisible();
+});
+
+test.describe('iletişim formu', () => {
+  test('boş gönderimde alan hataları görünür, yazılanlar silinmez', async ({ page }) => {
+    await page.goto('/iletisim/');
+    await page.getByLabel(/Firma/).fill('Örnek Ltd.');
+    await page.getByRole('button', { name: 'Teklif iste' }).click();
+    await expect(page.getByRole('alert')).toContainText('Formda düzeltilmesi gereken alanlar var.');
+    await expect(page.getByLabel(/Ad soyad/)).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByText('Geçerli bir e-posta adresi yazın')).toBeVisible();
+    await expect(page.getByLabel(/Firma/)).toHaveValue('Örnek Ltd.');
+  });
+
+  test('geçerli gönderim başarı mesajı gösterir', async ({ page }) => {
+    await page.goto('/iletisim/');
+    await page.getByLabel(/Ad soyad/).fill('Test Kişi');
+    await page.getByLabel(/^E-posta/).fill('test@ornek.com');
+    await page.getByLabel(/Mesajınız/).fill('Bir web sitesi yaptırmak istiyoruz.');
+    await page.getByLabel(/İlgilendiğiniz hizmet/).selectOption('web-tasarim-ve-gelistirme');
+    // Turnstile test anahtarı her zaman geçer; token'ın gelmesini bekle.
+    await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/, { timeout: 20_000 });
+    await page.getByRole('button', { name: 'Teklif iste' }).click();
+    await expect(page.getByRole('heading', { name: 'Talebiniz alındı' })).toBeVisible();
+  });
+
+  test('JavaScript kapalıyken iletişim bilgileri görünür', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto('/iletisim/');
+    await expect(page.locator('main').getByRole('link', { name: 'satis@aayazilim.com' })).toBeVisible();
+    // Playwright'ın JS kapatması ayrıştırıcıyı etkilemiyor (<noscript> çizilmiyor);
+    // gerçek tarayıcıda çizilen uyarının HTML'de olduğunu doğruluyoruz.
+    expect(await page.content()).toMatch(/<noscript>[^]*Formu kullanmak için tarayıcınızda JavaScript açık olmalı\./);
+    await ctx.close();
+  });
+});

@@ -1,0 +1,284 @@
+---
+import Temel from '../layouts/Temel.astro';
+import { ROTALAR, firma, hizmetleriAl, metinler, rota, type Dil } from '../i18n';
+import { telBaglantisi, whatsappBaglantisi } from '../lib/iletisim';
+import { productionMi } from '../lib/ortam';
+import { LIMITLER, TUZAK_ALANI } from '../sunucu/iletisim/kurallar';
+
+interface Props {
+  dil: Dil;
+}
+const { dil } = Astro.props;
+const m = await metinler(dil);
+const s = m.iletisim;
+const fm = s.form;
+const f = await firma();
+const hizmetler = await hizmetleriAl();
+const tel = telBaglantisi(f.telefon);
+const wa = whatsappBaglantisi(f.whatsapp);
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
+  { ad: m.genel.menu.iletisim, yol: ROTALAR.iletisim[dil] },
+];
+
+// Turnstile test anahtarı yalnızca preview'da; production'da gerçek anahtar yoksa TEYİT kalır ve build durur.
+const TEST_ANAHTARI = '1x00000000000000000000AA';
+const siteAnahtari =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (productionMi() ? 'TEYİT: PUBLIC_TURNSTILE_SITE_KEY' : TEST_ANAHTARI);
+
+const istemciMetinleri = {
+  hatalar: fm.hatalar,
+  hataOzet: fm.hataOzet,
+  sunucuHata: fm.sunucuHata,
+  hizSiniri: fm.hizSiniri,
+  dogrulamaHata: fm.dogrulamaHata,
+  gonder: fm.gonder,
+  gonderiliyor: fm.gonderiliyor,
+};
+
+const [aydinlatmaOnce, aydinlatmaSonra] = fm.aydinlatma.split('{link}');
+const alanSinifi =
+  'alan mt-2 block w-full min-h-12 rounded border border-metin-2 bg-zemin px-4 py-3 text-murekkep';
+---
+
+<Temel dil={dil} baslik={s.seoBaslik} aciklama={s.seoAciklama} alternatifler={rota('iletisim')} kirintilar={kirintilar}>
+  <script slot="head" is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <section class="pt-12 pb-20 sm:pt-16 lg:pt-24 lg:pb-28" aria-labelledby="sayfa-baslik">
+    <div class="kap grid gap-16 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-7">
+        <h1 id="sayfa-baslik" class="bas-dev">{s.baslik}</h1>
+        <p class="giris mt-6">{s.aciklama}</p>
+
+        <noscript>
+          <p class="mt-10 border-l-4 border-marka pl-4 font-medium">{fm.jsYok}</p>
+        </noscript>
+
+        <form
+          id="iletisim-formu"
+          class="form mt-10 lg:mt-12"
+          novalidate
+          data-dil={dil}
+          data-metinler={JSON.stringify(istemciMetinleri)}
+        >
+          <div id="form-ozet" class="mesaj mb-8" role="alert" tabindex="-1" hidden>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" class="shrink-0">
+              <circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M11 6v6M11 15v1.5" stroke="currentColor" stroke-width="2"></path>
+            </svg>
+            <p class="ozet-metin font-medium"></p>
+          </div>
+
+          <div class="grid gap-x-6 gap-y-6 sm:grid-cols-2">
+            <div>
+              <label for="adSoyad" class="font-medium">
+                {fm.adSoyad} <span class="ikincil font-normal">({fm.zorunlu})</span>
+              </label>
+              <input
+                id="adSoyad"
+                name="adSoyad"
+                type="text"
+                autocomplete="name"
+                required
+                maxlength={LIMITLER.adSoyad.max}
+                aria-describedby="adSoyad-hata"
+                class={alanSinifi}
+              />
+              <p id="adSoyad-hata" class="alan-hata" hidden></p>
+            </div>
+            <div>
+              <label for="eposta" class="font-medium">
+                {fm.eposta} <span class="ikincil font-normal">({fm.zorunlu})</span>
+              </label>
+              <input
+                id="eposta"
+                name="eposta"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                required
+                maxlength={LIMITLER.eposta.max}
+                aria-describedby="eposta-hata"
+                class={alanSinifi}
+              />
+              <p id="eposta-hata" class="alan-hata" hidden></p>
+            </div>
+            <div>
+              <label for="telefon" class="font-medium">
+                {fm.telefon} <span class="ikincil font-normal">({fm.istegeBagli})</span>
+              </label>
+              <input
+                id="telefon"
+                name="telefon"
+                type="tel"
+                autocomplete="tel"
+                maxlength={LIMITLER.telefon.max}
+                aria-describedby="telefon-hata"
+                class={alanSinifi}
+              />
+              <p id="telefon-hata" class="alan-hata" hidden></p>
+            </div>
+            <div>
+              <label for="firma" class="font-medium">
+                {fm.firma} <span class="ikincil font-normal">({fm.istegeBagli})</span>
+              </label>
+              <input
+                id="firma"
+                name="firma"
+                type="text"
+                autocomplete="organization"
+                maxlength={LIMITLER.firma.max}
+                aria-describedby="firma-hata"
+                class={alanSinifi}
+              />
+              <p id="firma-hata" class="alan-hata" hidden></p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="hizmet" class="font-medium">
+                {fm.hizmet} <span class="ikincil font-normal">({fm.istegeBagli})</span>
+              </label>
+              <select id="hizmet" name="hizmet" aria-describedby="hizmet-hata" class={alanSinifi}>
+                <option value="">{fm.hizmetSecin}</option>
+                {hizmetler.map((h) => <option value={h.yol.tr}>{h.ad[dil]}</option>)}
+                <option value="diger">{fm.hizmetDiger}</option>
+              </select>
+              <p id="hizmet-hata" class="alan-hata" hidden></p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="mesaj" class="font-medium">
+                {fm.mesaj} <span class="ikincil font-normal">({fm.zorunlu})</span>
+              </label>
+              <p id="mesaj-ipucu" class="ikincil mt-1 text-[0.9375rem]">{fm.mesajIpucu}</p>
+              <textarea
+                id="mesaj"
+                name="mesaj"
+                rows="6"
+                required
+                maxlength={LIMITLER.mesaj.max}
+                aria-describedby="mesaj-ipucu mesaj-hata"
+                class={alanSinifi}></textarea>
+              <p id="mesaj-hata" class="alan-hata" hidden></p>
+            </div>
+          </div>
+
+          <div class="tuzak" aria-hidden="true">
+            <label for={TUZAK_ALANI}>Website</label>
+            <input id={TUZAK_ALANI} name={TUZAK_ALANI} type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div
+            class="cf-turnstile mt-8 min-h-[65px]"
+            data-sitekey={siteAnahtari}
+            data-language={dil}
+            data-theme="light"
+            data-size="flexible"
+          >
+          </div>
+
+          <div class="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <button type="submit" class="dugme gonder-dugme shrink-0 cursor-pointer">{fm.gonder}</button>
+            <p class="ikincil text-[0.9375rem]">
+              {aydinlatmaOnce}<a href={ROTALAR.kvkk[dil]} class="baglanti">{fm.aydinlatmaLink}</a>{aydinlatmaSonra}
+            </p>
+          </div>
+        </form>
+
+        <div id="form-basarili" class="basarili mt-10 border-l-4 border-marka py-2 pl-5" role="status" tabindex="-1" hidden>
+          <h2 class="bas-2">{fm.basariliBaslik}</h2>
+          <p class="mt-3">{fm.basariliAciklama}</p>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 lg:col-start-9 lg:pt-3" aria-labelledby="bilgi-baslik">
+        <div class="border-t-2 border-marka pt-6">
+          <h2 id="bilgi-baslik" class="bas-3">{s.bilgiBaslik}</h2>
+          <dl class="mt-6 space-y-5">
+            <div>
+              <dt class="ikincil text-[0.9375rem]">{m.genel.footer.eposta}</dt>
+              <dd><a href={`mailto:${f.eposta}`} class="baglanti inline-flex min-h-11 items-center text-lg">{f.eposta}</a></dd>
+            </div>
+            <div>
+              <dt class="ikincil text-[0.9375rem]">{m.genel.footer.telefon}</dt>
+              <dd>
+                {tel ? <a href={tel} class="baglanti inline-flex min-h-11 items-center text-lg">{f.telefon}</a> : <span class="text-lg">{f.telefon}</span>}
+              </dd>
+            </div>
+            <div>
+              <dt class="ikincil text-[0.9375rem]">WhatsApp</dt>
+              <dd>
+                {
+                  wa ? (
+                    <a href={wa} class="dugme dugme-ikincil mt-1" rel="noopener" target="_blank">
+                      {m.genel.whatsapp}
+                      <span class="sr-only">{m.genel.yeniSekme}</span>
+                    </a>
+                  ) : (
+                    <span>{f.whatsapp}</span>
+                  )
+                }
+              </dd>
+            </div>
+            <div>
+              <dt class="ikincil text-[0.9375rem]">{m.genel.footer.adres}</dt>
+              <dd>{f.adres}</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Temel>
+
+<style>
+  .tuzak {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form :global(.alan) {
+    font: inherit;
+  }
+  .form :global(.alan[aria-invalid='true']) {
+    border-width: 3px;
+    border-color: var(--marka);
+  }
+  .form :global(.alan-hata:not([hidden])) {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+  .form :global(.alan-hata:not([hidden]))::before {
+    content: '';
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.2em;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='9.5' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M11 6v6M11 15v1.5' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='9.5' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M11 6v6M11 15v1.5' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .mesaj:not([hidden]) {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--marka);
+    border-left-width: 6px;
+    border-radius: 0.25rem;
+  }
+  .gonder-dugme[aria-busy='true'] {
+    cursor: progress;
+  }
+  @media (scripting: none) {
+    .form {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { formuBaglat } from '../scripts/iletisim-formu';
+  formuBaglat();
+</script>

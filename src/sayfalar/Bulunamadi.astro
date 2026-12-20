@@ -1,0 +1,30 @@
+---
+import Temel from '../layouts/Temel.astro';
+import Logo from '../components/Logo.astro';
+import { ROTALAR, metinler, type Dil } from '../i18n';
+
+interface Props {
+  dil: Dil;
+}
+const { dil } = Astro.props;
+const m = await metinler(dil);
+const s = m.s404;
+---
+
+<Temel dil={dil} baslik={s.seoBaslik} aciklama={s.seoAciklama} noindex>
+  <section class="pt-16 pb-24 lg:pt-28 lg:pb-36">
+    <div class="kap grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <h1 class="bas-dev">{s.baslik}</h1>
+        <p class="giris mt-6">{s.aciklama}</p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href={ROTALAR.projeler[dil]} class="dugme">{s.projeler}</a>
+          <a href={ROTALAR.iletisim[dil]} class="dugme dugme-ikincil">{s.iletisim}</a>
+        </div>
+      </div>
+      <div class="hidden lg:col-span-4 lg:col-start-9 lg:block">
+        <Logo tur="isaret" susle class="h-auto w-full max-w-[18rem]" />
+      </div>
+    </div>
+  </section>
+</Temel>

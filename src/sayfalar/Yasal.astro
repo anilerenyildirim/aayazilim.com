@@ -1,0 +1,59 @@
+---
+import { getEntry, render } from 'astro:content';
+import Temel from '../layouts/Temel.astro';
+import Kirinti from '../components/Kirinti.astro';
+import { ROTALAR, metinler, rota, type Dil } from '../i18n';
+
+interface Props {
+  dil: Dil;
+  sayfa: 'kvkk' | 'gizlilik';
+}
+const { dil, sayfa } = Astro.props;
+const m = await metinler(dil);
+const kayit = await getEntry('yasal', `${dil}/${sayfa}`);
+if (!kayit) throw new Error(`yasal/${dil}/${sayfa}.md bulunamadı`);
+const { Content } = await render(kayit);
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
+  { ad: kayit.data.baslik, yol: ROTALAR[sayfa][dil] },
+];
+---
+
+<Temel dil={dil} baslik={kayit.data.baslik} aciklama={kayit.data.aciklama} alternatifler={rota(sayfa)} kirintilar={kirintilar}>
+  <article class="pt-6 pb-20 lg:pb-28">
+    <div class="kap">
+      <Kirinti kirintilar={kirintilar} etiket={m.genel.anaSayfa} />
+      <h1 class="bas-1 mt-8 max-w-[20em] lg:mt-12">{kayit.data.baslik}</h1>
+      <p class="ikincil mt-4">{kayit.data.guncelleme}</p>
+      <div class="yasal-metin mt-10 max-w-[44rem]">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Temel>
+
+<style>
+  .yasal-metin :global(h2) {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-top: 2.5rem;
+  }
+  .yasal-metin :global(p),
+  .yasal-metin :global(ul) {
+    margin-top: 1rem;
+  }
+  .yasal-metin :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .yasal-metin :global(li + li) {
+    margin-top: 0.5rem;
+  }
+  .yasal-metin :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .yasal-metin :global(strong) {
+    font-weight: 700;
+  }
+</style>

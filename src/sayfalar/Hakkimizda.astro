@@ -1,0 +1,62 @@
+---
+import Temel from '../layouts/Temel.astro';
+import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import { ROTALAR, ce, firma, metinler, rota, type Dil } from '../i18n';
+
+interface Props {
+  dil: Dil;
+}
+const { dil } = Astro.props;
+const m = await metinler(dil);
+const h = m.hakkimizda;
+const f = await firma();
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
+  { ad: h.baslik, yol: ROTALAR.hakkimizda[dil] },
+];
+---
+
+<Temel dil={dil} baslik={h.seoBaslik} aciklama={h.seoAciklama} alternatifler={rota('hakkimizda')} kirintilar={kirintilar}>
+  <section class="pt-12 pb-16 sm:pt-16 lg:pt-24 lg:pb-24" aria-labelledby="sayfa-baslik">
+    <div class="kap grid gap-10 lg:grid-cols-12">
+      <h1 id="sayfa-baslik" class="bas-dev lg:col-span-5">{h.baslik}</h1>
+      <div class="space-y-6 lg:col-span-7 lg:pt-3">
+        {h.giris.map((p, i) => <p class:list={[i === 0 ? 'giris' : 'olcu']}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum border-t border-cizgi" aria-labelledby="kurucular-baslik">
+    <div class="kap">
+      <h2 id="kurucular-baslik" class="bas-1">{h.kurucularBaslik}</h2>
+      <ul class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          f.kurucular.map((k) => (
+            <li class="border-t-2 border-marka pt-5">
+              <h3 class="bas-3">{k.ad}</h3>
+              <p class="ikincil mt-1">{ce(k.rol, dil)}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum bg-zemin-2" aria-labelledby="yontem-baslik">
+    <div class="kap grid gap-10 lg:grid-cols-12">
+      <h2 id="yontem-baslik" class="bas-1 lg:col-span-4">{h.yontemBaslik}</h2>
+      <ul class="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+        {
+          h.yontem.map((y) => (
+            <li class="border-t border-cizgi pt-5">
+              <h3 class="bas-3">{y.baslik}</h3>
+              <p class="ikincil mt-2">{y.aciklama}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <TeklifCagrisi dil={dil} m={m} baslik={h.cagriBaslik} />
+</Temel>
