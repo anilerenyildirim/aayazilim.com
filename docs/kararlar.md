@@ -75,3 +75,16 @@ Proje Cloudflare'de Workers olarak açıldı (Workers Builds, deploy komutu `npx
 
 ### K20. TEYİT build'i durdurmaz
 Proje sahibinin kararıyla (2026-12-21) `check:teyit` production build'de de yalnızca uyarı verir. Canlıda TEYİT yazısı görünmesin diye: WhatsApp numarası yoksa bağlantı gösterilmez, Hakkımızda'daki TEYİT paragrafı ve yasal metinlerin TEYİT tarih satırı gösterilmez, durumu/adresi teyitsiz projeler (STC Cam Balkon, ORBIT-360) production'da listelenmez. Yasal metinlerdeki "hukuki kontrol" notları kaldırıldı; saklama süresi genel ifadeyle yazıldı. Hukuki kontrol yine de önerilir (docs/eksikler.md).
+
+### K21. Güncel hareket katmanı: açılış ekranı, GSAP, Lenis, yatay galeri
+Proje sahibi (2026-12-21) sitenin durgun olduğunu, güncel animasyon, kaydırma ve galeri istediğini ve hazır kaynakların kullanılmasını söyledi. Görev dokümanının hareket ve logo animasyonu kısıtları bu kararla kalktı.
+
+- **Açılış ekranı** (`src/components/AcilisEkrani.astro`): `assets-kaynak/marka/animasyon/` altındaki marka videosunun birebir SVG + CSS karşılığı (kod parçaları toplanır, üç kod satırı oluşur, A'nın hattı çizilir, içi dolar, yazı açılır, perde kalkar). Video yerine kod: birkaç KB, her ekranda keskin. Oturumda bir kez; tıklama/tuş/kaydırma ile geçilir; "hareketi azalt"ta ve JavaScript yokken gösterilmez. Karar `<head>`'deki küçük satır içi script'te; CSP'ye sha256 özeti build'de otomatik eklenir (`scripts/csp-hash.mjs`), `unsafe-inline` yok.
+- **Yumuşak kaydırma:** Lenis (MIT).
+- **Ana sayfa proje galerisi** (`ProjeGalerisi.astro`): masaüstünde bölüm sabitlenir, dikey kaydırma kartları yatay kaydırır (CSS scroll-driven, JavaScript'siz); mobilde parmakla kaydırılan şerit.
+- **Ekran galerisi** (`EkranGalerisi.astro`): proje ekranları `<dialog>` ile tam ekran; ok tuşları, kaydırma, Escape.
+- **GSAP** (Standard "no charge" lisansı, SplitText ve ScrollTrigger dahil ücretsiz): başlıklar satır satır açılır (react-bits "Split Text" mantığı), kayan bant kaydırma hızına göre hızlanıp yön değiştirir ("Scroll Velocity"), ana düğmeler imlece çekilir ("Magnet"). Sayfa yüklendikten sonra boştayken tembel yüklenir; ilk yükleme JavaScript'i ~10 KB (gzip).
+- **Hizmet satırları** (`AkisSeridi.astro`): react-bits "Flowing Menu" davranışı; imlecin girdiği kenardan, ilgili projenin ekranıyla akan lacivert şerit.
+- **Akıllı header** ve üstte sayfa ilerleme çizgisi.
+- react-bits yalnızca React bileşenleri sunduğu (React sitede yok) için kodu kopyalanmadı; aynı davranışlar GSAP/CSS ile yazıldı.
+- CSS küçültücü `animation` ile `animation-timeline`'ı tek kısa yazıma birleştirip bozduğu için zaman çizelgeleri ayrı `html ...` kurallarında (global.css NOT).

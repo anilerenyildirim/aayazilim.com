@@ -57,6 +57,15 @@ anasayfa:
     baslik: "We build the software your business uses every day."
     aciklama: "Websites, online stores, admin panels and appointment systems. We write the scope with you, send the design for your approval and maintain it after launch."
     ikincil: "See projects"
+  bant:
+    - "Websites"
+    - "E-commerce"
+    - "Admin panels"
+    - "Booking systems"
+    - "Marketplace integration"
+    - "WhatsApp automation"
+    - "QR menus"
+    - "Interactive presentations"
   vitrin:
     etiket: "Screens from our projects"
     rolTanimi: "screen showcase"
@@ -136,6 +145,13 @@ projelerSayfasi:
     tumProjeler: "All projects"
     gelistiriliyorNotu: "This project is in development and not yet available."
     demoNotu: "This is a demo, not a real project that is live."
+    galeri:
+      etiket: "Screenshots"
+      buyut: "Enlarge: {ad}"
+      kapat: "Close"
+      onceki: "Previous image"
+      sonraki: "Next image"
+      sayac: "{n} / {toplam}"
     kullananlar: "Used by"
 
 hakkimizda:

@@ -1,0 +1,67 @@
+/**
+ * Tüm sayfalarda: yumuşak kaydırma (Lenis) ve akıllı header.
+ * "Hareketi azalt" açıksa Lenis başlatılmaz; tarayıcının kendi kaydırması kalır.
+ */
+import Lenis from 'lenis';
+import { akisMenuyuBaglat } from './akis-menu';
+
+declare global {
+  interface Window {
+    aaLenis?: Lenis;
+  }
+}
+
+export function genelBaglat(): void {
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  akisMenuyuBaglat();
+
+  // GSAP katmanı (başlık açılışları, bant hızı, mıknatıs düğmeler): ilk yüklemeyi şişirmesin diye
+  // sayfa yüklendikten sonra, tarayıcı boştayken yüklenir.
+  if (!azHareket) {
+    const yukle = () => void import('./hareket').then((m) => m.hareketiBaslat()).catch(() => {});
+    const bos = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300));
+    if (document.readyState === 'complete') bos(yukle);
+    else addEventListener('load', () => bos(yukle), { once: true });
+  }
+
+  if (!azHareket) {
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.11,
+      anchors: { offset: -96 },
+      // Dokunmatik ekranda tarayıcının kendi kaydırması daha doğal.
+      syncTouch: false,
+    });
+    window.aaLenis = lenis;
+  }
+
+  // Header: aşağı kaydırırken gizlenir, yukarı kaydırınca geri gelir. Menü açıkken hep görünür.
+  const ust = document.querySelector<HTMLElement>('.ust');
+  if (!ust) return;
+  let onceki = scrollY;
+  let bekliyor = false;
+  const guncelle = () => {
+    bekliyor = false;
+    const y = scrollY;
+    const menuAcik = !!document.querySelector('#ana-menu[data-acik]');
+    const odakIcinde = ust.contains(document.activeElement);
+    const gizle = y > 160 && y > onceki + 4 && !menuAcik && !odakIcinde;
+    const goster = y < onceki - 4 || y <= 160 || menuAcik || odakIcinde;
+    if (gizle) ust.setAttribute('data-gizli', '');
+    else if (goster) ust.removeAttribute('data-gizli');
+    ust.toggleAttribute('data-kaydi', y > 8);
+    onceki = y;
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (!bekliyor) {
+        bekliyor = true;
+        requestAnimationFrame(guncelle);
+      }
+    },
+    { passive: true },
+  );
+  ust.addEventListener('focusin', () => ust.removeAttribute('data-gizli'));
+  guncelle();
+}

@@ -4,6 +4,7 @@ import { defineConfig, devices } from '@playwright/test';
 // Önce: npm run build && npx wrangler d1 migrations apply aayazilim-iletisim --local -c wrangler.yerel.toml
 export default defineConfig({
   testDir: 'tests/e2e',
+  globalSetup: './tests/e2e/hazirlik.ts',
   fullyParallel: true,
   retries: 1,
   use: { baseURL: 'http://127.0.0.1:8788', trace: 'retain-on-failure' },

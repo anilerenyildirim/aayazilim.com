@@ -5,6 +5,7 @@ import Kirinti from '../components/Kirinti.astro';
 import ProjeGorsel from '../components/ProjeGorsel.astro';
 import DurumEtiketi from '../components/DurumEtiketi.astro';
 import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import EkranGalerisi from '../components/EkranGalerisi.astro';
 import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeAlternatifleri, projeYolu, type Dil } from '../i18n';
 import { gecerliUrl, gorunenAdres, projeleriAl, type Proje } from '../lib/projeler';
 
@@ -25,8 +26,6 @@ const kirintilar = [
   { ad: m.projelerSayfasi.baslik, yol: ROTALAR.projeler[dil] },
   { ad: p.ad, yol: projeYolu(p.slug, dil) },
 ];
-const masaustuler = p.ekranlar.filter((e) => e.tur === 'masaustu');
-const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
 ---
 
 <Temel
@@ -154,18 +153,7 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
           <h2 id="ekranlar-baslik" class="bas-2">
             {d.ekranlar}
           </h2>
-          <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div class="space-y-8 lg:col-span-9">
-              {masaustuler.map((e) => (
-                <ProjeGorsel gorsel={e.gorsel} alt={ce(e.alt, dil)} m={m} sizes="(min-width: 90rem) 1000px, (min-width: 64rem) 72vw, 92vw" otur />
-              ))}
-            </div>
-            <div class="grid grid-cols-2 gap-6 lg:col-span-3 lg:grid-cols-1">
-              {mobiller.map((e) => (
-                <ProjeGorsel gorsel={e.gorsel} alt={ce(e.alt, dil)} m={m} tur="mobil" sizes="(min-width: 64rem) 22vw, 44vw" otur />
-              ))}
-            </div>
-          </div>
+          <EkranGalerisi dil={dil} m={m} proje={p} />
         </div>
       </section>
     )

@@ -1,0 +1,217 @@
+---
+/**
+ * Ana sayfa proje galerisi.
+ * Masaüstünde (scroll-driven animations destekleniyorsa): bölüm ekrana sabitlenir, dikey kaydırma kartları yatay kaydırır.
+ * Mobilde ve desteklemeyen tarayıcıda: parmakla kaydırılan, kartların yerine oturduğu yatay şerit.
+ * "Hareketi azalt" açıksa sabitleme yapılmaz, şerit elle kaydırılır.
+ */
+import ProjeGorsel from './ProjeGorsel.astro';
+import DurumEtiketi from './DurumEtiketi.astro';
+import { ROTALAR, ce, projeYolu, type Dil, type Metinler } from '../i18n';
+import type { Proje } from '../lib/projeler';
+
+interface Props {
+  dil: Dil;
+  m: Metinler;
+  projeler: Proje[];
+}
+const { dil, m, projeler } = Astro.props;
+const a = m.anasayfa.oneCikan;
+---
+
+<section class="galeri border-t border-cizgi" aria-labelledby="projeler-baslik">
+  <div class="galeri-pist" style={`--adet: ${projeler.length + 1}`} data-galeri>
+    <div class="galeri-sahne">
+      <div class="kap galeri-ust grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <h2 id="projeler-baslik" class="bas-1">{a.baslik}</h2>
+          <p class="giris mt-4">{a.aciklama}</p>
+        </div>
+        <div class="flex flex-col gap-4 lg:col-span-4 lg:items-end">
+          <a href={ROTALAR.projeler[dil]} class="baglanti inline-flex min-h-11 items-center font-medium">{a.tumu}</a>
+          <span class="galeri-ilerleme" aria-hidden="true"><span></span></span>
+        </div>
+      </div>
+
+      <ul class="galeri-serit" aria-label={a.baslik}>
+        {
+          projeler.map((p) => {
+            const mobil = p.ekranlar.find((e) => e.tur === 'mobil');
+            return (
+              <li class="galeri-kart">
+                <a href={projeYolu(p.slug, dil)} class="galeri-kart-baglanti group block">
+                  <div class="galeri-kart-gorsel relative">
+                    <ProjeGorsel
+                      gorsel={p.kapak}
+                      alt={ce(p.kapakAlt, dil)}
+                      m={m}
+                      sizes="(min-width: 64rem) 56vw, 85vw"
+                      gecisAdi={p.slug}
+                    />
+                    {mobil && (
+                      <ProjeGorsel
+                        gorsel={mobil.gorsel}
+                        alt={ce(mobil.alt, dil)}
+                        m={m}
+                        tur="mobil"
+                        sizes="(min-width: 64rem) 10vw, 18vw"
+                        class="galeri-kart-mobil"
+                      />
+                    )}
+                  </div>
+                  <div class="mt-6">
+                    <span class="ikincil block">{ce(p.sektor, dil)}</span>
+                    <span class="bas-2 galeri-kart-ad mt-1 block">{p.ad}</span>
+                    <span class="mt-1 block text-lg font-medium">{p.kisaAciklama[dil]}</span>
+                  </div>
+                </a>
+                <DurumEtiketi durum={p.durum} m={m} class="mt-4" />
+              </li>
+            );
+          })
+        }
+        <li class="galeri-kart galeri-kart-son">
+          <a href={ROTALAR.projeler[dil]} class="koyu flex h-full flex-col justify-between rounded-md p-8 lg:p-12">
+            <span class="bas-1 block max-w-[10em]">{a.tumu}</span>
+            <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" class="galeri-ok self-end">
+              <circle cx="28" cy="28" r="27" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M20 28h16M30 21l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"></path>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .galeri {
+    padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+  }
+  .galeri-serit {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    margin-top: 3rem;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    padding-bottom: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+  .galeri-kart {
+    flex: 0 0 min(85vw, 36rem);
+    scroll-snap-align: start;
+  }
+  .galeri-kart-son {
+    flex-basis: min(70vw, 24rem);
+  }
+  .galeri-kart-son a {
+    min-height: 16rem;
+  }
+  .galeri-kart-gorsel :global(.galeri-kart-mobil) {
+    position: absolute;
+    right: 4%;
+    bottom: -8%;
+    width: 19%;
+    box-shadow:
+      0 0 0 1px var(--cizgi),
+      0 0 0 5px var(--zemin);
+  }
+  .galeri-kart-baglanti:hover .galeri-kart-ad,
+  .galeri-kart-baglanti:focus-visible .galeri-kart-ad {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+  .galeri-ilerleme {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .galeri-kart-gorsel :global(.galeri-kart-mobil) {
+      transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .galeri-kart-baglanti:hover :global(.galeri-kart-mobil) {
+      transform: translateY(-0.75rem) rotate(-2deg);
+    }
+    .galeri-ok {
+      transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .galeri-kart-son a:hover .galeri-ok {
+      transform: translateX(0.5rem);
+    }
+  }
+
+  /* Masaüstü: sabitlenen bölüm, dikey kaydırma -> yatay hareket */
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (view-timeline-name: --a) {
+      .galeri {
+        padding-block: 0;
+      }
+      .galeri-pist {
+        height: calc(var(--adet) * 60vh + 100vh);
+        view-timeline-name: --galeri;
+      }
+      .galeri-sahne {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .galeri-serit {
+        width: max-content;
+        overflow: visible;
+        scroll-snap-type: none;
+        margin-top: clamp(2rem, 4vh, 3.5rem);
+        animation: galeri-kay linear both;
+      }
+      /* animation-timeline ayrı kuralda: küçültücü kısa yazıma birleştirip bozmasın (global.css NOT). */
+      :global(html) .galeri-serit {
+        animation-timeline: --galeri;
+        animation-range: contain 6% contain 94%;
+      }
+      .galeri-kart {
+        flex-basis: min(56vw, calc((100svh - 21rem) * 1.6));
+      }
+      .galeri-kart-son {
+        flex-basis: min(28vw, 26rem);
+      }
+      .galeri-kart-son a {
+        height: calc(min(56vw, calc((100svh - 21rem) * 1.6)) / 1.6);
+      }
+      .galeri-ilerleme {
+        display: block;
+        width: 12rem;
+        height: 2px;
+        background: var(--cizgi);
+      }
+      .galeri-ilerleme span {
+        display: block;
+        height: 100%;
+        background: var(--marka);
+        transform-origin: left;
+        animation: cizgi-dol linear both;
+      }
+      :global(html) .galeri-ilerleme span {
+        animation-timeline: --galeri;
+        animation-range: contain 6% contain 94%;
+      }
+    }
+  }
+  @keyframes galeri-kay {
+    to {
+      transform: translateX(calc(-100% + 100vw));
+    }
+  }
+</style>
+
+<script>
+  import { galeriyiBaglat } from '../scripts/galeri';
+  galeriyiBaglat();
+</script>

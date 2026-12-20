@@ -1,0 +1,74 @@
+---
+/** Kayan yazı bandı: ne yaptığımızın kısa listesi. Süs amaçlı; aynı bilgi sayfada metin olarak var. */
+interface Props {
+  ogeler: string[];
+  koyu?: boolean;
+}
+const { ogeler, koyu = false } = Astro.props;
+const dizi = [...ogeler, ...ogeler];
+---
+
+<div class:list={['bant', koyu && 'koyu']} aria-hidden="true">
+  <div class="bant-serit">
+    {
+      dizi.map((o, i) => (
+        <>
+          <span class:list={['bant-oge', i % 2 === 1 && 'bant-oge-hat']}>{o}</span>
+          <span class="bant-ayrac" />
+        </>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .bant {
+    overflow: hidden;
+    padding-block: clamp(1.25rem, 2.5vw, 2.25rem);
+    border-block: 1px solid var(--cizgi);
+    user-select: none;
+  }
+  .bant-serit {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: clamp(1.25rem, 3vw, 3rem);
+  }
+  .bant-oge {
+    font-size: clamp(2rem, 1.3rem + 3.6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .bant-oge-hat {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--marka);
+  }
+  .koyu .bant-oge-hat {
+    -webkit-text-stroke-color: #ffffff;
+  }
+  .bant-ayrac {
+    width: clamp(0.6rem, 1vw, 0.9rem);
+    height: clamp(0.6rem, 1vw, 0.9rem);
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bant-serit {
+      animation: bant-kay 48s linear infinite;
+    }
+    .bant:hover .bant-serit {
+      animation-play-state: paused;
+    }
+    /* GSAP (hareket.ts) devraldığında CSS animasyonu durur. */
+    .bant:global(.bant-js) .bant-serit {
+      animation: none;
+    }
+  }
+  @keyframes bant-kay {
+    to {
+      transform: translateX(calc(-50% - clamp(1.25rem, 3vw, 3rem) / 2));
+    }
+  }
+</style>

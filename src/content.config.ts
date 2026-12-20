@@ -141,6 +141,7 @@ const metinler = defineCollection({
     anasayfa: z.strictObject({
       ...seo,
       acilis: z.strictObject({ baslik: s, aciklama: s, ikincil: s }),
+      bant: z.array(s).min(4),
       vitrin: z.strictObject({ etiket: s, rolTanimi: s, slaytTanimi: s, sec: s, durdur: s, oynat: s }),
       oneCikan: z.strictObject({ baslik: s, aciklama: s, incele: s, tumu: s }),
       hizmetler: baslikAciklama,
@@ -165,6 +166,7 @@ const metinler = defineCollection({
       detay: z.strictObject({
         kunye: s, musteri: s, sektor: s, kapsam: s, durum: s, canliAdres: s, ihtiyac: s, yapilanlar: s,
         ekranlar: s, ilgiliHizmetler: s, sonraki: s, tumProjeler: s, gelistiriliyorNotu: s, demoNotu: s, kullananlar: s,
+        galeri: z.strictObject({ etiket: s, buyut: s, kapat: s, onceki: s, sonraki: s, sayac: s }),
       }),
     }),
     hakkimizda: z.strictObject({

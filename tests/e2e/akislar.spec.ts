@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 // Çerez şeridi akış testlerinde tıklamaların önüne geçmesin: tercih önceden verilmiş sayılır.
 // (Şeridin kendisi aşağıdaki "çerez şeridi" testlerinde ayrıca sınanır.)
 test.beforeEach(async ({ context }, info) => {
+  // Açılış ekranı yalnızca "açılış" testlerinde gösterilir.
+  if (!info.title.startsWith('açılış:')) await context.addInitScript(() => sessionStorage.setItem('aa-acilis', '1'));
   if (info.title.startsWith('çerez')) return;
   await context.addInitScript(() =>
     localStorage.setItem('aa-cerez-tercihi', JSON.stringify({ secim: 'zorunlu', zaman: Date.now() })),
@@ -161,9 +163,10 @@ test.describe('açılış vitrini', () => {
 
   test('hareketi azalt açıkken kendiliğinden dönmez', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
-    await ctx.addInitScript(() =>
-      localStorage.setItem('aa-cerez-tercihi', JSON.stringify({ secim: 'zorunlu', zaman: Date.now() })),
-    );
+    await ctx.addInitScript(() => {
+      sessionStorage.setItem('aa-acilis', '1');
+      localStorage.setItem('aa-cerez-tercihi', JSON.stringify({ secim: 'zorunlu', zaman: Date.now() }));
+    });
     const page = await ctx.newPage();
     await page.goto('/');
     const vitrin = page.locator('[data-vitrin]');
@@ -171,5 +174,50 @@ test.describe('açılış vitrini', () => {
     await page.waitForTimeout(7000);
     await expect(vitrin.locator('[data-yazi][data-aktif]')).toContainText('fabrikadann');
     await ctx.close();
+  });
+});
+
+test.describe('açılış ekranı', () => {
+  test('açılış: oturumda ilk girişte görünür, tıklayınca geçilir, ikinci sayfada çıkmaz', async ({ page }) => {
+    await page.goto('/');
+    const ekran = page.locator('[data-acilis-ekrani]');
+    await expect(ekran).toBeVisible();
+    await page.mouse.click(200, 200);
+    await expect(ekran).toBeHidden({ timeout: 3000 });
+    await expect(page.locator('html')).not.toHaveAttribute('data-acilis');
+    await page.goto('/projeler/');
+    await expect(page.locator('[data-acilis-ekrani]')).toBeHidden();
+  });
+
+  test('açılış: kendiliğinden biter ve sayfa kullanılabilir olur', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-acilis-ekrani]')).toBeHidden({ timeout: 6000 });
+    await expect(page.locator('main').getByRole('link', { name: 'Teklif al' }).first()).toBeVisible();
+  });
+
+  test('açılış: hareketi azalt açıkken hiç gösterilmez', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('[data-acilis-ekrani]')).toBeHidden();
+    await ctx.close();
+  });
+});
+
+test.describe('ekran galerisi', () => {
+  test('görsele tıklayınca büyütülür, ok tuşuyla geçilir, Escape ile kapanır', async ({ page }) => {
+    await page.goto('/projeler/onlinemenu-qr/');
+    const ilk = page.locator('[data-galeri-oge]').first();
+    await ilk.click();
+    const kutu = page.getByRole('dialog', { name: 'Ekran görüntüleri' });
+    await expect(kutu).toBeVisible();
+    await expect(kutu.locator('.isik-sayac')).toHaveText('1 / 4');
+    await page.keyboard.press('ArrowRight');
+    await expect(kutu.locator('.isik-sayac')).toHaveText('2 / 4');
+    await kutu.getByRole('button', { name: 'Önceki görsel' }).click();
+    await expect(kutu.locator('.isik-sayac')).toHaveText('1 / 4');
+    await page.keyboard.press('Escape');
+    await expect(kutu).toBeHidden();
+    await expect(ilk).toBeFocused();
   });
 });

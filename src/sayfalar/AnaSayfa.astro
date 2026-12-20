@@ -1,8 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Temel from '../layouts/Temel.astro';
-import ProjeGorsel from '../components/ProjeGorsel.astro';
 import Vitrin from '../components/Vitrin.astro';
+import ProjeGalerisi from '../components/ProjeGalerisi.astro';
+import Bant from '../components/Bant.astro';
+import AkisSeridi from '../components/AkisSeridi.astro';
+import { hizmetOnizlemeleri } from '../lib/onizleme';
 import DurumEtiketi from '../components/DurumEtiketi.astro';
 import TeklifCagrisi from '../components/TeklifCagrisi.astro';
 import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeYolu, rota, type Dil } from '../i18n';
@@ -21,73 +24,32 @@ const hizmetler = await hizmetleriAl();
 const logolar = projeler.filter((p) => p.logoIzni && p.logo);
 // Vitrinde yalnızca gerçek ekran görüntüsü olan öne çıkan projeler döner.
 const vitrinProjeleri = oneCikanlar.filter((p) => !yerTutucuMu(p.kapak));
+// Galeride gerçek ekran görüntüsü olan tüm projeler.
+const galeriProjeleri = projeler.filter((p) => !yerTutucuMu(p.kapak));
+const onizlemeler = await hizmetOnizlemeleri();
 ---
 
 <Temel dil={dil} baslik={a.seoBaslik} aciklama={a.seoAciklama} alternatifler={rota('anasayfa')} tamBaslik>
   <section class="acilis pt-12 pb-16 sm:pt-16 lg:pt-24 lg:pb-24" aria-labelledby="acilis-baslik">
     <div class="kap">
       <div class="max-w-[62rem]">
-        <h1 id="acilis-baslik" class="bas-dev">{a.acilis.baslik}</h1>
-        <p class="giris mt-6 lg:mt-8">{a.acilis.aciklama}</p>
-        <div class="mt-8 flex flex-wrap gap-3 lg:mt-10">
-          <a href={ROTALAR.iletisim[dil]} class="dugme">{m.genel.teklifAl}</a>
-          <a href={ROTALAR.projeler[dil]} class="dugme dugme-ikincil">{a.acilis.ikincil}</a>
+        <h1 id="acilis-baslik" class="bas-dev giris-anim" style="--sira: 0">{a.acilis.baslik}</h1>
+        <p class="giris giris-anim mt-6 lg:mt-8" style="--sira: 1">{a.acilis.aciklama}</p>
+        <div class="giris-anim mt-8 flex flex-wrap gap-3 lg:mt-10" style="--sira: 2">
+          <a href={ROTALAR.iletisim[dil]} class="dugme" data-miknatis>{m.genel.teklifAl}</a>
+          <a href={ROTALAR.projeler[dil]} class="dugme dugme-ikincil" data-miknatis>{a.acilis.ikincil}</a>
         </div>
       </div>
 
-      <Vitrin dil={dil} m={m} projeler={vitrinProjeleri} />
+      <div class="giris-anim giris-anim-gorsel" style="--sira: 3">
+        <Vitrin dil={dil} m={m} projeler={vitrinProjeleri} />
+      </div>
     </div>
   </section>
 
-  {
-    oneCikanlar.length > 0 && (
-      <section class="bolum border-t border-cizgi" aria-labelledby="projeler-baslik">
-        <div class="kap">
-          <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div class="lg:col-span-8">
-              <h2 id="projeler-baslik" class="bas-1">
-                {a.oneCikan.baslik}
-              </h2>
-              <p class="giris mt-5">{a.oneCikan.aciklama}</p>
-            </div>
-            <div class="lg:col-span-4 lg:justify-self-end">
-              <a href={ROTALAR.projeler[dil]} class="baglanti inline-flex min-h-11 items-center font-medium">
-                {a.oneCikan.tumu}
-              </a>
-            </div>
-          </div>
+  <Bant ogeler={a.bant} />
 
-          <ul class="mt-14 space-y-20 lg:mt-20 lg:space-y-28">
-            {oneCikanlar.map((p) => (
-              <li class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
-                <a href={projeYolu(p.slug, dil)} class="block lg:col-span-8" tabindex="-1" aria-hidden="true">
-                  <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 90rem) 900px, (min-width: 64rem) 62vw, 92vw" gecisAdi={p.slug} otur />
-                </a>
-                <div class="lg:col-span-4 lg:pt-2">
-                  <p class="ikincil">{ce(p.sektor, dil)}</p>
-                  <h3 class="bas-2 mt-2">
-                    <a href={projeYolu(p.slug, dil)} class="hover:underline hover:underline-offset-4">
-                      {p.ad}
-                    </a>
-                  </h3>
-                  <p class="mt-2 text-lg font-medium">{p.kisaAciklama[dil]}</p>
-                  <p class="mt-4">{ce(p.ozet, dil)}</p>
-                  {p.durumNotu && <p class="mt-3 font-medium">{p.durumNotu[dil]}</p>}
-                  <DurumEtiketi durum={p.durum} m={m} class="mt-5" />
-                  <p class="mt-6">
-                    <a href={projeYolu(p.slug, dil)} class="baglanti inline-flex min-h-11 items-center font-medium">
-                      {a.oneCikan.incele}
-                      <span class="sr-only">: {p.ad}</span>
-                    </a>
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
+  {galeriProjeleri.length > 0 && <ProjeGalerisi dil={dil} m={m} projeler={galeriProjeleri} />}
 
   <section class="bolum bg-zemin-2" aria-labelledby="hizmetler-baslik">
     <div class="kap grid gap-10 lg:grid-cols-12">
@@ -98,13 +60,15 @@ const vitrinProjeleri = oneCikanlar.filter((p) => !yerTutucuMu(p.kapak));
       <ul class="border-t border-cizgi lg:col-span-8">
         {
           hizmetler.map((h) => (
-            <li class="border-b border-cizgi">
+            <li class="belir border-b border-cizgi">
               <a
                 href={hizmetYolu(h, dil)}
-                class="hizmet-satir grid gap-1 py-5 sm:grid-cols-[1fr_1fr] sm:gap-8 sm:py-6"
+                class="hizmet-satir relative grid gap-1 overflow-hidden py-5 sm:grid-cols-[1fr_1fr] sm:gap-8 sm:py-6"
+                data-akis
               >
                 <span class="bas-3">{h.ad[dil]}</span>
                 <span class="ikincil sm:pt-1">{h.kapsamOzet[dil]}</span>
+                <AkisSeridi ad={h.ad[dil]} gorsel={onizlemeler[h.yol.tr]} />
               </a>
             </li>
           ))
@@ -125,7 +89,7 @@ const vitrinProjeleri = oneCikanlar.filter((p) => !yerTutucuMu(p.kapak));
           </div>
           <ul class="mt-14 grid gap-12 md:grid-cols-2 md:gap-x-12">
             {urunler.map((p) => (
-              <li class="flex flex-col border-t border-beyaz pt-6">
+              <li class="belir flex flex-col border-t border-beyaz pt-6">
                 <h3 class="bas-2">{p.ad}</h3>
                 <p class="mt-2 text-lg font-medium">{p.kisaAciklama[dil]}</p>
                 <DurumEtiketi durum={p.durum} m={m} class="mt-4 self-start" />

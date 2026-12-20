@@ -1,0 +1,100 @@
+---
+/**
+ * Hizmet satırı için akan şerit (react-bits "Flowing Menu" mantığı, React'sız).
+ * Satırın üzerine gelinince imlecin girdiği kenardan lacivert bir şerit kayar;
+ * içinde hizmet adı ve ilgili projenin ekranı sürekli akar. Yalnızca fareli cihazlarda; süs (aria-hidden).
+ */
+interface Props {
+  ad: string;
+  gorsel?: string;
+}
+const { ad, gorsel } = Astro.props;
+const tekrar = Array.from({ length: 4 });
+---
+
+<span class="akis" aria-hidden="true">
+  <span class="akis-ic">
+    <span class="akis-serit">
+      {
+        [0, 1].map(() =>
+          tekrar.map(() => (
+            <>
+              <span class="akis-yazi">{ad}</span>
+              {gorsel ? (
+                <span class="akis-gorsel" style={`background-image:url(${gorsel})`} />
+              ) : (
+                <span class="akis-nokta" />
+              )}
+            </>
+          )),
+        )
+      }
+    </span>
+  </span>
+</span>
+
+<style>
+  .akis {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .akis {
+      display: block;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--marka);
+      color: #ffffff;
+      transform: translateY(var(--akis-bas, 101%));
+      transition: transform 520ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .akis-ic {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      transform: translateY(calc(var(--akis-bas, 101%) * -1));
+      transition: transform 520ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    :global([data-akis-acik]) > .akis,
+    :global([data-akis-acik]) > .akis > .akis-ic {
+      transform: translateY(0);
+    }
+    .akis-serit {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      width: max-content;
+      animation: akis-kay 14s linear infinite;
+      animation-play-state: paused;
+    }
+    :global([data-akis-acik]) .akis-serit {
+      animation-play-state: running;
+    }
+    .akis-yazi {
+      font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
+      font-weight: 500;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .akis-gorsel {
+      flex-shrink: 0;
+      width: clamp(6rem, 9vw, 9rem);
+      height: clamp(2.6rem, 3.6vw, 3.6rem);
+      border-radius: 999px;
+      background-size: cover;
+      background-position: top center;
+    }
+    .akis-nokta {
+      flex-shrink: 0;
+      width: 0.6rem;
+      height: 0.6rem;
+      background: #ffffff;
+    }
+  }
+  @keyframes akis-kay {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

@@ -1,0 +1,204 @@
+---
+/**
+ * Proje ekranları galerisi: tıklanınca tam ekran görüntüleyici (<dialog>) açılır.
+ * Ok tuşları, kaydırma (swipe), önceki/sonraki düğmeleri, Escape ile kapanır.
+ * JavaScript yoksa bağlantı görselin büyük hâlini açar.
+ */
+import { getImage } from 'astro:assets';
+import ProjeGorsel from './ProjeGorsel.astro';
+import { ce, doldur, type Dil, type Metinler } from '../i18n';
+import type { Proje } from '../lib/projeler';
+
+interface Props {
+  dil: Dil;
+  m: Metinler;
+  proje: Proje;
+}
+const { dil, m, proje: p } = Astro.props;
+const g = m.projelerSayfasi.detay.galeri;
+const ogeler = await Promise.all(
+  p.ekranlar.map(async (e) => {
+    const tam = await getImage({ src: e.gorsel, format: 'webp', width: e.tur === 'mobil' ? 780 : 1600 });
+    return { ...e, alt: ce(e.alt, dil), tam: tam.src, w: tam.attributes.width, h: tam.attributes.height };
+  }),
+);
+const masaustuler = ogeler.map((o, i) => ({ ...o, i })).filter((o) => o.tur === 'masaustu');
+const mobiller = ogeler.map((o, i) => ({ ...o, i })).filter((o) => o.tur === 'mobil');
+---
+
+<div class="ekran-galerisi mt-10 grid gap-8 lg:grid-cols-12 lg:items-start" data-galeri-izgara>
+  <div class="space-y-8 lg:col-span-9">
+    {
+      masaustuler.map((o) => (
+        <a
+          href={o.tam}
+          class="galeri-oge group block"
+          data-galeri-oge={o.i}
+          data-tam={o.tam}
+          data-alt={o.alt}
+        >
+          <span class="sr-only">{doldur(g.buyut, { ad: '' }).trim()}</span>
+          <ProjeGorsel
+            gorsel={o.gorsel}
+            alt={o.alt}
+            m={m}
+            sizes="(min-width: 90rem) 1000px, (min-width: 64rem) 72vw, 92vw"
+            otur
+          />
+        </a>
+      ))
+    }
+  </div>
+  <div class="grid grid-cols-2 gap-6 lg:col-span-3 lg:grid-cols-1">
+    {
+      mobiller.map((o) => (
+        <a
+          href={o.tam}
+          class="galeri-oge group block"
+          data-galeri-oge={o.i}
+          data-tam={o.tam}
+          data-alt={o.alt}
+        >
+          <span class="sr-only">{doldur(g.buyut, { ad: '' }).trim()}</span>
+          <ProjeGorsel gorsel={o.gorsel} alt={o.alt} m={m} tur="mobil" sizes="(min-width: 64rem) 22vw, 44vw" otur />
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<dialog class="isik-kutusu" aria-label={g.etiket} data-isik-kutusu data-lenis-prevent data-sayac={g.sayac}>
+  <div class="isik-ust">
+    <p class="isik-sayac" aria-live="polite"></p>
+    <button type="button" class="isik-dugme" data-kapat>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+        ><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"></path></svg
+      >
+      <span class="sr-only">{g.kapat}</span>
+    </button>
+  </div>
+  <figure class="isik-sahne">
+    <img class="isik-gorsel" alt="" decoding="async" />
+    <figcaption class="isik-alt"></figcaption>
+  </figure>
+  <button type="button" class="isik-dugme isik-onceki" data-onceki>
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"
+      ><path d="M14 4l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"></path></svg
+    >
+    <span class="sr-only">{g.onceki}</span>
+  </button>
+  <button type="button" class="isik-dugme isik-sonraki" data-sonraki>
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"
+      ><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"></path></svg
+    >
+    <span class="sr-only">{g.sonraki}</span>
+  </button>
+</dialog>
+
+<style>
+  .galeri-oge {
+    cursor: zoom-in;
+  }
+  .isik-kutusu {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--marka);
+    color: #ffffff;
+    overflow: hidden;
+  }
+  .isik-kutusu[open] {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .isik-kutusu::backdrop {
+    background: var(--marka);
+  }
+  .isik-ust {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem clamp(1rem, 3vw, 2rem);
+  }
+  .isik-sayac {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .isik-sahne {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 0 clamp(1rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
+    touch-action: pan-y;
+  }
+  .isik-gorsel {
+    max-width: 100%;
+    max-height: calc(100dvh - 9rem);
+    width: auto;
+    height: auto;
+    border-radius: 0.375rem;
+    object-fit: contain;
+  }
+  .isik-alt {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.9375rem;
+  }
+  .isik-dugme {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid #ffffff;
+    border-radius: 999px;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .isik-dugme:hover {
+    background: #ffffff;
+    color: var(--marka);
+  }
+  .isik-kutusu :focus-visible {
+    outline-color: #ffffff;
+  }
+  .isik-onceki,
+  .isik-sonraki {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .isik-onceki {
+    left: clamp(0.5rem, 2vw, 1.5rem);
+  }
+  .isik-sonraki {
+    right: clamp(0.5rem, 2vw, 1.5rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .isik-kutusu[open] {
+      animation: isik-ac 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .isik-gorsel[data-gecis] {
+      animation: isik-gorsel 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+  @keyframes isik-ac {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes isik-gorsel {
+    from {
+      opacity: 0;
+      transform: translateX(calc(var(--yon, 1) * 2rem)) scale(0.98);
+    }
+  }
+</style>
+
+<script>
+  import { isikKutusunuBaglat } from '../scripts/isik-kutusu';
+  isikKutusunuBaglat();
+</script>

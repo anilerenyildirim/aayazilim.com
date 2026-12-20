@@ -57,6 +57,15 @@ anasayfa:
     baslik: "İşletmenizin her gün kullandığı yazılımı yapıyoruz."
     aciklama: "Web sitesi, e-ticaret mağazası, yönetim paneli ve randevu sistemi. Kapsamı birlikte yazıyor, tasarımı onayınıza sunuyor, yayından sonra da bakımını yapıyoruz."
     ikincil: "Projeleri gör"
+  bant:
+    - "Web siteleri"
+    - "E-ticaret"
+    - "Yönetim panelleri"
+    - "Randevu sistemleri"
+    - "Pazaryeri entegrasyonu"
+    - "WhatsApp otomasyonu"
+    - "QR menü"
+    - "İnteraktif sunumlar"
   vitrin:
     etiket: "Projelerimizden ekranlar"
     rolTanimi: "ekran gösterisi"
@@ -136,6 +145,13 @@ projelerSayfasi:
     tumProjeler: "Tüm projeler"
     gelistiriliyorNotu: "Bu proje geliştirme aşamasında, henüz kullanıma açık değil."
     demoNotu: "Bu bir demo çalışmadır, yayında olan gerçek bir proje değildir."
+    galeri:
+      etiket: "Ekran görüntüleri"
+      buyut: "Büyüt: {ad}"
+      kapat: "Kapat"
+      onceki: "Önceki görsel"
+      sonraki: "Sonraki görsel"
+      sayac: "{n} / {toplam}"
     kullananlar: "Kullanan işletmeler"
 
 hakkimizda:

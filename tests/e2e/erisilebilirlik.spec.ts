@@ -8,7 +8,13 @@ const yollar = [
   '/yok/',
 ];
 
-// Şerit açıkken de denetlensin: tercih kaydedilmez.
+// Şerit açıkken de denetlensin: tercih kaydedilmez. Açılış ekranı atlanır (süs, aria-hidden).
+// Animasyonların bitmiş hâli denetlensin: kaydırınca belirme gibi ara kareler (yarı saydam) kontrast ölçümünü yanıltır.
+test.use({ reducedMotion: 'reduce' });
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => sessionStorage.setItem('aa-acilis', '1'));
+});
+
 for (const yol of yollar) {
   test(`axe ${yol}`, async ({ page }) => {
     await page.goto(yol);

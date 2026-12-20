@@ -1,6 +1,8 @@
 ---
 import Temel from '../layouts/Temel.astro';
 import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import AkisSeridi from '../components/AkisSeridi.astro';
+import { hizmetOnizlemeleri } from '../lib/onizleme';
 import { ROTALAR, hizmetYolu, hizmetleriAl, metinler, rota, type Dil } from '../i18n';
 
 interface Props {
@@ -10,6 +12,7 @@ const { dil } = Astro.props;
 const m = await metinler(dil);
 const s = m.hizmetlerSayfasi;
 const hizmetler = await hizmetleriAl();
+const onizlemeler = await hizmetOnizlemeleri();
 const kirintilar = [
   { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
   { ad: s.baslik, yol: ROTALAR.hizmetler[dil] },
@@ -29,13 +32,18 @@ const kirintilar = [
       <ul class="border-t border-cizgi">
         {
           hizmetler.map((h) => (
-            <li class="border-b border-cizgi">
-              <a href={hizmetYolu(h, dil)} class="hizmet-satir grid gap-2 py-7 lg:grid-cols-12 lg:gap-10 lg:py-9">
+            <li class="belir border-b border-cizgi">
+              <a
+                href={hizmetYolu(h, dil)}
+                class="hizmet-satir relative grid gap-2 overflow-hidden py-7 lg:grid-cols-12 lg:gap-10 lg:py-9"
+                data-akis
+              >
                 <h2 class="bas-2 lg:col-span-5">{h.ad[dil]}</h2>
                 <div class="lg:col-span-7 lg:pt-1">
                   <p class="giris">{h.giris[dil]}</p>
                   <p class="ikincil mt-3">{h.kapsamOzet[dil]}</p>
                 </div>
+                <AkisSeridi ad={h.ad[dil]} gorsel={onizlemeler[h.yol.tr]} />
               </a>
             </li>
           ))
