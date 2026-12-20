@@ -1,0 +1,20 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+// Sitemap'teki tüm sayfalar + 404, WCAG 2.2 AA kuralları.
+const yollar = [
+  ...[...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>https:\/\/aayazilim\.com([^<]*)<\/loc>/g)].map((m) => m[1]),
+  '/yok/',
+];
+
+for (const yol of yollar) {
+  test(`axe ${yol}`, async ({ page }) => {
+    await page.goto(yol);
+    const sonuc = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .exclude('.cf-turnstile')
+      .analyze();
+    expect(sonuc.violations.map((v) => `${v.id}: ${v.nodes.length} öğe`)).toEqual([]);
+  });
+}

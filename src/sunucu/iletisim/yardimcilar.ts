@@ -12,7 +12,6 @@ export function htmlKacis(metin: string): string {
 export function baslikTemizle(metin: string): string {
   return metin
     .replace(/[\r\n\u2028\u2029]+/g, ' ')
-    // eslint-disable-next-line no-control-regex
     .replace(/[\u0000-\u001f\u007f]/g, '')
     .trim()
     .slice(0, 200);

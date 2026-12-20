@@ -69,6 +69,6 @@ export async function hizmetleriAl() {
   return liste.map((k) => k.data).sort((a, b) => a.sira - b.sira);
 }
 
-export function teyitMi(deger: unknown): deger is string {
+export function teyitMi(deger: unknown): boolean {
   return typeof deger === 'string' && deger.startsWith('TEYİT:');
 }

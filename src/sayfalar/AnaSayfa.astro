@@ -40,15 +40,15 @@ const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
           <a
             href={projeYolu(acilisProjesi.slug, dil)}
             class="acilis-gorsel relative mt-12 grid grid-cols-12 items-end lg:mt-20"
-            aria-label={acilisProjesi.ad}
           >
+            <span class="sr-only">{acilisProjesi.ad}</span>
             <ProjeGorsel
               gorsel={acilisMasaustu.gorsel}
               alt={ce(acilisMasaustu.alt, dil)}
               m={m}
               sizes="(min-width: 90rem) 1100px, 84vw"
               oncelikli
-              class="col-span-11 col-start-1 row-start-1 md:col-span-10"
+              class="col-[1/12] row-start-1 md:col-[1/11]"
             />
             {acilisMobil && (
               <ProjeGorsel
@@ -57,7 +57,7 @@ const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
                 m={m}
                 tur="mobil"
                 sizes="(min-width: 90rem) 230px, 18vw"
-                class="acilis-mobil col-span-3 col-start-10 row-start-1 translate-y-10 self-end md:col-span-2 md:col-start-10"
+                class="acilis-mobil col-[9/13] row-start-1 translate-y-10 self-end sm:col-[10/13] md:col-[10/12]"
               />
             )}
           </a>

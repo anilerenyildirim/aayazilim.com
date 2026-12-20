@@ -4,7 +4,7 @@ import Kirinti from '../components/Kirinti.astro';
 import ProjeGorsel from '../components/ProjeGorsel.astro';
 import DurumEtiketi from '../components/DurumEtiketi.astro';
 import TeklifCagrisi from '../components/TeklifCagrisi.astro';
-import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeAlternatifleri, projeYolu, teyitMi, type Dil } from '../i18n';
+import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeAlternatifleri, projeYolu, type Dil } from '../i18n';
 import { gecerliUrl, gorunenAdres, projeleriAl, type Proje } from '../lib/projeler';
 
 interface Props {
@@ -93,7 +93,7 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
       <div class="space-y-14 lg:col-span-7 lg:col-start-6">
         <div>
           <h2 class="bas-2">{d.ihtiyac}</h2>
-          <p class="olcu mt-5 text-xl">{teyitMi(p.ihtiyac) ? p.ihtiyac : p.ihtiyac[dil]}</p>
+          <p class="olcu mt-5 text-xl">{ce(p.ihtiyac, dil)}</p>
         </div>
         <div>
           <h2 class="bas-2">{d.yapilanlar}</h2>

@@ -1,6 +1,7 @@
 ---
 import { teyitMi, type Metinler } from '../i18n';
 import type { Proje } from '../lib/projeler';
+import type { DURUMLAR } from '../content.config';
 
 interface Props {
   durum: Proje['durum'];
@@ -8,14 +9,15 @@ interface Props {
   class?: string;
 }
 const { durum, m, class: sinif = '' } = Astro.props;
+const teyit = teyitMi(durum);
 ---
 
 {
-  teyitMi(durum) ? (
+  teyit ? (
     <span class:list={['durum', sinif]}>{durum}</span>
   ) : (
     <span class:list={['durum', sinif]} data-durum={durum}>
-      {m.genel.durum[durum]}
+      {m.genel.durum[durum as (typeof DURUMLAR)[number]]}
     </span>
   )
 }

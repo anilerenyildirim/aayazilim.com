@@ -9,7 +9,8 @@ const tarayici = await chromium.launch();
 for (const g of gen.split(',').map(Number)) {
   const sayfa = await tarayici.newPage({ viewport: { width: g, height: 900 } });
   for (const yol of yollar.split(',')) {
-    await sayfa.goto(taban + yol, { waitUntil: 'networkidle' });
+    await sayfa.goto(taban + yol, { waitUntil: 'load' });
+    await sayfa.waitForTimeout(yol.includes('iletisim') || yol.includes('contact') ? 2500 : 300);
     const tasma = await sayfa.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     const ad = (yol.replace(/\//g, '_').replace(/^_|_$/g, '') || 'anasayfa') + `-${g}.png`;
     await sayfa.screenshot({ path: `ekran-goruntuleri/${ad}`, fullPage: true });

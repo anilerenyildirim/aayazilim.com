@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-teyit.mjs",
-    "build:production": "cross-env BUILD_TARGET=production astro build && cross-env BUILD_TARGET=production node scripts/check-teyit.mjs",
+    "build": "astro build && node scripts/en-404.mjs && node scripts/check-teyit.mjs",
+    "build:production": "cross-env BUILD_TARGET=production astro build && node scripts/en-404.mjs && cross-env BUILD_TARGET=production node scripts/check-teyit.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "check:teyit": "node scripts/check-teyit.mjs",
@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "assets:sync": "node scripts/assets-sync.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "check:links": "node scripts/link-kontrol.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -28,8 +29,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@cloudflare/workers-types": "^5.20261217.1",
     "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^1.7.0",
