@@ -1,10 +1,31 @@
+# Cloudflare Workers + statik dosyalar (docs/kararlar.md K19).
+# Workers Builds: build komutu "npm run build", deploy komutu "npx wrangler deploy".
+# "name", Cloudflare panelindeki Worker adıyla aynı olmalı.
 name = "aayazilim-web"
+main = "worker/index.ts"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "./dist"
+workers_dev = true
+preview_urls = true
 
-[[d1_databases]]
-binding = "DB"
-database_name = "aayazilim-iletisim"
-# TEYİT: Cloudflare'de D1 oluşturulunca gelen database_id buraya yazılacak (wrangler d1 create aayazilim-iletisim)
-database_id = "00000000-0000-0000-0000-000000000000"
-migrations_dir = "migrations"
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+# Yalnızca form API'si Worker'dan geçer; sayfalar doğrudan statik sunulur.
+run_worker_first = ["/api/*"]
+
+[observability]
+enabled = true
+
+# D1: veritabanı oluşturulunca aşağıdaki bloğun yorumunu kaldırıp database_id'yi yazın:
+#   npx wrangler d1 create aayazilim-iletisim
+#   npx wrangler d1 migrations apply aayazilim-iletisim --remote
+# Bağlama yokken site çalışır, yalnızca form "gönderilemedi" der ve e-posta/telefon gösterir.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "aayazilim-iletisim"
+# database_id = "BURAYA_DATABASE_ID"
+# migrations_dir = "migrations"
+
+# Yerel geliştirme ve testler: wrangler.yerel.toml (yerel D1 ile).

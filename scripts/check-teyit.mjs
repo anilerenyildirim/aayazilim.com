@@ -1,5 +1,5 @@
 // Build çıktısında "TEYİT" kalıp kalmadığını denetler.
-// Production build'de (BUILD_TARGET=production ya da CF_PAGES_BRANCH=main) hata verir, aksi hâlde uyarır.
+// Production build'de (BUILD_TARGET=production ya da Cloudflare'de main dalı) hata verir, aksi hâlde uyarır.
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
@@ -8,7 +8,8 @@ const UZANTILAR = /\.(html|xml|txt|json|webmanifest|js|css)$/i;
 
 const env = process.env;
 const production =
-  env.BUILD_TARGET === 'production' || (env.BUILD_TARGET !== 'preview' && env.CF_PAGES_BRANCH === 'main');
+  env.BUILD_TARGET === 'production' ||
+  (env.BUILD_TARGET !== 'preview' && (env.WORKERS_CI_BRANCH ?? env.CF_PAGES_BRANCH) === 'main');
 
 async function* dosyalar(dizin) {
   for (const g of await readdir(dizin, { withFileTypes: true })) {

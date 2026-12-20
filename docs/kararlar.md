@@ -69,3 +69,6 @@ Görev dokümanı hareketi "az ve amaçlı" tutuyor ve her bölüme kaydırınca
 5. "Hareketi azalt" açıksa hepsi kapalıdır; vitrin kendiliğinden dönmez.
 
 Bilerek yapılmayanlar: başlık (h1) animasyonu (LCP'yi geciktirir), paralaks, parçacık ve kod yağmuru efektleri, logo animasyonu (logo kilitli), her bölümde kaydırınca belirme.
+
+### K19. Cloudflare Workers (Pages yerine)
+Proje Cloudflare'de Workers olarak açıldı (Workers Builds, deploy komutu `npx wrangler deploy`). Cloudflare yeni projeler için Workers + statik dosyaları öneriyor. Site `dist/`'ten statik sunuluyor; yalnızca `/api/iletisim` `worker/index.ts`'ten geçiyor (`run_worker_first = ["/api/*"]`). `_headers` Workers'ta da geçerli; 404 için `not_found_handling = "404-page"`. `*.workers.dev` adresleri `noindex`. Build, `main` dalını `WORKERS_CI_BRANCH` (Workers) veya `CF_PAGES_BRANCH` (Pages) ile production sayar. Yerel geliştirme ve testler `wrangler.yerel.toml` ile (yerel D1). D1 bağlaması veritabanı oluşturulana kadar `wrangler.toml`'da yorum satırında; bu sürede form "gönderilemedi" der.

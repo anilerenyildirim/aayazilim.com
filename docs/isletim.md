@@ -31,19 +31,20 @@ npx wrangler pages dev dist --port 8788
 
 Cloudflare Pages build hedefini `CF_PAGES_BRANCH` değişkeninden okur: `main` production, diğer dallar preview. Yerelde `BUILD_TARGET=production|preview` ile zorlanabilir.
 
-## Cloudflare Pages kurulumu
+## Cloudflare kurulumu (Workers)
 
-- Build komutu: `npm run build`, çıktı dizini: `dist`, Node 22 veya üstü.
-- Production dalı: `main`.
-- Ortam değişkenleri (Settings > Environment variables):
-  - Build sırasında: `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_CF_ANALYTICS_TOKEN`
-  - Functions için gizli değer (Secret): `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `IP_HMAC_SECRET` (uzun, rastgele; örn. `openssl rand -hex 32`)
-- D1 bağlaması: değişken adı `DB`, veritabanı `aayazilim-iletisim`.
+- Workers & Pages → Worker → Settings → Build:
+  - Build command: `npm run build`, Deploy command: `npx wrangler deploy`, production dalı: `main`
+  - Build değişkenleri: `NODE_VERSION=22`, `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_CF_ANALYTICS_TOKEN`
+  - TEYİT'ler kapanmadan yalnızca bakmak için geçici olarak `BUILD_TARGET=preview` (gerçek yayından önce kaldırın)
+- Settings → Variables and Secrets (Secret): `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `IP_HMAC_SECRET`
+- `wrangler.toml`'daki `name`, paneldeki Worker adıyla aynı olmalı.
+- Yerelde: `npm run build && npm run db:yerel && npm run dev:worker` (http://127.0.0.1:8788)
 
 ## D1
 
 ```sh
-npx wrangler d1 create aayazilim-iletisim            # çıkan database_id'yi wrangler.toml'a yazın
+npx wrangler d1 create aayazilim-iletisim            # wrangler.toml'daki [[d1_databases]] yorumunu kaldırıp database_id'yi yazın
 npx wrangler d1 migrations apply aayazilim-iletisim --remote
 ```
 

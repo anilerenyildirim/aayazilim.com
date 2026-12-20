@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules", "functions", "test-results", "playwright-report"],
+  "exclude": ["dist", "node_modules", "worker", "test-results", "playwright-report"],
   "compilerOptions": {
     "types": ["node"]
   }
