@@ -31,11 +31,11 @@ logoIzni: false
 hizmetler: [ozel-yazilim-gelistirme, web-tasarim-ve-gelistirme]
 not: "Panel yalnızca genel işleviyle anlatılır; altyapı ve güvenlik ayrıntısı yazılmaz. Panel görselleri yalnızca sahte veriyle çekilmiş olmalı."
 kapak: ../../assets/projeler/konfor-temizlik/masaustu-1.png
-kapakAlt: { tr: "konfortemizlik.com ana sayfası", en: "konfortemizlik.com home page" }
+kapakAlt: { tr: "konfortemizlik.com koltuk yıkama öncesi ve sonrası karşılaştırma bölümü", en: "konfortemizlik.com before-and-after sofa cleaning comparison section" }
 ekranlar:
   - gorsel: ../../assets/projeler/konfor-temizlik/masaustu-1.png
     tur: masaustu
-    alt: { tr: "konfortemizlik.com masaüstü ana sayfası", en: "konfortemizlik.com desktop home page" }
+    alt: { tr: "konfortemizlik.com, kaydırıcılı öncesi ve sonrası karşılaştırma bölümü, masaüstü", en: "konfortemizlik.com, before-and-after comparison slider section, desktop" }
   - gorsel: ../../assets/projeler/konfor-temizlik/mobil-1.png
     tur: mobil
-    alt: { tr: "konfortemizlik.com mobil ana sayfası", en: "konfortemizlik.com mobile home page" }
+    alt: { tr: "konfortemizlik.com, kaydırıcılı öncesi ve sonrası karşılaştırma bölümü, mobil", en: "konfortemizlik.com, before-and-after comparison slider section, mobile" }
