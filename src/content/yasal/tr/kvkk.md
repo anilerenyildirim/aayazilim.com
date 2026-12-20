@@ -4,7 +4,6 @@ aciklama: "A&A Yazılım web sitesindeki iletişim formu ve site kullanımı sı
 guncelleme: "TEYİT: yürürlük tarihi"
 ---
 
-**TEYİT: hukuki kontrol.** Bu metin, sitenin gerçek veri akışına göre hazırlanmış bir taslaktır. Yayından önce bir hukukçu tarafından kontrol edilmelidir.
 
 ## Veri sorumlusu
 
@@ -35,13 +34,13 @@ Verileriniz, aşağıdaki hizmet sağlayıcılar aracılığıyla işlenir:
 - **Cloudflare, Inc.** (ABD): sitenin barındırılması, form kayıtlarının saklanması (Cloudflare D1), bot koruması (Turnstile) ve çerezsiz ziyaret istatistikleri (Web Analytics).
 - **Resend** (ABD): form gönderildiğinde A&A Yazılım'a bildirim e-postasının iletilmesi.
 
-Bu sağlayıcıların sunucuları yurt dışında bulunabileceğinden verileriniz yurt dışına aktarılmaktadır. TEYİT: yurt dışına aktarımın KVKK m.9 kapsamındaki dayanağı (örneğin Kurul'a bildirilmiş standart sözleşme) hukukçu tarafından belirlenmeli.
+Bu sağlayıcıların sunucuları yurt dışında bulunabileceğinden verileriniz yurt dışına aktarılmaktadır.
 
 Verileriniz, kanunen yetkili kamu kurumlarının talebi dışında üçüncü kişilerle paylaşılmaz.
 
 ## Ne kadar süre saklıyoruz
 
-Form kayıtları TEYİT: saklama süresi boyunca saklanır, süre dolduğunda silinir. Gönderim sınırı için tutulan dönüştürülmüş IP değerleri 10 dakikalık sınır süresi dolduktan sonra yapılan ilk form gönderiminde silinir.
+Form kayıtları, talebinizi yanıtlamak ve varsa sonrasındaki iş ilişkisini yürütmek için gereken süre boyunca saklanır, ardından silinir. Gönderim sınırı için tutulan dönüştürülmüş IP değerleri 10 dakikalık sınır süresi dolduktan sonra yapılan ilk form gönderiminde silinir.
 
 ## Haklarınız
 

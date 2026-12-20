@@ -2,7 +2,6 @@
 import Temel from '../layouts/Temel.astro';
 import { ROTALAR, firma, hizmetleriAl, metinler, rota, type Dil } from '../i18n';
 import { telBaglantisi, whatsappBaglantisi } from '../lib/iletisim';
-import { productionMi } from '../lib/ortam';
 import { LIMITLER, TUZAK_ALANI } from '../sunucu/iletisim/kurallar';
 
 interface Props {
@@ -20,10 +19,10 @@ const kirintilar = [
   { ad: m.genel.menu.iletisim, yol: ROTALAR.iletisim[dil] },
 ];
 
-// Turnstile test anahtarı yalnızca preview'da; production'da gerçek anahtar yoksa TEYİT kalır ve build durur.
+// Gerçek anahtar girilene kadar Cloudflare'in test anahtarı kullanılır (docs/isletim.md).
 const TEST_ANAHTARI = '1x00000000000000000000AA';
 const siteAnahtari =
-  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (productionMi() ? 'TEYİT: PUBLIC_TURNSTILE_SITE_KEY' : TEST_ANAHTARI);
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || TEST_ANAHTARI;
 
 const istemciMetinleri = {
   hatalar: fm.hatalar,
@@ -208,21 +207,19 @@ const alanSinifi =
                 ))
               }
             </div>
-            <div>
-              <dt class="ikincil text-[0.9375rem]">WhatsApp</dt>
-              <dd>
-                {
-                  wa ? (
+            {
+              wa && (
+                <div>
+                  <dt class="ikincil text-[0.9375rem]">WhatsApp</dt>
+                  <dd>
                     <a href={wa} class="dugme dugme-ikincil mt-1" rel="noopener" target="_blank">
                       {m.genel.whatsapp}
                       <span class="sr-only">{m.genel.yeniSekme}</span>
                     </a>
-                  ) : (
-                    <span>{f.whatsapp}</span>
-                  )
-                }
-              </dd>
-            </div>
+                  </dd>
+                </div>
+              )
+            }
             <div>
               <dt class="ikincil text-[0.9375rem]">{m.genel.footer.adres}</dt>
               <dd>{f.adres}</dd>

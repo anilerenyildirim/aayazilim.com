@@ -4,7 +4,6 @@ aciklama: "What the A&A Yazılım website stores in your browser and how to chan
 guncelleme: "TEYİT: effective date"
 ---
 
-**TEYİT: legal review.** This text is a draft based on how the site actually works.
 
 This page explains what is stored in your browser when you visit aayazilim.com and what you agree to in the strip at the bottom.
 

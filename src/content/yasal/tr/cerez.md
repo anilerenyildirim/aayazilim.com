@@ -4,7 +4,6 @@ aciklama: "A&A Yazılım web sitesinde tarayıcınızda hangi bilgilerin sakland
 guncelleme: "TEYİT: yürürlük tarihi"
 ---
 
-**TEYİT: hukuki kontrol.** Bu metin, sitenin gerçek işleyişine göre hazırlanmış bir taslaktır.
 
 Bu sayfa, aayazilim.com'u ziyaret ettiğinizde tarayıcınızda neyin saklandığını ve alttaki şeritte neyi onayladığınızı anlatır.
 

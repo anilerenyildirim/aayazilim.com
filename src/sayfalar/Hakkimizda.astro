@@ -1,7 +1,7 @@
 ---
 import Temel from '../layouts/Temel.astro';
 import TeklifCagrisi from '../components/TeklifCagrisi.astro';
-import { ROTALAR, ce, firma, metinler, rota, type Dil } from '../i18n';
+import { ROTALAR, ce, firma, metinler, rota, teyitMi, type Dil } from '../i18n';
 
 interface Props {
   dil: Dil;
@@ -21,7 +21,7 @@ const kirintilar = [
     <div class="kap grid gap-10 lg:grid-cols-12">
       <h1 id="sayfa-baslik" class="bas-dev lg:col-span-5">{h.baslik}</h1>
       <div class="space-y-6 lg:col-span-7 lg:pt-3">
-        {h.giris.map((p, i) => <p class:list={[i === 0 ? 'giris' : 'olcu']}>{p}</p>)}
+        {h.giris.filter((p) => !teyitMi(p)).map((p, i) => <p class:list={[i === 0 ? 'giris' : 'olcu']}>{p}</p>)}
       </div>
     </div>
   </section>

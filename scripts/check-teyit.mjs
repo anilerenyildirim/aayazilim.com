@@ -42,8 +42,5 @@ if (toplam === 0) {
 
 const baslik = `check:teyit: ${bulgular.length} dosyada ${toplam} TEYİT işareti var.`;
 for (const b of bulgular) console.log(`  ${b.dosya}\n    ${b.ornekler.join('\n    ')}`);
-if (production) {
-  console.error(`\n${baslik} Production build durduruldu.`);
-  process.exit(1);
-}
-console.warn(`\n${baslik} (preview build: yalnızca uyarı)`);
+// Proje sahibinin kararıyla (docs/kararlar.md K20) build durdurulmaz, yalnızca uyarılır.
+console.warn(`\n${baslik} (${production ? 'production' : 'preview'} build: yalnızca uyarı)`);

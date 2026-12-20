@@ -1,7 +1,7 @@
 # Cloudflare Workers + statik dosyalar (docs/kararlar.md K19).
 # Workers Builds: build komutu "npm run build", deploy komutu "npx wrangler deploy".
 # "name", Cloudflare panelindeki Worker adıyla aynı olmalı.
-name = "aayazilim-web"
+name = "aayazilim-com"
 main = "worker/index.ts"
 compatibility_date = "2026-12-01"
 workers_dev = true

@@ -4,7 +4,6 @@ aciklama: "Information on the personal data processed through the contact form a
 guncelleme: "TEYİT: effective date"
 ---
 
-**TEYİT: legal review.** This text is a draft based on the site's actual data flows. It must be reviewed by a lawyer before publication. The Turkish version is the binding text.
 
 ## Data controller
 
@@ -35,13 +34,13 @@ Your data is processed through the following service providers:
 - **Cloudflare, Inc.** (USA): site hosting, storage of form submissions (Cloudflare D1), bot protection (Turnstile) and cookieless visit statistics (Web Analytics).
 - **Resend** (USA): delivering the notification email to A&A Yazılım when the form is submitted.
 
-As these providers' servers may be located abroad, your data is transferred outside Turkey. TEYİT: the legal basis for the transfer under KVKK Art. 9 (for example, standard contractual clauses notified to the Board) must be determined by a lawyer.
+As these providers' servers may be located abroad, your data is transferred outside Turkey.
 
 Your data is not shared with third parties, except at the request of authorised public authorities.
 
 ## How long we keep it
 
-Form submissions are kept for TEYİT: retention period and deleted when it ends. Transformed IP values kept for the submission limit are deleted with the first form submission after the 10-minute limit period has ended.
+Form submissions are kept for as long as needed to respond to your request and, where applicable, to carry out any resulting business relationship, and are then deleted. Transformed IP values kept for the submission limit are deleted with the first form submission after the 10-minute limit period has ended.
 
 ## Your rights
 

@@ -59,18 +59,16 @@ const yil = new Date().getFullYear();
             </li>
           ))
         }
-        <li>
-          {
-            wa ? (
+        {
+          wa && (
+            <li>
               <a href={wa} class="baglanti inline-flex min-h-11 items-center" rel="noopener" target="_blank">
                 {m.genel.whatsapp}
                 <span class="sr-only">{m.genel.yeniSekme}</span>
               </a>
-            ) : (
-              <span class="inline-flex min-h-11 items-center">{f.whatsapp}</span>
-            )
-          }
-        </li>
+            </li>
+          )
+        }
       </ul>
     </div>
 

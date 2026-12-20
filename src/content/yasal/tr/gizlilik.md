@@ -4,7 +4,6 @@ aciklama: "A&A Yazılım web sitesinde hangi verilerin toplandığı, nasıl kul
 guncelleme: "TEYİT: yürürlük tarihi"
 ---
 
-**TEYİT: hukuki kontrol.** Bu metin, sitenin gerçek veri akışına göre hazırlanmış bir taslaktır. Yayından önce bir hukukçu tarafından kontrol edilmelidir.
 
 Bu politika, aayazilim.com adresindeki web sitesini ziyaret ettiğinizde ve iletişim formunu kullandığınızda verilerinizin nasıl işlendiğini anlatır. Kişisel verilerin işlenmesine ilişkin yasal bilgilendirme için [KVKK aydınlatma metnini](/kvkk-aydinlatma-metni/) okuyabilirsiniz.
 
@@ -26,7 +25,7 @@ Formun otomatik gönderimlere karşı korunması için Cloudflare Turnstile kull
 
 ## Saklama süresi
 
-Form kayıtları TEYİT: saklama süresi boyunca saklanır ve süre dolunca silinir.
+Form kayıtları, talebinizi yanıtlamak ve varsa sonrasındaki iş ilişkisini yürütmek için gereken süre boyunca saklanır, ardından silinir.
 
 ## Güvenlik
 

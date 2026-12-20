@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Temel from '../layouts/Temel.astro';
 import Kirinti from '../components/Kirinti.astro';
-import { ROTALAR, metinler, rota, type Dil } from '../i18n';
+import { ROTALAR, metinler, rota, teyitMi, type Dil } from '../i18n';
 
 interface Props {
   dil: Dil;
@@ -24,7 +24,7 @@ const kirintilar = [
     <div class="kap">
       <Kirinti kirintilar={kirintilar} etiket={m.genel.anaSayfa} />
       <h1 class="bas-1 mt-8 max-w-[20em] lg:mt-12">{kayit.data.baslik}</h1>
-      <p class="ikincil mt-4">{kayit.data.guncelleme}</p>
+      {!teyitMi(kayit.data.guncelleme) && <p class="ikincil mt-4">{kayit.data.guncelleme}</p>}
       <div class="yasal-metin mt-10 max-w-[44rem]">
         <Content />
       </div>

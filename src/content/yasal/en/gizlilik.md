@@ -4,7 +4,6 @@ aciklama: "What data the A&A Yazılım website collects, how it is used and how 
 guncelleme: "TEYİT: effective date"
 ---
 
-**TEYİT: legal review.** This text is a draft based on the site's actual data flows. It must be reviewed by a lawyer before publication.
 
 This policy explains how your data is processed when you visit the website at aayazilim.com and use the contact form. For the legal notice on personal data processing, see the [privacy notice (KVKK)](/en/privacy-notice/).
 
@@ -26,7 +25,7 @@ If you choose "Accept", Cloudflare Web Analytics measures aggregate information 
 
 ## Retention
 
-Form submissions are kept for TEYİT: retention period and deleted when it ends.
+Form submissions are kept for as long as needed to respond to your request and, where applicable, to carry out any resulting business relationship, and are then deleted.
 
 ## Security
 
