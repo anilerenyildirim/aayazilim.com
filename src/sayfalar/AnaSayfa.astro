@@ -2,10 +2,11 @@
 import { Image } from 'astro:assets';
 import Temel from '../layouts/Temel.astro';
 import ProjeGorsel from '../components/ProjeGorsel.astro';
+import Vitrin from '../components/Vitrin.astro';
 import DurumEtiketi from '../components/DurumEtiketi.astro';
 import TeklifCagrisi from '../components/TeklifCagrisi.astro';
 import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeYolu, rota, type Dil } from '../i18n';
-import { projeleriAl, urunMu } from '../lib/projeler';
+import { projeleriAl, urunMu, yerTutucuMu } from '../lib/projeler';
 
 interface Props {
   dil: Dil;
@@ -18,9 +19,8 @@ const oneCikanlar = projeler.filter((p) => p.oneCikan).slice(0, 4);
 const urunler = projeler.filter(urunMu);
 const hizmetler = await hizmetleriAl();
 const logolar = projeler.filter((p) => p.logoIzni && p.logo);
-const acilisProjesi = oneCikanlar[0] ?? projeler[0];
-const acilisMasaustu = acilisProjesi?.ekranlar.find((e) => e.tur === 'masaustu');
-const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
+// Vitrinde yalnızca gerçek ekran görüntüsü olan öne çıkan projeler döner.
+const vitrinProjeleri = oneCikanlar.filter((p) => !yerTutucuMu(p.kapak));
 ---
 
 <Temel dil={dil} baslik={a.seoBaslik} aciklama={a.seoAciklama} alternatifler={rota('anasayfa')} tamBaslik>
@@ -35,34 +35,7 @@ const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
         </div>
       </div>
 
-      {
-        acilisProjesi && acilisMasaustu && (
-          <a
-            href={projeYolu(acilisProjesi.slug, dil)}
-            class="acilis-gorsel relative mt-12 grid grid-cols-12 items-end lg:mt-20"
-          >
-            <span class="sr-only">{acilisProjesi.ad}</span>
-            <ProjeGorsel
-              gorsel={acilisMasaustu.gorsel}
-              alt={ce(acilisMasaustu.alt, dil)}
-              m={m}
-              sizes="(min-width: 90rem) 1100px, 84vw"
-              oncelikli
-              class="col-[1/12] row-start-1 md:col-[1/11]"
-            />
-            {acilisMobil && (
-              <ProjeGorsel
-                gorsel={acilisMobil.gorsel}
-                alt={ce(acilisMobil.alt, dil)}
-                m={m}
-                tur="mobil"
-                sizes="(min-width: 90rem) 230px, 18vw"
-                class="acilis-mobil col-[9/13] row-start-1 translate-y-10 self-end sm:col-[10/13] md:col-[10/12]"
-              />
-            )}
-          </a>
-        )
-      }
+      <Vitrin dil={dil} m={m} projeler={vitrinProjeleri} />
     </div>
   </section>
 
@@ -88,7 +61,7 @@ const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
             {oneCikanlar.map((p) => (
               <li class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
                 <a href={projeYolu(p.slug, dil)} class="block lg:col-span-8" tabindex="-1" aria-hidden="true">
-                  <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 90rem) 900px, (min-width: 64rem) 62vw, 92vw" />
+                  <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 90rem) 900px, (min-width: 64rem) 62vw, 92vw" gecisAdi={p.slug} otur />
                 </a>
                 <div class="lg:col-span-4 lg:pt-2">
                   <p class="ikincil">{ce(p.sektor, dil)}</p>
@@ -184,7 +157,7 @@ const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
       <ol class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {
           a.surec.adimlar.map((adim, i) => (
-            <li class="border-t-2 border-marka pt-5">
+            <li class="surec-adim" style={`--i: ${i}`}>
               <span class="block text-[2rem] leading-none font-medium" aria-hidden="true">
                 {i + 1}
               </span>
@@ -227,10 +200,5 @@ const acilisMobil = acilisProjesi?.ekranlar.find((e) => e.tur === 'mobil');
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
-  }
-  .acilis-gorsel :global(.acilis-mobil) {
-    box-shadow:
-      0 0 0 1px var(--cizgi),
-      0 0 0 6px var(--zemin);
   }
 </style>

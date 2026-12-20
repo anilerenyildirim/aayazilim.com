@@ -58,3 +58,14 @@ Projelere `kisaAciklama` alanı eklendi; başlığın altında tek satır olarak
 
 ### K17. Firma künyesi
 Unvan: Anıl Eren YILDIRIM. Ofis olmadığı için adres yalnızca "Büyükçekmece / İstanbul". Vergi bilgisi istenmediği için şemadan ve footer'dan kaldırıldı. İki telefon numarası var.
+
+### K18. Hareket katmanı
+Görev dokümanı hareketi "az ve amaçlı" tutuyor ve her bölüme kaydırınca beliren efekti yasaklıyordu. Proje sahibi (2026-12-21) kurumsallığı bozmadan yazılım yetkinliğini gösteren animasyonlar istedi ve aşağıdaki planı onayladı:
+
+1. **Sayfalar arası geçiş:** CSS cross-document View Transitions (`@view-transition`), JavaScript yok. Proje görseli kart ile detay sayfası arasında `view-transition-name: proje-<slug>` ile dönüşür. Firefox'ta kısmi destek; desteklemeyen tarayıcıda normal sayfa geçişi olur.
+2. **Açılış vitrini:** Öne çıkan ve gerçek ekran görüntüsü olan projelerin masaüstü + mobil ekranları sırayla gösterilir (`src/components/Vitrin.astro`). Süre, etkin düğmedeki ilerleme çizgisinin CSS animasyonuyla ölçülür. Durdur/başlat düğmesi var (WCAG 2.2.2); fare üstündeyken, içeride odak varken ve sekme görünmezken durur. JavaScript yoksa ilk proje görünür.
+3. **Kaydırınca hareket yalnızca iki yerde:** proje görselleri yerine oturur (`.otur`), süreç adımlarının çizgisi dolar (`.surec-adim`). CSS scroll-driven animations (`animation-timeline: view()`), JavaScript yok; desteklemeyen tarayıcıda durağan.
+4. **Küçük etkileşimler:** düğmelerde renk geçişi, hizmet satırlarında adın hafifçe kayması.
+5. "Hareketi azalt" açıksa hepsi kapalıdır; vitrin kendiliğinden dönmez.
+
+Bilerek yapılmayanlar: başlık (h1) animasyonu (LCP'yi geciktirir), paralaks, parçacık ve kod yağmuru efektleri, logo animasyonu (logo kilitli), her bölümde kaydırınca belirme.

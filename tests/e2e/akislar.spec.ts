@@ -142,3 +142,34 @@ test.describe('çerez şeridi', () => {
     await expect(page.getByRole('region', { name: 'Çerez tercihi' })).toBeVisible();
   });
 });
+
+test.describe('açılış vitrini', () => {
+  test('düğmeyle projeler arasında geçilir, durdur düğmesi döngüyü durdurur', async ({ page }) => {
+    await page.goto('/');
+    const vitrin = page.getByRole('region', { name: 'Projelerimizden ekranlar' });
+    const aktifYazi = vitrin.locator('[data-yazi][data-aktif]');
+    await expect(aktifYazi).toContainText('fabrikadann');
+    await vitrin.getByRole('button', { name: 'Konfor Temizlik ekranlarını göster' }).click();
+    await expect(aktifYazi).toContainText('Konfor Temizlik');
+    // Etkin olmayan slaytlar odaklanamaz
+    expect(await vitrin.locator('[data-slayt][inert]').count()).toBeGreaterThan(0);
+    const durdur = vitrin.getByRole('button', { name: 'Ekran gösterisini durdur' });
+    await durdur.click();
+    await expect(vitrin).toHaveAttribute('data-durdu', '');
+    await expect(vitrin.getByRole('button', { name: 'Ekran gösterisini başlat' })).toBeVisible();
+  });
+
+  test('hareketi azalt açıkken kendiliğinden dönmez', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    await ctx.addInitScript(() =>
+      localStorage.setItem('aa-cerez-tercihi', JSON.stringify({ secim: 'zorunlu', zaman: Date.now() })),
+    );
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const vitrin = page.locator('[data-vitrin]');
+    await expect(vitrin).toHaveAttribute('data-durdu', '');
+    await page.waitForTimeout(7000);
+    await expect(vitrin.locator('[data-yazi][data-aktif]')).toContainText('fabrikadann');
+    await ctx.close();
+  });
+});

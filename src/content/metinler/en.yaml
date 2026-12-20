@@ -57,6 +57,13 @@ anasayfa:
     baslik: "We build the software your business uses every day."
     aciklama: "Websites, online stores, admin panels and appointment systems. We write the scope with you, send the design for your approval and maintain it after launch."
     ikincil: "See projects"
+  vitrin:
+    etiket: "Screens from our projects"
+    rolTanimi: "screen showcase"
+    slaytTanimi: "project"
+    sec: "Show {ad} screens"
+    durdur: "Pause the screen showcase"
+    oynat: "Play the screen showcase"
   oneCikan:
     baslik: "Our projects"
     aciklama: "Some of the work we've done for clients and the products we build ourselves."

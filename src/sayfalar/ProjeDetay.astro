@@ -49,7 +49,7 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
   </section>
 
   <div class="kap">
-    <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 90rem) 1340px, 92vw" oncelikli />
+    <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 90rem) 1340px, 92vw" oncelikli gecisAdi={p.slug} />
   </div>
 
   <section class="bolum" aria-labelledby="kunye-baslik">
@@ -157,12 +157,12 @@ const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
           <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
             <div class="space-y-8 lg:col-span-9">
               {masaustuler.map((e) => (
-                <ProjeGorsel gorsel={e.gorsel} alt={ce(e.alt, dil)} m={m} sizes="(min-width: 90rem) 1000px, (min-width: 64rem) 72vw, 92vw" />
+                <ProjeGorsel gorsel={e.gorsel} alt={ce(e.alt, dil)} m={m} sizes="(min-width: 90rem) 1000px, (min-width: 64rem) 72vw, 92vw" otur />
               ))}
             </div>
             <div class="grid grid-cols-2 gap-6 lg:col-span-3 lg:grid-cols-1">
               {mobiller.map((e) => (
-                <ProjeGorsel gorsel={e.gorsel} alt={ce(e.alt, dil)} m={m} tur="mobil" sizes="(min-width: 64rem) 22vw, 44vw" />
+                <ProjeGorsel gorsel={e.gorsel} alt={ce(e.alt, dil)} m={m} tur="mobil" sizes="(min-width: 64rem) 22vw, 44vw" otur />
               ))}
             </div>
           </div>

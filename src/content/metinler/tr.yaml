@@ -57,6 +57,13 @@ anasayfa:
     baslik: "İşletmenizin her gün kullandığı yazılımı yapıyoruz."
     aciklama: "Web sitesi, e-ticaret mağazası, yönetim paneli ve randevu sistemi. Kapsamı birlikte yazıyor, tasarımı onayınıza sunuyor, yayından sonra da bakımını yapıyoruz."
     ikincil: "Projeleri gör"
+  vitrin:
+    etiket: "Projelerimizden ekranlar"
+    rolTanimi: "ekran gösterisi"
+    slaytTanimi: "proje"
+    sec: "{ad} ekranlarını göster"
+    durdur: "Ekran gösterisini durdur"
+    oynat: "Ekran gösterisini başlat"
   oneCikan:
     baslik: "Projelerimiz"
     aciklama: "Müşterilerimiz için yaptığımız ve kendi geliştirdiğimiz işlerden bazıları."

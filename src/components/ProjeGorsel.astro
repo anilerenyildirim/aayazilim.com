@@ -12,15 +12,22 @@ interface Props {
   sizes: string;
   oncelikli?: boolean;
   class?: string;
+  /** Sayfalar arası geçişte aynı projenin görseli birbirine dönüşsün (view transition adı). */
+  gecisAdi?: string;
+  /** Kaydırınca hafifçe yerine otursun. */
+  otur?: boolean;
 }
-const { gorsel, alt, m, tur = 'masaustu', sizes, oncelikli = false, class: sinif = '' } = Astro.props;
+const { gorsel, alt, m, tur = 'masaustu', sizes, oncelikli = false, class: sinif = '', gecisAdi, otur = false } = Astro.props;
 const yerTutucu = yerTutucuMu(gorsel);
 // Yer tutucu kullanılıyorsa alt metni TEYİT olur: production build bunu yakalar.
 const altMetin = yerTutucu ? `TEYİT: ${alt} (gerçek görsel eklenecek)` : alt;
 const genislikler = tur === 'mobil' ? [320, 480, 780] : [480, 800, 1200, 1600];
 ---
 
-<div class:list={['ekran relative', tur === 'mobil' && 'ekran-mobil', sinif]}>
+<div
+  class:list={['ekran relative', tur === 'mobil' && 'ekran-mobil', otur && 'otur', sinif]}
+  style={gecisAdi ? `view-transition-name: proje-${gecisAdi}` : undefined}
+>
   <Picture
     src={gorsel}
     alt={altMetin}

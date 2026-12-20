@@ -82,7 +82,7 @@ const kirintilar = [
       <ol class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
         {
           h.surec[dil].map((adim, i) => (
-            <li class="border-t-2 border-marka pt-4">
+            <li class="surec-adim" style={`--i: ${i}`}>
               <span class="block text-2xl font-medium" aria-hidden="true">
                 {i + 1}
               </span>
@@ -103,7 +103,7 @@ const kirintilar = [
             {ilgili.map((p) => (
               <li>
                 <a href={projeYolu(p.slug, dil)} class="group block">
-                  <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw" />
+                  <ProjeGorsel gorsel={p.kapak} alt={ce(p.kapakAlt, dil)} m={m} sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw" gecisAdi={p.slug} otur />
                   <h3 class="bas-3 mt-5 group-hover:underline group-hover:underline-offset-4">{p.ad}</h3>
                 </a>
                 <p class="mt-1 font-medium">{p.kisaAciklama[dil]}</p>
