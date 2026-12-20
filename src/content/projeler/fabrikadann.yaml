@@ -1,20 +1,26 @@
 ad: "fabrikadann"
 slug: fabrikadann
 sira: 1
-kisaAciklama: { tr: "Canlı e-ticaret platformumuz", en: "Our live e-commerce platform" }
-musteri: { tr: "fabrikadann markası (A&A Yazılım e-ticaret platformu)", en: "The fabrikadann brand (A&A Yazılım e-commerce platform)" }
-kategoriler: [e-ticaret, urunumuz]
-sektor: { tr: "Ayakkabı e-ticareti", en: "Footwear e-commerce" }
+kisaAciklama: { tr: "Canlı e-ticaret platformumuz", en: "Our live e-commerce platform", es: Nuestra plataforma de comercio electrónico en funcionamiento, de: Unsere E-Commerce-Plattform im Live-Betrieb, fr: "Notre plateforme e-commerce, actuellement en ligne" }
+musteri: { tr: "fabrikadann markası (A&A Yazılım e-ticaret platformu)", en: "The fabrikadann brand (A&A Yazılım e-commerce platform)", es: Marca fabrikadann (plataforma de comercio electrónico de A&A Yazılım), de: Marke fabrikadann (E-Commerce-Plattform von A&A Yazılım), fr: La marque fabrikadann (plateforme e-commerce d’A&A Yazılım) }
+kategoriler: [ e-ticaret, urunumuz ]
+sektor: { tr: "Ayakkabı e-ticareti", en: "Footwear e-commerce", es: Comercio electrónico de calzado, de: Onlinehandel mit Schuhen, fr: E-commerce de chaussures }
 durum: yayinda
-durumNotu: { tr: "Mobil uygulaması geliştirme aşamasında.", en: "The mobile app is in development." }
+durumNotu: { tr: "Mobil uygulaması geliştirme aşamasında.", en: "The mobile app is in development.", es: La aplicación móvil está en desarrollo., de: Die mobile App befindet sich in der Entwicklung., fr: L’application mobile est en cours de développement. }
 oneCikan: true
 url: "https://fabrikadann.com"
 ozet:
   tr: "Canlıda çalışan e-ticaret platformumuz. fabrikadann markası için kurduğumuz satış sitesi, pazaryeri ve mağaza entegrasyonlarıyla çift yönlü, otomatik veri alışverişi yapıyor."
   en: "Our e-commerce platform, live in production. The store we built for the fabrikadann brand exchanges data automatically and in both directions with its marketplace and store integrations."
+  es: Nuestra plataforma de comercio electrónico, ya en funcionamiento. La tienda en línea que creamos para la marca fabrikadann intercambia datos de forma automática y bidireccional mediante integraciones con marketplaces y tiendas.
+  de: Unsere E-Commerce-Plattform im Live-Betrieb. Der Onlineshop, den wir für die Marke fabrikadann aufgebaut haben, tauscht über Marktplatz- und Shop-Integrationen automatisch Daten in beide Richtungen aus.
+  fr: Notre plateforme e-commerce, actuellement en ligne. Le site de vente que nous avons créé pour la marque fabrikadann échange des données automatiquement et dans les deux sens grâce à ses intégrations avec les places de marché et les boutiques.
 ihtiyac:
   tr: "Markanın ürünlerini hem kendi sitesinden hem de pazaryerlerinden satarken ürün, stok, fiyat ve siparişleri tek merkezden, kanallar arasında tutarsızlık olmadan yönetebilmesi."
   en: "Letting the brand sell on its own site and on marketplaces while managing products, stock, prices and orders from one place, without inconsistencies between channels."
+  es: Que la marca pueda vender sus productos tanto en su propio sitio web como en marketplaces, y gestionar productos, stock, precios y pedidos desde un solo lugar, sin discrepancias entre canales.
+  de: Die Marke verkauft ihre Produkte im eigenen Shop und auf Marktplätzen und soll dabei Produkte, Lagerbestand, Preise und Bestellungen zentral verwalten können, ohne Abweichungen zwischen den Kanälen.
+  fr: Permettre à la marque de vendre ses produits à la fois sur son propre site et sur les places de marché, tout en gérant produits, stocks, prix et commandes depuis un point central, sans incohérence entre les canaux.
 yapilanlar:
   tr:
     - "fabrikadann.com e-ticaret sitesi: ürün listeleme, sepet, ödeme ve sipariş akışı"
@@ -28,14 +34,47 @@ yapilanlar:
     - "Marketplace and store integrations: automatic, two-way synchronisation of product, stock, price and order data across channels"
     - "Orders from every channel collected in one panel"
     - "Mobile app (in development)"
+  es:
+    - "Tienda en línea fabrikadann.com: listado de productos, carrito, pago y proceso de pedido"
+    - Panel de gestión de productos, stock, precios y pedidos
+    - "Integraciones con marketplaces y tiendas: sincronización automática y bidireccional de los datos de productos, stock, precios y pedidos entre canales"
+    - Pedidos de todos los canales centralizados en un solo panel
+    - Aplicación móvil (en desarrollo)
+  de:
+    - "Onlineshop fabrikadann.com: Produktlisten, Warenkorb, Bezahlung und Bestellablauf"
+    - Verwaltungspanel für Produkte, Lagerbestand, Preise und Bestellungen
+    - "Marktplatz- und Shop-Integrationen: automatischer Abgleich von Produkt-, Bestands-, Preis- und Bestelldaten zwischen den Kanälen in beide Richtungen"
+    - Bestellungen aus allen Kanälen gebündelt in einem Panel
+    - Mobile App (in Entwicklung)
+  fr:
+    - "Site e-commerce fabrikadann.com : liste des produits, panier, paiement et tunnel de commande"
+    - Interface de gestion des produits, des stocks, des prix et des commandes
+    - "Intégrations aux places de marché et aux boutiques : synchronisation automatique et bidirectionnelle des données produits, stocks, prix et commandes entre les canaux"
+    - Centralisation des commandes de tous les canaux dans une seule interface
+    - Application mobile (en cours de développement)
 logoIzni: true
-hizmetler: [e-ticaret-cozumleri]
+hizmetler: [ e-ticaret-cozumleri ]
 kapak: ../../assets/projeler/fabrikadann/masaustu-1.png
-kapakAlt: { tr: "fabrikadann.com ana sayfası", en: "fabrikadann.com home page" }
+kapakAlt: { tr: "fabrikadann.com ana sayfası", en: "The fabrikadann.com home page", es: Página de inicio de fabrikadann.com, de: Startseite von fabrikadann.com, fr: Page d’accueil de fabrikadann.com }
 ekranlar:
   - gorsel: ../../assets/projeler/fabrikadann/masaustu-1.png
     tur: masaustu
-    alt: { tr: "fabrikadann.com masaüstü ana sayfası", en: "fabrikadann.com desktop home page" }
+    alt: { tr: "fabrikadann.com ana sayfası", en: "The fabrikadann.com home page", es: Página de inicio de fabrikadann.com, de: Startseite von fabrikadann.com, fr: Page d’accueil de fabrikadann.com }
+  - gorsel: ../../assets/projeler/fabrikadann/masaustu-2.png
+    tur: masaustu
+    alt: { tr: "Yeni gelen ürünlerin listelendiği bölüm", en: "The new arrivals section", es: Sección de novedades, de: Bereich mit den Neuheiten, fr: Section présentant les nouveautés }
+  - gorsel: ../../assets/projeler/fabrikadann/masaustu-3.png
+    tur: masaustu
+    alt: { tr: "Ürün sayfası: renk ve numara seçimi", en: "Product page with colour and size selection", es: "Página de producto: selección de color y talla", de: "Produktseite: Auswahl von Farbe und Größe", fr: "Fiche produit : choix de la couleur et de la pointure" }
+  - gorsel: ../../assets/projeler/fabrikadann/masaustu-4.png
+    tur: masaustu
+    alt: { tr: "Sepet ve sipariş özeti", en: "Cart and order summary", es: Carrito y resumen del pedido, de: Warenkorb und Bestellübersicht, fr: Panier et récapitulatif de commande }
   - gorsel: ../../assets/projeler/fabrikadann/mobil-1.png
     tur: mobil
-    alt: { tr: "fabrikadann.com mobil ana sayfası", en: "fabrikadann.com mobile home page" }
+    alt: { tr: "fabrikadann.com ana sayfası, mobil", en: "The fabrikadann.com home page on mobile", es: "Página de inicio de fabrikadann.com, versión móvil", de: Startseite von fabrikadann.com (mobil), fr: "Page d’accueil de fabrikadann.com, version mobile" }
+  - gorsel: ../../assets/projeler/fabrikadann/mobil-2.png
+    tur: mobil
+    alt: { tr: "Yeni gelen ürünler, mobil", en: "New arrivals, on mobile", es: "Novedades, versión móvil", de: Neuheiten (mobil), fr: "Nouveautés, version mobile" }
+  - gorsel: ../../assets/projeler/fabrikadann/mobil-3.png
+    tur: mobil
+    alt: { tr: "Sepet, mobil", en: "Cart, on mobile", es: "Carrito, versión móvil", de: Warenkorb (mobil), fr: "Panier, version mobile" }

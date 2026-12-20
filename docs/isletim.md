@@ -100,9 +100,18 @@ HSTS ilk yayında **kapalı**. Site bir hafta boyunca HTTPS'te sorunsuz çalış
 
 Bir süre sorunsuz çalışırsa `preload` eklenip hstspreload.org'a başvurulabilir (geri alınması zordur).
 
+## Diller ve çeviri
+
+Site beş dilde: TR (varsayılan, `/`), EN (`/en/`), DE (`/de/`), FR (`/fr/`), ES (`/es/`). Sayfa yolları `src/i18n/index.ts` içindeki `ROTALAR`'da, hizmet slug'ları her hizmetin YAML'ındaki `yol` alanında.
+
+- Arayüz ve sayfa metinleri: `src/content/metinler/<dil>.yaml` (her dosya aynı anahtarlara sahip olmalı; şema denetler).
+- Hizmet, proje ve firma metinleri: her alanda `{ tr, en, de, fr, es }`; biri eksikse build durur.
+- Yasal metinler: `src/content/yasal/<dil>/{kvkk,gizlilik,cerez}.md`. Bağlayıcı olan Türkçe metindir.
+- Yeni bir metin eklendiğinde çevirisi için: `node scripts/ceviri.mjs cikar` (kaynak dosyası), çeviriler `ceviri-gecici/<dil>.json` olarak yazılınca `node scripts/ceviri.mjs birlestir <dil>`, kontrol için `node scripts/ceviri.mjs eksik <dil>`.
+
 ## Görsel ekleme
 
-1. Görselleri `assets-kaynak/projeler/<slug>/` altına koyun: `kapak.png`, `masaustu-1.png`, `mobil-1.png`, `logo.svg`.
+1. Görselleri `assets-kaynak/projeler/<slug>/` altına koyun: `masaustu-1.png`, `masaustu-2.png`… ve `mobil-1.png`, `mobil-2.png`… Masaüstü görseller 16:10'a, mobiller 390:844'e otomatik getirilir; içerik kesilmez.
 2. `npm run assets:sync`
-3. `src/content/projeler/<slug>.yaml` içinde `kapak` ve `ekranlar` yollarını `../../assets/projeler/<slug>/...` yapın. Logo izni varsa `logo:` ekleyip `logoIzni: true` yapın.
+3. `src/content/projeler/<slug>.yaml` içinde `kapak` ve `ekranlar` listesini güncelleyin; her ekranın `alt` metni beş dilde yazılır. Ana sayfadaki proje kartları bu ekranları 4 saniyede bir sırayla gösterir.
 4. Yönetim paneli görselleri yalnızca sahte veriyle çekilmiş olmalı.

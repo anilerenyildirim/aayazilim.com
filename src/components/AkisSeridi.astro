@@ -45,7 +45,7 @@ const tekrar = Array.from({ length: 4 });
       overflow: hidden;
       pointer-events: none;
       background: var(--marka);
-      color: #ffffff;
+      color: var(--vurgu-metin);
       transform: translateY(var(--akis-bas, 101%));
       transition: transform 520ms cubic-bezier(0.19, 1, 0.22, 1);
     }
@@ -89,7 +89,7 @@ const tekrar = Array.from({ length: 4 });
       flex-shrink: 0;
       width: 0.6rem;
       height: 0.6rem;
-      background: #ffffff;
+      background: currentColor;
     }
   }
   @keyframes akis-kay {

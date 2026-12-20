@@ -25,3 +25,17 @@ for (const yol of yollar) {
     expect(sonuc.violations.map((v) => `${v.id}: ${v.nodes.length} öğe`)).toEqual([]);
   });
 }
+
+// Koyu temada da kontrast ve diğer kurallar
+for (const yol of ['/', '/projeler/', '/projeler/onlinemenu-qr/', '/hizmetler/ozel-yazilim-gelistirme/', '/iletisim/', '/cerez-politikasi/']) {
+  test(`axe koyu ${yol}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('aa-tema', 'koyu'));
+    await page.goto(yol);
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'koyu');
+    const sonuc = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .exclude('.cf-turnstile')
+      .analyze();
+    expect(sonuc.violations.map((v) => `${v.id}: ${v.nodes.length} öğe`)).toEqual([]);
+  });
+}

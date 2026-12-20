@@ -72,7 +72,7 @@ function bantlariSur(): void {
       oncekiY = scrollY;
       if (hiz > 0.4) yon = 1;
       else if (hiz < -0.4) yon = -1;
-      const pxSaniye = (70 + Math.min(Math.abs(hiz) * 45, 1400)) * yon * yavas;
+      const pxSaniye = (45 + Math.min(Math.abs(hiz) * 30, 900)) * yon * yavas;
       x = sar(x - (pxSaniye * dt) / 1000);
       serit.style.transform = `translate3d(${x}px,0,0)`;
     });

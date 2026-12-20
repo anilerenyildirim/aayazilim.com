@@ -1,17 +1,26 @@
 sira: 1
-yol: { tr: web-tasarim-ve-gelistirme, en: web-design-and-development }
-ad: { tr: "Web Tasarım ve Geliştirme", en: "Web Design and Development" }
-kapsamOzet: { tr: "Kurumsal site, landing page, bakım", en: "Company websites, landing pages, maintenance" }
-seoBaslik: { tr: "Web Tasarım ve Geliştirme", en: "Web Design and Development" }
+yol: { tr: web-tasarim-ve-gelistirme, en: web-design-and-development, es: diseno-y-desarrollo-web, de: webdesign-und-webentwicklung, fr: conception-et-developpement-web }
+ad: { tr: "Web Tasarım ve Geliştirme", en: "Web Design and Development", es: Diseño y desarrollo web, de: Webdesign und Webentwicklung, fr: Conception et développement web }
+kapsamOzet: { tr: "Kurumsal site, landing page, bakım", en: "Company websites, landing pages, maintenance", es: "Sitio web corporativo, landing page, mantenimiento", de: "Unternehmenswebsite, Landingpage, Wartung", fr: "Site vitrine, landing page, maintenance" }
+seoBaslik: { tr: "Web Tasarım ve Geliştirme", en: "Web Design and Development", es: Diseño y desarrollo web, de: Webdesign und Webentwicklung, fr: Conception et développement web }
 aciklama:
   tr: "Kurumsal web sitesi ve landing page tasarımı, geliştirmesi ve bakımı. Hızlı açılan, mobilde düzgün çalışan, kendi içeriğinizi anlatan siteler."
   en: "Design, development and maintenance of company websites and landing pages. Fast, mobile-friendly sites built around your own content."
+  es: Diseño, desarrollo y mantenimiento de sitios web corporativos y landing pages. Sitios que cargan rápido, funcionan bien en dispositivos móviles y presentan su propio contenido.
+  de: Gestaltung, Entwicklung und Wartung von Unternehmenswebsites und Landingpages. Websites, die schnell laden, auf dem Smartphone einwandfrei funktionieren und Ihre eigenen Inhalte vermitteln.
+  fr: Conception, développement et maintenance de sites vitrines et de landing pages. Des sites qui se chargent vite, fonctionnent bien sur mobile et présentent votre propre contenu.
 giris:
   tr: "Firmanızı anlatan, hızlı açılan ve telefonda düzgün çalışan bir web sitesi tasarlayıp geliştiriyoruz. Yayından sonra bakımını da üstlenebiliyoruz."
   en: "We design and build a website that explains your company, loads fast and works properly on phones. We can also maintain it after launch."
+  es: Diseñamos y desarrollamos un sitio web que presenta su empresa, carga rápido y funciona bien en el teléfono. Después de la publicación, también podemos encargarnos de su mantenimiento.
+  de: Wir gestalten und entwickeln eine Website, die Ihr Unternehmen vorstellt, schnell lädt und auf dem Smartphone einwandfrei funktioniert. Nach der Live-Schaltung können wir auch die Wartung übernehmen.
+  fr: Nous concevons et développons un site web qui présente votre entreprise, se charge rapidement et fonctionne bien sur téléphone. Nous pouvons aussi en assurer la maintenance après la mise en ligne.
 kimIcin:
   tr: "Kendini internette doğru anlatmak isteyen firmalar için. İlk sitesini yaptıracak işletmeler, eskiyen sitesini yenilemek isteyenler ve tek bir ürün ya da kampanya için ayrı bir sayfaya ihtiyaç duyanlar."
   en: "For companies that want to present themselves properly online: businesses getting their first website, those replacing an outdated one, and those who need a separate page for a single product or campaign."
+  es: "Para empresas que quieren presentarse bien en internet: negocios que van a encargar su primer sitio web, quienes quieren renovar un sitio que se ha quedado anticuado y quienes necesitan una página aparte para un solo producto o campaña."
+  de: Für Firmen, die sich im Internet richtig darstellen möchten. Für Unternehmen, die ihre erste Website erstellen lassen, ihre veraltete Website erneuern möchten oder eine eigene Seite für ein einzelnes Produkt oder eine Kampagne brauchen.
+  fr: "Pour les entreprises qui veulent bien se présenter en ligne : celles qui font réaliser leur premier site, celles qui veulent renouveler un site vieillissant et celles qui ont besoin d’une page distincte pour un seul produit ou une seule campagne."
 kapsam:
   tr:
     - "Çok sayfalı kurumsal web sitesi"
@@ -27,6 +36,27 @@ kapsam:
     - "Contact and quote request forms"
     - "Basic technical setup for search engines"
     - "Maintenance and content updates after launch"
+  es:
+    - Sitio web corporativo de varias páginas
+    - Landing page para un solo producto, servicio o campaña
+    - Diseño adaptado a móviles y de carga rápida
+    - Formularios de contacto y de solicitud de presupuesto
+    - Ajustes técnicos básicos para buscadores
+    - Mantenimiento y actualización de contenidos después de la publicación
+  de:
+    - Mehrseitige Unternehmenswebsite
+    - Landingpage für ein einzelnes Produkt, eine Dienstleistung oder eine Kampagne
+    - Mobilfreundliches, schnell ladendes Design
+    - Kontakt- und Angebotsformulare
+    - Technische Grundeinstellungen für Suchmaschinen
+    - Wartung und Aktualisierung der Inhalte nach der Live-Schaltung
+  fr:
+    - Site vitrine multipage
+    - Landing page dédiée à un seul produit, service ou campagne
+    - Design adapté aux mobiles et rapide à charger
+    - Formulaires de contact et de demande de devis
+    - Réglages techniques de base pour les moteurs de recherche
+    - Maintenance et mise à jour du contenu après la mise en ligne
 surec:
   tr:
     - "Firmanızı, hedef kitlenizi ve sitede olması gerekenleri konuşuruz."
@@ -40,20 +70,50 @@ surec:
     - "We prepare the design and send it for your approval."
     - "We build the approved design and add the content."
     - "We launch the site and agree on a maintenance routine together."
+  es:
+    - Hablamos sobre su empresa, su público objetivo y lo que debe incluir el sitio.
+    - Definimos por escrito la lista de páginas y el alcance, y le enviamos un presupuesto.
+    - Preparamos el diseño y lo sometemos a su aprobación.
+    - Desarrollamos el diseño aprobado e incorporamos los contenidos.
+    - Publicamos el sitio y acordamos juntos una rutina de mantenimiento.
+  de:
+    - Wir besprechen Ihr Unternehmen, Ihre Zielgruppe und die Inhalte, die auf die Website gehören.
+    - Wir halten die Seitenliste und den Umfang schriftlich fest und erstellen ein Angebot.
+    - Wir erstellen das Design und legen es Ihnen zur Freigabe vor.
+    - Wir setzen das freigegebene Design um und fügen die Inhalte ein.
+    - Wir schalten die Website live und vereinbaren gemeinsam einen Ablauf für die Wartung.
+  fr:
+    - Nous discutons de votre entreprise, de votre public cible et de ce que le site doit contenir.
+    - Nous établissons par écrit la liste des pages et le périmètre, puis nous vous envoyons un devis.
+    - Nous préparons la maquette et la soumettons à votre validation.
+    - Nous développons le site à partir de la maquette validée et intégrons les contenus.
+    - Nous mettons le site en ligne et convenons ensemble d’une organisation pour la maintenance.
 sss:
-  - soru: { tr: "Sitenin metinlerini ve görsellerini kim hazırlıyor?", en: "Who prepares the text and images for the site?" }
+  - soru: { tr: "Sitenin metinlerini ve görsellerini kim hazırlıyor?", en: "Who prepares the text and images for the site?", es: ¿Quién prepara los textos y las imágenes del sitio?, de: Wer erstellt die Texte und Bilder für die Website?, fr: Qui prépare les textes et les visuels du site ? }
     cevap:
       tr: "Firmanıza ait bilgileri ve görselleri sizden alıyoruz. Metinleri sizin verdiğiniz bilgilerle birlikte düzenleyebiliyoruz. Fotoğraf çekimi hizmetimiz yok."
       en: "We get information and images about your company from you. We can edit the text together based on what you provide. We do not offer photography."
-  - soru: { tr: "Mevcut sitemi yenileyebilir misiniz?", en: "Can you redesign my existing website?" }
+      es: Usted nos facilita la información y las imágenes de su empresa. Podemos editar los textos con usted a partir de la información que nos dé. No ofrecemos servicio de fotografía.
+      de: Informationen und Bilder zu Ihrem Unternehmen erhalten wir von Ihnen. Die Texte können wir anhand Ihrer Angaben bearbeiten. Fotoshootings bieten wir nicht an.
+      fr: Vous nous fournissez les informations et les visuels de votre entreprise. Nous pouvons retravailler les textes avec vous à partir des informations que vous nous donnez. Nous ne proposons pas de service de photographie.
+  - soru: { tr: "Mevcut sitemi yenileyebilir misiniz?", en: "Can you redesign my existing website?", es: ¿Pueden renovar mi sitio web actual?, de: Können Sie meine bestehende Website erneuern?, fr: Pouvez-vous refaire mon site actuel ? }
     cevap:
       tr: "Evet. Mevcut sitenizi inceler, korunacak içerikleri ve adresleri belirleriz. Eski adreslerin yeni sayfalara yönlendirilmesini de planlarız."
       en: "Yes. We review your current site and decide which content and addresses to keep. We also plan redirects from old addresses to the new pages."
-  - soru: { tr: "Site yayına girdikten sonra değişiklik yapabilir miyim?", en: "Can I make changes after the site goes live?" }
+      es: Sí. Revisamos su sitio actual y decidimos qué contenidos y direcciones se conservan. También planificamos la redirección de las direcciones antiguas a las nuevas páginas.
+      de: Ja. Wir prüfen Ihre bestehende Website und legen fest, welche Inhalte und Adressen erhalten bleiben. Auch die Weiterleitung alter Adressen auf die neuen Seiten planen wir ein.
+      fr: Oui. Nous examinons votre site actuel et déterminons les contenus et les adresses à conserver. Nous prévoyons aussi la redirection des anciennes adresses vers les nouvelles pages.
+  - soru: { tr: "Site yayına girdikten sonra değişiklik yapabilir miyim?", en: "Can I make changes after the site goes live?", es: ¿Puedo hacer cambios después de publicar el sitio?, de: Kann ich nach der Live-Schaltung noch Änderungen vornehmen?, fr: Puis-je faire des modifications une fois le site en ligne ? }
     cevap:
       tr: "Değişiklikleri bakım kapsamında biz yapabiliriz. Hangi değişikliklerin bakıma dahil olacağını teklifte açıkça yazarız."
       en: "We can make the changes as part of maintenance. The quote states clearly which changes are covered."
-  - soru: { tr: "Fiyat neye göre belirleniyor?", en: "How is the price determined?" }
+      es: Podemos hacer nosotros los cambios como parte del mantenimiento. En el presupuesto indicamos claramente qué cambios incluye el mantenimiento.
+      de: Änderungen können wir im Rahmen der Wartung für Sie umsetzen. Welche Änderungen zur Wartung gehören, halten wir im Angebot klar fest.
+      fr: Nous pouvons effectuer les modifications pour vous dans le cadre de la maintenance. Nous indiquons clairement dans le devis quelles modifications sont incluses dans la maintenance.
+  - soru: { tr: "Fiyat neye göre belirleniyor?", en: "How is the price determined?", es: ¿De qué depende el precio?, de: Wovon hängt der Preis ab?, fr: Comment le prix est-il déterminé ? }
     cevap:
       tr: "Sayfa sayısına, özel işlevlere ve içerik durumuna göre. Görüşmeden sonra kapsamı yazılı olarak çıkarıp teklif veriyoruz."
       en: "By the number of pages, custom features and the state of your content. After our meeting we write down the scope and send a quote."
+      es: Del número de páginas, de las funciones a medida y del estado del contenido. Después de la reunión, definimos el alcance por escrito y le enviamos un presupuesto.
+      de: Von der Anzahl der Seiten, von individuellen Funktionen und vom Stand Ihrer Inhalte. Nach dem Gespräch halten wir den Umfang schriftlich fest und erstellen ein Angebot.
+      fr: Il dépend du nombre de pages, des fonctionnalités spécifiques et de l’état de vos contenus. Après notre échange, nous définissons le périmètre par écrit et vous envoyons un devis.

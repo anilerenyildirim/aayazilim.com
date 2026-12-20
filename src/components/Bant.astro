@@ -1,19 +1,18 @@
 ---
-/** Kayan yazı bandı: ne yaptığımızın kısa listesi. Süs amaçlı; aynı bilgi sayfada metin olarak var. */
+/** Kayan şerit: ne yaptığımızın kısa listesi. Süs amaçlı; aynı bilgi sayfada metin olarak var. */
 interface Props {
   ogeler: string[];
-  koyu?: boolean;
 }
-const { ogeler, koyu = false } = Astro.props;
+const { ogeler } = Astro.props;
 const dizi = [...ogeler, ...ogeler];
 ---
 
-<div class:list={['bant', koyu && 'koyu']} aria-hidden="true">
+<div class="bant koyu" aria-hidden="true">
   <div class="bant-serit">
     {
-      dizi.map((o, i) => (
+      dizi.map((o) => (
         <>
-          <span class:list={['bant-oge', i % 2 === 1 && 'bant-oge-hat']}>{o}</span>
+          <span class="bant-oge">{o}</span>
           <span class="bant-ayrac" />
         </>
       ))
@@ -24,39 +23,31 @@ const dizi = [...ogeler, ...ogeler];
 <style>
   .bant {
     overflow: hidden;
-    padding-block: clamp(1.25rem, 2.5vw, 2.25rem);
-    border-block: 1px solid var(--cizgi);
+    padding-block: 0.8rem;
     user-select: none;
   }
   .bant-serit {
     display: flex;
     align-items: center;
     width: max-content;
-    gap: clamp(1.25rem, 3vw, 3rem);
+    gap: 1.5rem;
   }
   .bant-oge {
-    font-size: clamp(2rem, 1.3rem + 3.6vw, 5.5rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
     white-space: nowrap;
   }
-  .bant-oge-hat {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--marka);
-  }
-  .koyu .bant-oge-hat {
-    -webkit-text-stroke-color: #ffffff;
-  }
   .bant-ayrac {
-    width: clamp(0.6rem, 1vw, 0.9rem);
-    height: clamp(0.6rem, 1vw, 0.9rem);
+    width: 0.3125rem;
+    height: 0.3125rem;
     background: currentColor;
     flex-shrink: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
     .bant-serit {
-      animation: bant-kay 48s linear infinite;
+      animation: bant-kay 40s linear infinite;
     }
     .bant:hover .bant-serit {
       animation-play-state: paused;
@@ -68,7 +59,7 @@ const dizi = [...ogeler, ...ogeler];
   }
   @keyframes bant-kay {
     to {
-      transform: translateX(calc(-50% - clamp(1.25rem, 3vw, 3rem) / 2));
+      transform: translateX(calc(-50% - 0.75rem));
     }
   }
 </style>

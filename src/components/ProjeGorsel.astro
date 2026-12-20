@@ -16,8 +16,12 @@ interface Props {
   gecisAdi?: string;
   /** Kaydırınca hafifçe yerine otursun. */
   otur?: boolean;
+  /** Slayt gösterisindeki ek görseller: ekran okuyucudan gizlenir (ilk görsel tanıtır). */
+  gizli?: boolean;
+  /** Ek veri nitelikleri (slayt gösterisi için). */
+  aktif?: boolean;
 }
-const { gorsel, alt, m, tur = 'masaustu', sizes, oncelikli = false, class: sinif = '', gecisAdi, otur = false } = Astro.props;
+const { gorsel, alt, m, tur = 'masaustu', sizes, oncelikli = false, class: sinif = '', gecisAdi, otur = false, gizli = false, aktif } = Astro.props;
 const yerTutucu = yerTutucuMu(gorsel);
 // Yer tutucu kullanılıyorsa alt metni TEYİT olur: production build bunu yakalar.
 const altMetin = yerTutucu ? `TEYİT: ${alt} (gerçek görsel eklenecek)` : alt;
@@ -27,6 +31,8 @@ const genislikler = tur === 'mobil' ? [320, 480, 780] : [480, 800, 1200, 1600];
 <div
   class:list={['ekran relative', tur === 'mobil' && 'ekran-mobil', otur && 'otur', sinif]}
   style={gecisAdi ? `view-transition-name: proje-${gecisAdi}` : undefined}
+  aria-hidden={gizli ? 'true' : undefined}
+  data-aktif={aktif ? '' : undefined}
 >
   <Picture
     src={gorsel}

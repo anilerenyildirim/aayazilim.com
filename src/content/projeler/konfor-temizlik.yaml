@@ -1,19 +1,25 @@
 ad: "Konfor Temizlik"
 slug: konfor-temizlik
 sira: 2
-kisaAciklama: { tr: "Muhasebe, sipariş ve müşteri paneli, WhatsApp entegrasyonu", en: "Accounting, order and customer panel with WhatsApp integration" }
-musteri: { tr: "Konfor Temizlik", en: "Konfor Temizlik" }
-kategoriler: [ozel-yazilim, web]
-sektor: { tr: "Temizlik hizmetleri", en: "Cleaning services" }
+kisaAciklama: { tr: "Muhasebe, sipariş ve müşteri paneli, WhatsApp entegrasyonu", en: "Accounting, order and customer panel with WhatsApp integration", es: "Panel de contabilidad, pedidos y clientes, integración con WhatsApp", de: "Panel für Buchhaltung, Aufträge und Kunden, WhatsApp-Integration", fr: "Interface de gestion (comptabilité, commandes, clients) et intégration WhatsApp" }
+musteri: { tr: "Konfor Temizlik", en: "Konfor Temizlik", es: Konfor Temizlik, de: Konfor Temizlik, fr: Konfor Temizlik }
+kategoriler: [ ozel-yazilim, web ]
+sektor: { tr: "Temizlik hizmetleri", en: "Cleaning services", es: Servicios de limpieza, de: Reinigungsdienstleistungen, fr: Services de nettoyage }
 durum: yayinda
 oneCikan: true
 url: "https://konfortemizlik.com"
 ozet:
   tr: "Bir temizlik firması için kurumsal web sitesi ve muhasebe, sipariş ve müşteri yönetim paneli. Panelin içine WhatsApp Business Platform entegrasyonu ve mesajlaşma arayüzü yerleşik."
   en: "A company website and an accounting, order and customer management panel for a cleaning company, with a built-in WhatsApp Business Platform integration and messaging interface."
+  es: Sitio web corporativo y panel de gestión de contabilidad, pedidos y clientes para una empresa de limpieza. El panel incorpora la integración con WhatsApp Business Platform y una interfaz de mensajería.
+  de: "Für ein Reinigungsunternehmen: Unternehmenswebsite sowie Verwaltungspanel für Buchhaltung, Aufträge und Kunden. In das Panel sind eine Integration der WhatsApp Business Platform und eine Chat-Oberfläche eingebaut."
+  fr: Un site vitrine et une interface de gestion de la comptabilité, des commandes et des clients pour une entreprise de nettoyage. L’interface inclut directement l’intégration de WhatsApp Business Platform et un espace de messagerie.
 ihtiyac:
   tr: "Siparişleri, müşterileri ve muhasebeyi tek yerden yönetmek; müşterilere sipariş aşamalarını otomatik bildirmek ve WhatsApp yazışmalarını ayrı bir uygulamaya geçmeden yürütmek."
   en: "Managing orders, customers and accounting in one place; notifying customers of each order stage automatically, and handling WhatsApp conversations without switching to a separate app."
+  es: Gestionar pedidos, clientes y contabilidad desde un solo lugar; avisar automáticamente a los clientes de cada etapa del pedido y llevar las conversaciones de WhatsApp sin cambiar a otra aplicación.
+  de: Das Unternehmen soll Aufträge, Kunden und Buchhaltung an einem Ort verwalten, Kunden automatisch über jede Phase ihres Auftrags informieren und WhatsApp-Chats führen können, ohne in eine separate App zu wechseln.
+  fr: Gérer les commandes, les clients et la comptabilité depuis un seul endroit ; informer automatiquement les clients des étapes de leur commande et mener les conversations WhatsApp sans passer par une application séparée.
 yapilanlar:
   tr:
     - "konfortemizlik.com kurumsal web sitesi"
@@ -27,15 +33,33 @@ yapilanlar:
     - "WhatsApp Business Platform (API) integration: automatic customer notifications at each order stage"
     - "In-panel WhatsApp messaging interface: replies and questions customers send to the business number are shown in the panel"
     - "Free-form replies from the panel within Meta's messaging rules (in the 24-hour customer service window after the customer's last message)"
+  es:
+    - Sitio web corporativo konfortemizlik.com
+    - Panel de gestión de contabilidad, pedidos y clientes
+    - "Integración con WhatsApp Business Platform (API): avisos automáticos al cliente en cada etapa del pedido"
+    - "Interfaz de mensajería de WhatsApp dentro del panel: las respuestas y preguntas que los clientes envían al número de la empresa se ven en el panel"
+    - Respuestas de texto libre desde el panel, dentro de las normas de mensajería de Meta (en la ventana de servicio al cliente de 24 horas posterior al último mensaje del cliente)
+  de:
+    - Unternehmenswebsite konfortemizlik.com
+    - Verwaltungspanel für Buchhaltung, Aufträge und Kunden
+    - "Integration der WhatsApp Business Platform (API): automatische Benachrichtigung der Kunden in jeder Phase des Auftrags"
+    - "WhatsApp-Chat-Oberfläche im Panel: Antworten und Fragen, die Kunden an die WhatsApp-Nummer des Unternehmens senden, werden im Panel angezeigt"
+    - Antworten mit frei formuliertem Text direkt aus dem Panel, im Rahmen der Messaging-Richtlinien von Meta (im 24-stündigen Kundenservice-Zeitfenster nach der letzten Nachricht des Kunden)
+  fr:
+    - Site vitrine konfortemizlik.com
+    - Interface de gestion de la comptabilité, des commandes et des clients
+    - "Intégration de WhatsApp Business Platform (API) : notification automatique du client à chaque étape de la commande"
+    - "Messagerie WhatsApp intégrée à l’interface : les réponses et les questions que les clients envoient au numéro de l’entreprise s’affichent dans l’interface"
+    - Réponses en texte libre depuis l’interface, dans le cadre des règles de messagerie de Meta (pendant la fenêtre de service client de 24 heures qui suit le dernier message du client)
 logoIzni: false
-hizmetler: [ozel-yazilim-gelistirme, web-tasarim-ve-gelistirme]
+hizmetler: [ ozel-yazilim-gelistirme, web-tasarim-ve-gelistirme ]
 not: "Panel yalnızca genel işleviyle anlatılır; altyapı ve güvenlik ayrıntısı yazılmaz. Panel görselleri yalnızca sahte veriyle çekilmiş olmalı."
 kapak: ../../assets/projeler/konfor-temizlik/masaustu-1.png
-kapakAlt: { tr: "konfortemizlik.com koltuk yıkama öncesi ve sonrası karşılaştırma bölümü", en: "konfortemizlik.com before-and-after sofa cleaning comparison section" }
+kapakAlt: { tr: "konfortemizlik.com koltuk yıkama öncesi ve sonrası karşılaştırma bölümü", en: "konfortemizlik.com before-and-after sofa cleaning comparison section", es: Sección de konfortemizlik.com que compara el antes y el después de la limpieza de sofás, de: "konfortemizlik.com, Bereich mit Vorher-nachher-Vergleich einer Polsterreinigung", fr: Section de comparaison avant-après d’un nettoyage de canapé sur konfortemizlik.com }
 ekranlar:
   - gorsel: ../../assets/projeler/konfor-temizlik/masaustu-1.png
     tur: masaustu
-    alt: { tr: "konfortemizlik.com, kaydırıcılı öncesi ve sonrası karşılaştırma bölümü, masaüstü", en: "konfortemizlik.com, before-and-after comparison slider section, desktop" }
+    alt: { tr: "konfortemizlik.com, kaydırıcılı öncesi ve sonrası karşılaştırma bölümü, masaüstü", en: "konfortemizlik.com, before-and-after comparison slider section, desktop", es: "konfortemizlik.com, sección de comparación de antes y después con control deslizante, versión de escritorio", de: "konfortemizlik.com, Vorher-nachher-Vergleich mit Schieberegler (Desktop)", fr: "konfortemizlik.com, section de comparaison avant-après avec curseur, version ordinateur" }
   - gorsel: ../../assets/projeler/konfor-temizlik/mobil-1.png
     tur: mobil
-    alt: { tr: "konfortemizlik.com, kaydırıcılı öncesi ve sonrası karşılaştırma bölümü, mobil", en: "konfortemizlik.com, before-and-after comparison slider section, mobile" }
+    alt: { tr: "konfortemizlik.com, kaydırıcılı öncesi ve sonrası karşılaştırma bölümü, mobil", en: "konfortemizlik.com, before-and-after comparison slider section, mobile", es: "konfortemizlik.com, sección de comparación de antes y después con control deslizante, versión móvil", de: "konfortemizlik.com, Vorher-nachher-Vergleich mit Schieberegler (mobil)", fr: "konfortemizlik.com, section de comparaison avant-après avec curseur, version mobile" }

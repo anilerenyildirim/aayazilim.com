@@ -1,17 +1,26 @@
 sira: 7
-yol: { tr: interaktif-proje-tanitimi, en: interactive-project-presentation }
-ad: { tr: "İnteraktif Proje Tanıtımı", en: "Interactive Project Presentation" }
-kapsamOzet: { tr: "İnşaat firmaları için daire seçici, 360° gezi", en: "Apartment selectors and 360° tours for construction companies" }
-seoBaslik: { tr: "İnşaat Projeleri için Daire Seçici ve 360° Gezi", en: "Apartment Selector and 360° Tour for Construction Projects" }
+yol: { tr: interaktif-proje-tanitimi, en: interactive-project-presentation, es: presentacion-interactiva-de-proyectos, de: interaktive-projektpraesentation, fr: presentation-interactive-de-projets }
+ad: { tr: "İnteraktif Proje Tanıtımı", en: "Interactive Project Presentation", es: Presentación interactiva de proyectos, de: Interaktive Projektpräsentation, fr: Présentation interactive de projets }
+kapsamOzet: { tr: "İnşaat firmaları için daire seçici, 360° gezi", en: "Apartment selectors and 360° tours for construction companies", es: Selector de viviendas y recorrido 360° para constructoras, de: Wohnungsauswahl und 360°-Rundgang für Bauunternehmen, fr: Sélecteur d’appartements et visite à 360° pour les entreprises de construction }
+seoBaslik: { tr: "İnşaat Projeleri için Daire Seçici ve 360° Gezi", en: "Apartment Selector and 360° Tour for Construction Projects", es: Selector de viviendas y recorrido 360° para proyectos de construcción, de: Wohnungsauswahl und 360°-Rundgang für Bauprojekte, fr: Sélecteur d’appartements et visite à 360° pour les projets de construction }
 aciklama:
   tr: "İnşaat firmaları için daire seçici ve 360° gezi ile interaktif proje tanıtım sitesi."
   en: "Interactive project websites for construction companies, with an apartment selector and 360° tours."
+  es: Sitio web interactivo de presentación de proyectos para constructoras, con selector de viviendas y recorrido 360°.
+  de: Interaktive Website zur Projektpräsentation für Bauunternehmen, mit Wohnungsauswahl und 360°-Rundgang.
+  fr: Site interactif de présentation de projets pour les entreprises de construction, avec sélecteur d’appartements et visite à 360°.
 giris:
   tr: "İnşaat firmalarının projelerini internette tanıtması için, alıcının bina üzerinden daire seçip bilgilerini görebildiği interaktif tanıtım sayfaları hazırlıyoruz."
   en: "We build interactive presentation pages for construction companies, where buyers can pick an apartment on the building and see its details."
+  es: Para que las constructoras presenten sus proyectos en internet, preparamos páginas de presentación interactivas en las que el comprador elige una vivienda sobre el edificio y ve sus datos.
+  de: Damit Bauunternehmen ihre Projekte online präsentieren können, erstellen wir interaktive Präsentationsseiten, auf denen Kaufinteressenten eine Wohnung direkt am Gebäude auswählen und ihre Details sehen können.
+  fr: Pour permettre aux entreprises de construction de présenter leurs projets en ligne, nous créons des pages de présentation interactives où l’acheteur choisit un appartement directement sur le bâtiment et en consulte les informations.
 kimIcin:
   tr: "Satıştaki konut projelerini alıcıya internetten anlaşılır şekilde göstermek isteyen inşaat ve gayrimenkul firmaları için."
   en: "For construction and real estate companies that want to show their residential projects to buyers clearly online."
+  es: Para constructoras e inmobiliarias que quieren mostrar a los compradores, de forma clara y por internet, sus proyectos residenciales en venta.
+  de: Für Bau- und Immobilienunternehmen, die Kaufinteressenten ihre Wohnbauprojekte im Verkauf online verständlich zeigen möchten.
+  fr: Pour les entreprises de construction et les sociétés immobilières qui veulent montrer clairement aux acheteurs, en ligne, leurs projets résidentiels en vente.
 kapsam:
   tr:
     - "Bina görseli üzerinden daire seçici"
@@ -23,6 +32,21 @@ kapsam:
     - "Apartment details: floor, rooms, area, availability"
     - "360° tour integration (imagery supplied by the company)"
     - "Project presentation page and contact form"
+  es:
+    - Selector de viviendas sobre la imagen del edificio
+    - "Datos de cada vivienda: planta, número de habitaciones, metros cuadrados, disponibilidad"
+    - Integración del recorrido 360° (las imágenes las aporta la empresa)
+    - Página de presentación del proyecto y formulario de contacto
+  de:
+    - Wohnungsauswahl direkt am Gebäudebild
+    - "Wohnungsdaten: Etage, Zimmeranzahl, Wohnfläche, Status"
+    - Integration des 360°-Rundgangs (Bildmaterial von Ihrem Unternehmen)
+    - Seite zur Projektpräsentation und Kontaktformular
+  fr:
+    - Sélecteur d’appartements sur l’image du bâtiment
+    - "Informations sur l’appartement : étage, nombre de pièces, surface, disponibilité"
+    - Intégration de la visite à 360° (visuels fournis par l’entreprise)
+    - Page de présentation du projet et formulaire de contact
 surec:
   tr:
     - "Projenizi, görsellerinizi ve daire bilgilerinizi konuşuruz."
@@ -36,16 +60,43 @@ surec:
     - "We send the presentation page design for your approval."
     - "We build the apartment selector and the page."
     - "We launch it and update it as sales progress."
+  es:
+    - Hablamos sobre su proyecto, sus imágenes y los datos de las viviendas.
+    - Definimos el alcance y le enviamos un presupuesto.
+    - Sometemos a su aprobación el diseño de la página de presentación.
+    - Desarrollamos el selector de viviendas y la página.
+    - La publicamos y la actualizamos a medida que cambia el estado de las ventas.
+  de:
+    - Wir besprechen Ihr Projekt, Ihr Bildmaterial und Ihre Wohnungsdaten.
+    - Wir legen den Umfang fest und erstellen ein Angebot.
+    - Wir legen Ihnen das Design der Präsentationsseite zur Freigabe vor.
+    - Wir entwickeln die Wohnungsauswahl und die Seite.
+    - Wir schalten die Seite live und aktualisieren sie, wenn sich der Verkaufsstand ändert.
+  fr:
+    - Nous discutons de votre projet, de vos visuels et des informations sur vos appartements.
+    - Nous définissons le périmètre et vous envoyons un devis.
+    - Nous soumettons la maquette de la page de présentation à votre validation.
+    - Nous développons le sélecteur d’appartements et la page.
+    - Nous mettons la page en ligne et l’actualisons à mesure que l’état des ventes évolue.
 sss:
-  - soru: { tr: "Görselleri ve 360° çekimleri siz mi hazırlıyorsunuz?", en: "Do you produce the renders and 360° imagery?" }
+  - soru: { tr: "Görselleri ve 360° çekimleri siz mi hazırlıyorsunuz?", en: "Do you produce the renders and 360° imagery?", es: ¿Preparan ustedes las imágenes y las fotografías 360°?, de: Erstellen Sie die Visualisierungen und 360°-Aufnahmen?, fr: Est-ce vous qui réalisez les visuels et les prises de vue à 360° ? }
     cevap:
       tr: "Hayır. Görselleri ve 360° çekimleri firmanızdan alıyoruz, biz bunları interaktif sayfada bir araya getiriyoruz."
       en: "No. We get the renders and 360° imagery from your company and bring them together on the interactive page."
-  - soru: { tr: "Satılan daireleri işaretleyebilir miyim?", en: "Can I mark apartments as sold?" }
+      es: No. Su empresa nos facilita las imágenes y las fotografías 360°, y nosotros las reunimos en la página interactiva.
+      de: Nein. Die Visualisierungen und 360°-Aufnahmen erhalten wir von Ihrem Unternehmen und führen sie auf der interaktiven Seite zusammen.
+      fr: Non. Votre entreprise nous fournit les visuels et les prises de vue à 360°, et nous les réunissons sur la page interactive.
+  - soru: { tr: "Satılan daireleri işaretleyebilir miyim?", en: "Can I mark apartments as sold?", es: ¿Puedo marcar las viviendas vendidas?, de: Kann ich verkaufte Wohnungen kennzeichnen?, fr: Puis-je indiquer les appartements vendus ? }
     cevap:
       tr: "Evet. Daire durumları güncellenebilir şekilde kurulur."
       en: "Yes. Apartment availability is set up to be updatable."
-  - soru: { tr: "Örnek bir çalışma görebilir miyim?", en: "Can I see an example?" }
+      es: Sí. El estado de las viviendas se configura de forma que pueda actualizarse.
+      de: Ja. Der Status der Wohnungen wird so eingerichtet, dass er sich aktualisieren lässt.
+      fr: Oui. Le système est conçu pour que le statut des appartements puisse être mis à jour.
+  - soru: { tr: "Örnek bir çalışma görebilir miyim?", en: "Can I see an example?", es: ¿Puedo ver un trabajo de ejemplo?, de: Kann ich ein Beispiel sehen?, fr: Puis-je voir un exemple de réalisation ? }
     cevap:
       tr: "ORBIT-360 adlı interaktif sunum projemizi inceleyebilirsiniz. Gösterilen çalışma gerçek bir inşaat projesi değil, bir demodur."
       en: "You can look at ORBIT-360, our interactive presentation project. The work shown is a demo, not a real construction project."
+      es: Puede ver ORBIT-360, nuestro proyecto de presentación interactiva. El trabajo que se muestra es una demo, no un proyecto de construcción real.
+      de: Sie können sich unser interaktives Präsentationsprojekt ORBIT-360 ansehen. Die gezeigte Arbeit ist kein echtes Bauprojekt, sondern eine Demo.
+      fr: Vous pouvez découvrir ORBIT-360, notre projet de présentation interactive. Le projet présenté n’est pas un véritable projet de construction, mais une démo.

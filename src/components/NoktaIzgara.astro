@@ -1,0 +1,33 @@
+---
+/**
+ * Açılış bölümünün arkasındaki nokta ızgarası (react-bits "Dot Grid" mantığı, React'sız, canvas 2D).
+ * Noktalar imlecin çevresinde itilir ve büyür, imleç gidince yaylanarak yerine döner.
+ * Süs (aria-hidden). Dokunmatikte ve "hareketi azalt"ta durağan ızgara çizilir.
+ */
+---
+
+<canvas class="nokta-izgara" aria-hidden="true" data-nokta-izgara></canvas>
+
+<style>
+  .nokta-izgara {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Kenarlara doğru söner: başlığın okunurluğunu bozmaz */
+    -webkit-mask-image: radial-gradient(120% 90% at 70% 40%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(120% 90% at 70% 40%, #000 30%, transparent 85%);
+  }
+  /* Canvas çalışmıyorsa (dokunmatik, hareket azaltılmış, JavaScript yok) aynı ızgara CSS deseniyle */
+  .nokta-izgara:not([data-aktif]) {
+    background-image: radial-gradient(circle, var(--cizgi) 1.4px, transparent 1.7px);
+    background-size: 30px 30px;
+    background-position: center;
+  }
+</style>
+
+<script>
+  import { noktaIzgarasiniBaglat } from '../scripts/nokta-izgara';
+  noktaIzgarasiniBaglat();
+</script>

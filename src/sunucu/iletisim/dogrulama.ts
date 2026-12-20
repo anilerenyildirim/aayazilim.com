@@ -15,7 +15,7 @@ export const formSemasi = z.object({
   firma: z.string().trim().max(LIMITLER.firma.max).default(''),
   hizmet: z.union([z.enum(HIZMET_DEGERLERI), z.literal('')]).default(''),
   mesaj: metin(LIMITLER.mesaj.min, LIMITLER.mesaj.max),
-  dil: z.enum(['tr', 'en']).default('tr'),
+  dil: z.enum(['tr', 'en', 'de', 'fr', 'es']).default('tr'),
   turnstile: z.string().min(1).max(4096),
   [TUZAK_ALANI]: z.string().max(500).default(''),
 });

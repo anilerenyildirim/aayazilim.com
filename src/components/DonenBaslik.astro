@@ -1,0 +1,75 @@
+---
+/**
+ * Açılış başlığı: ortadaki satır sırayla değişir (ne yaptığımızı gösterir).
+ * Tüm seçenekler aynı ızgara hücresinde üst üste durur; kutu en uzun seçeneğe göre boyutlanır,
+ * kelime değişince sayfa kaymaz (CLS yok). Ekran okuyucu ve arama motoru tam cümleyi görür.
+ * JavaScript yoksa ya da "hareketi azalt" açıksa ilk seçenek sabit kalır.
+ */
+interface Props {
+  tamMetin: string;
+  once: string;
+  donenler: string[];
+  sonra: string;
+  class?: string;
+}
+const { tamMetin, once, donenler, sonra, class: sinif = '' } = Astro.props;
+// Dar ekranda değişen satır tek satırda kalsın: en uzun seçeneğe göre yazı boyutu küçülür.
+const enUzun = Math.max(...donenler.map((d) => d.length));
+---
+
+<h1 id="acilis-baslik" class:list={['bas-dev', sinif]}>
+  <span class="sr-only">{tamMetin}</span>
+  <span aria-hidden="true" class="donen-baslik">
+    <span class="block">{once}</span>
+    <span class="donen" data-donen style={`--uzun: ${enUzun}`}>
+      {donenler.map((d, i) => <span class="donen-kelime" data-aktif={i === 0 ? '' : undefined}>{d}</span>)}
+    </span>
+    <span class="block">{sonra}</span>
+  </span>
+</h1>
+
+<style>
+  .donen {
+    display: grid;
+    white-space: nowrap;
+    /* Kap iç boşluğu düşülmüş genişliğe en uzun seçenek sığsın (Red Hat Display kalın ≈ 0,56 em/karakter) */
+    font-size: min(1em, calc((100vw - 2 * clamp(1.25rem, 4vw, 3.5rem)) / (var(--uzun) * 0.56)));
+    /* Alt uzantılı harfler (ğ, ş, y, p) kesilmesin */
+    padding-block: 0.04em 0.1em;
+    margin-block: -0.04em -0.1em;
+    overflow: hidden;
+  }
+  .donen-kelime {
+    grid-area: 1 / 1;
+  }
+  .donen-kelime:not([data-aktif]) {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .donen-kelime {
+      transition:
+        transform 700ms cubic-bezier(0.7, 0, 0.2, 1),
+        opacity 500ms ease,
+        visibility 0s linear 700ms;
+      transform: translateY(105%);
+      opacity: 0;
+    }
+    .donen-kelime[data-aktif] {
+      transition:
+        transform 700ms cubic-bezier(0.2, 0.75, 0.2, 1),
+        opacity 500ms ease 80ms;
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+    .donen-kelime[data-cikan] {
+      transform: translateY(-105%);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import { donenBasligiBaglat } from '../scripts/donen-baslik';
+  donenBasligiBaglat();
+</script>

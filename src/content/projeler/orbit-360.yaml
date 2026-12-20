@@ -1,34 +1,84 @@
 ad: "ORBIT-360"
 slug: orbit-360
 sira: 6
-kisaAciklama: { tr: "İnşaat projeleri için interaktif web sunumu", en: "Interactive web presentation for construction projects" }
-musteri: { tr: "A&A Yazılım (kendi projemiz)", en: "A&A Yazılım (our own project)" }
-kategoriler: [interaktif]
-sektor: { tr: "İnşaat ve gayrimenkul", en: "Construction and real estate" }
+kisaAciklama: { tr: "İnşaat projeleri için interaktif web sunumu", en: "Interactive web presentation for construction projects", es: Presentación web interactiva para proyectos de construcción, de: Interaktive Webpräsentation für Bauprojekte, fr: Présentation web interactive pour les projets de construction }
+musteri: { tr: "A&A Yazılım (kendi projemiz)", en: "A&A Yazılım (our own project)", es: A&A Yazılım (proyecto propio), de: A&A Yazılım (eigenes Projekt), fr: A&A Yazılım (notre propre projet) }
+kategoriler: [ interaktif, urunumuz ]
+sektor: { tr: "İnşaat ve gayrimenkul", en: "Construction and real estate", es: Construcción y sector inmobiliario, de: Bau und Immobilien, fr: Construction et immobilier }
 durum: demo
-oneCikan: false
-url: "TEYİT: ORBIT-360 demo adresi (yayında bir demo yoksa bu satır silinsin)"
+oneCikan: true
 ozet:
-  tr: "İnşaat projeleri için interaktif web sunumu. Alıcı, bina üzerinden daireyi seçip bilgilerini görür. Gösterilen çalışma bir demodur, gerçek bir inşaat projesi değildir."
-  en: "An interactive web presentation for construction projects. Buyers pick an apartment on the building and see its details. The work shown is a demo, not a real construction project."
+  tr: "İnşaat projeleri için interaktif web sunumu. Alıcı binayı dört cepheden inceler, katını ve dairesini seçer, kat planında odaları görür ve 360° iç mekânda gezer. Ekranlar “Akıntı 20” adlı hayali bir örnek proje üzerinde gösteriliyor; gerçek bir inşaat projesi değildir."
+  en: "An interactive web presentation for construction projects. Buyers view the building from four facades, choose a floor and an apartment, see the rooms on the floor plan and walk through a 360° interior. The screens use “Akıntı 20”, a fictional sample project; it is not a real construction project."
+  es: Presentación web interactiva para proyectos de construcción. El comprador observa el edificio desde sus cuatro fachadas, elige la planta y la vivienda, consulta las habitaciones en el plano de planta y recorre el interior en 360°. Las pantallas muestran «Akıntı 20», un proyecto de ejemplo ficticio; no es un proyecto de construcción real.
+  de: Interaktive Webpräsentation für Bauprojekte. Kaufinteressenten betrachten das Gebäude von allen vier Seiten, wählen Etage und Wohnung, sehen die Räume im Grundriss und erkunden die Innenräume im 360°-Rundgang. Die Ansichten zeigen das fiktive Beispielprojekt „Akıntı 20“; es handelt sich nicht um ein echtes Bauprojekt.
+  fr: Une présentation web interactive pour les projets de construction. L’acheteur examine le bâtiment sous ses quatre façades, choisit l’étage et l’appartement, voit les pièces sur le plan d’étage et visite l’intérieur à 360°. Les écrans montrent « Akıntı 20 », un exemple de projet fictif ; ce n’est pas un véritable projet de construction.
 ihtiyac:
   tr: "İnşaat firmalarının satıştaki dairelerini alıcıya internetten anlaşılır şekilde gösterebilmesi."
   en: "Letting construction companies show their apartments for sale to buyers clearly online."
+  es: Que las constructoras puedan mostrar a los compradores, de forma clara y por internet, las viviendas que tienen a la venta.
+  de: Bauunternehmen sollen Kaufinteressenten ihre Wohnungen im Verkauf online verständlich zeigen können.
+  fr: Permettre aux entreprises de construction de présenter clairement en ligne, aux acheteurs, les appartements qu’elles ont en vente.
 yapilanlar:
   tr:
-    - "Bina görseli üzerinden daire seçici"
-    - "Daire bilgi ekranı"
+    - "Binanın dört cepheden (güney, doğu, kuzey, batı) görüntülenmesi"
+    - "Bina üzerinden kat ve daire seçimi, daire arama"
+    - "Daire bilgi kartı: oda sayısı, kat, brüt ve net metrekare, cephe, satış durumu"
+    - "Odaların alanlarıyla birlikte etkileşimli kat planı"
+    - "360° iç mekân gezisi"
   en:
-    - "Apartment selector on the building image"
-    - "Apartment detail screen"
+    - "Viewing the building from four facades (south, east, north, west)"
+    - "Choosing a floor and an apartment on the building, apartment search"
+    - "Apartment card: rooms, floor, gross and net area, facade, availability"
+    - "Interactive floor plan with room areas"
+    - "360° interior tour"
+  es:
+    - Vista del edificio desde sus cuatro fachadas (sur, este, norte, oeste)
+    - Selección de planta y vivienda sobre el edificio, búsqueda de viviendas
+    - "Ficha de la vivienda: número de habitaciones, planta, metros cuadrados brutos y netos, orientación, estado de venta"
+    - Plano de planta interactivo con la superficie de cada habitación
+    - Recorrido 360° por el interior
+  de:
+    - Ansicht des Gebäudes von vier Seiten (Süden, Osten, Norden, Westen)
+    - Auswahl von Etage und Wohnung direkt am Gebäude, Wohnungssuche
+    - "Infokarte zur Wohnung: Zimmeranzahl, Etage, Brutto- und Nettofläche, Ausrichtung, Verkaufsstatus"
+    - Interaktiver Grundriss mit Raumflächen
+    - 360°-Rundgang durch die Innenräume
+  fr:
+    - Affichage du bâtiment sous ses quatre façades (sud, est, nord, ouest)
+    - Choix de l’étage et de l’appartement directement sur le bâtiment, recherche d’appartement
+    - "Fiche de l’appartement : nombre de pièces, étage, surface brute et nette, orientation, statut de vente"
+    - Plan d’étage interactif avec la surface de chaque pièce
+    - Visite intérieure à 360°
 logoIzni: false
-hizmetler: [interaktif-proje-tanitimi]
-kapak: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
-kapakAlt: { tr: "ORBIT-360 daire seçici ana ekranı", en: "ORBIT-360 apartment selector main screen" }
+hizmetler: [ interaktif-proje-tanitimi ]
+kapak: ../../assets/projeler/orbit-360/masaustu-1.png
+kapakAlt: { tr: "ORBIT-360: “Akıntı 20” demo binasının dış görünümü", en: "ORBIT-360: exterior view of the “Akıntı 20” demo building", es: "ORBIT-360: vista exterior del edificio de demostración «Akıntı 20»", de: "ORBIT-360: Außenansicht des Demo-Gebäudes „Akıntı 20“", fr: "ORBIT-360 : vue extérieure du bâtiment de démonstration « Akıntı 20 »" }
 ekranlar:
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-masaustu.png
+  - gorsel: ../../assets/projeler/orbit-360/masaustu-1.png
     tur: masaustu
-    alt: { tr: "ORBIT-360 daire seçici masaüstü ekranı", en: "ORBIT-360 apartment selector desktop screen" }
-  - gorsel: ../../assets/yer-tutucu/yer-tutucu-mobil.png
+    alt: { tr: "Binanın dış görünümü; cephe yönü seçimi ile kat, daire ve müsait daire sayıları", en: "Exterior view of the building with facade selection and floor, apartment and availability counts", es: "Vista exterior del edificio, con selección de fachada y número de plantas, viviendas y viviendas disponibles", de: "Außenansicht des Gebäudes mit Wahl der Gebäudeseite sowie Anzahl der Etagen, Wohnungen und verfügbaren Wohnungen", fr: "Vue extérieure du bâtiment : choix de la façade, nombre d’étages, d’appartements et d’appartements disponibles" }
+  - gorsel: ../../assets/projeler/orbit-360/masaustu-2.png
+    tur: masaustu
+    alt: { tr: "Bina üzerinde kat seçimi", en: "Selecting a floor on the building", es: Selección de planta sobre el edificio, de: Auswahl einer Etage am Gebäude, fr: Choix de l’étage sur le bâtiment }
+  - gorsel: ../../assets/projeler/orbit-360/masaustu-3.png
+    tur: masaustu
+    alt: { tr: "Daire bilgi kartı: oda sayısı, kat, brüt ve net metrekare, cephe", en: "Apartment card: rooms, floor, gross and net area, facade", es: "Ficha de la vivienda: número de habitaciones, planta, metros cuadrados brutos y netos, orientación", de: "Infokarte zur Wohnung: Zimmeranzahl, Etage, Brutto- und Nettofläche, Ausrichtung", fr: "Fiche de l’appartement : nombre de pièces, étage, surface brute et nette, orientation" }
+  - gorsel: ../../assets/projeler/orbit-360/masaustu-4.png
+    tur: masaustu
+    alt: { tr: "Odaların alanlarıyla birlikte etkileşimli kat planı", en: "Interactive floor plan with room areas", es: Plano de planta interactivo con la superficie de cada habitación, de: Interaktiver Grundriss mit Raumflächen, fr: Plan d’étage interactif avec la surface de chaque pièce }
+  - gorsel: ../../assets/projeler/orbit-360/masaustu-5.png
+    tur: masaustu
+    alt: { tr: "Salonun 360° iç mekân görünümü", en: "360° interior view of the living room", es: Vista interior en 360° de la sala de estar, de: 360°-Innenansicht des Wohnzimmers, fr: Vue intérieure du salon à 360° }
+  - gorsel: ../../assets/projeler/orbit-360/mobil-1.png
     tur: mobil
-    alt: { tr: "ORBIT-360 daire seçici mobil ekranı", en: "ORBIT-360 apartment selector mobile screen" }
+    alt: { tr: "Binanın dış görünümü, mobil", en: "Exterior view of the building, on mobile", es: "Vista exterior del edificio, versión móvil", de: Außenansicht des Gebäudes (mobil), fr: "Vue extérieure du bâtiment, version mobile" }
+  - gorsel: ../../assets/projeler/orbit-360/mobil-2.png
+    tur: mobil
+    alt: { tr: "Daire bilgi kartı, mobil", en: "Apartment card, on mobile", es: "Ficha de la vivienda, versión móvil", de: Infokarte zur Wohnung (mobil), fr: "Fiche de l’appartement, version mobile" }
+  - gorsel: ../../assets/projeler/orbit-360/mobil-3.png
+    tur: mobil
+    alt: { tr: "Kat planı, mobil", en: "Floor plan, on mobile", es: "Plano de planta, versión móvil", de: Grundriss (mobil), fr: "Plan d’étage, version mobile" }
+  - gorsel: ../../assets/projeler/orbit-360/mobil-4.png
+    tur: mobil
+    alt: { tr: "360° iç mekân görünümü, mobil", en: "360° interior view, on mobile", es: "Vista interior en 360°, versión móvil", de: 360°-Innenansicht (mobil), fr: "Vue intérieure à 360°, version mobile" }

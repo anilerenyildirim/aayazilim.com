@@ -1,17 +1,26 @@
 sira: 5
-yol: { tr: dijital-menu-ve-nfc, en: digital-menu-and-nfc }
-ad: { tr: "Dijital Menü ve NFC", en: "Digital Menu and NFC" }
-kapsamOzet: { tr: "QR menü, baskılı menü, şifre korumalı özel baskılı NFC kart", en: "QR menus, printed menus, password-protected custom-printed NFC cards" }
-seoBaslik: { tr: "QR Menü, Baskılı Menü ve NFC Kart", en: "QR Menus, Printed Menus and NFC Cards" }
+yol: { tr: dijital-menu-ve-nfc, en: digital-menu-and-nfc, es: menu-digital-y-nfc, de: digitale-speisekarte-und-nfc, fr: menu-numerique-et-nfc }
+ad: { tr: "Dijital Menü ve NFC", en: "Digital Menu and NFC", es: Menú digital y NFC, de: Digitale Speisekarte und NFC, fr: Menu numérique et NFC }
+kapsamOzet: { tr: "QR menü, baskılı menü, şifre korumalı özel baskılı NFC kart", en: "QR menus, printed menus, password-protected custom-printed NFC cards", es: "Menú QR, menú impreso, tarjeta NFC con impresión personalizada y protegida con contraseña", de: "QR-Speisekarte, gedruckte Speisekarte, passwortgeschützte und individuell bedruckte NFC-Karte", fr: "Menu QR code, menu imprimé, carte NFC imprimée sur mesure et protégée par mot de passe" }
+seoBaslik: { tr: "QR Menü, Baskılı Menü ve NFC Kart", en: "QR Menus, Printed Menus and NFC Cards", es: "Menús QR, menús impresos y tarjetas NFC", de: "QR-Speisekarte, gedruckte Speisekarte und NFC-Karte", fr: "Menu QR code, menu imprimé et carte NFC" }
 aciklama:
   tr: "Kafe ve restoranlar için QR menü, baskılı menü tasarımı ve şifre korumalı, özel baskılı NFC kart."
   en: "QR menus, printed menu design and password-protected, custom-printed NFC cards for cafés and restaurants."
+  es: "Para cafeterías y restaurantes: menú QR, diseño de menú impreso y tarjeta NFC con impresión personalizada y protegida con contraseña."
+  de: QR-Speisekarten, Gestaltung gedruckter Speisekarten sowie passwortgeschützte, individuell bedruckte NFC-Karten für Cafés und Restaurants.
+  fr: Menu QR code, conception de menu imprimé et carte NFC imprimée sur mesure et protégée par mot de passe, pour les cafés et les restaurants.
 giris:
   tr: "onlinemenu-qr ürünümüzle kafe ve restoranlar için telefondan açılan QR menüyü, masaya konan baskılı menüyü ve telefona dokundurularak açılan, şifre korumalı özel baskılı NFC kartları hazırlıyoruz."
   en: "With our onlinemenu-qr product, we prepare QR menus that open on the phone, printed menus for the table, and password-protected custom-printed NFC cards that open with a tap, for cafés and restaurants."
+  es: Con nuestro producto onlinemenu-qr preparamos, para cafeterías y restaurantes, el menú QR que se abre en el teléfono, el menú impreso que se coloca en la mesa y tarjetas NFC con impresión personalizada y protegidas con contraseña, que se activan al acercarlas al teléfono.
+  de: Mit unserem Produkt onlinemenu-qr erstellen wir für Cafés und Restaurants QR-Speisekarten, die sich auf dem Smartphone öffnen, gedruckte Speisekarten für den Tisch sowie passwortgeschützte, individuell bedruckte NFC-Karten, deren Inhalt sich per Antippen mit dem Smartphone öffnet.
+  fr: Avec notre produit onlinemenu-qr, nous préparons pour les cafés et les restaurants un menu QR code consultable sur téléphone, un menu imprimé à poser sur les tables et des cartes NFC imprimées sur mesure et protégées par mot de passe, qui s’ouvrent d’un simple contact avec un téléphone.
 kimIcin:
   tr: "Menüsünü sık güncelleyen, fiyat değişikliklerinde yeniden baskı yaptırmak istemeyen kafe, restoran ve fırınlar için."
   en: "For cafés, restaurants and bakeries that update their menu often and don't want to reprint it every time prices change."
+  es: Para cafeterías, restaurantes y panaderías que actualizan su menú con frecuencia y no quieren volver a imprimirlo cada vez que cambian los precios.
+  de: Für Cafés, Restaurants und Bäckereien, die ihre Speisekarte häufig aktualisieren und sie bei Preisänderungen nicht jedes Mal neu drucken lassen möchten.
+  fr: Pour les cafés, restaurants et boulangeries qui mettent souvent leur menu à jour et ne veulent pas le faire réimprimer à chaque changement de prix.
 kapsam:
   tr:
     - "Telefondan açılan, kolay güncellenen QR menü"
@@ -29,6 +38,30 @@ kapsam:
     - "Panel for updating the menu"
     - "Menus in Turkish, English and Arabic, with separate menus per branch"
     - "NFC + QR table stands for Google reviews and Instagram"
+  es:
+    - Menú QR que se abre en el teléfono y se actualiza fácilmente
+    - Sitio web de menú propio para su local
+    - Diseño de menú impreso
+    - Tarjeta NFC con impresión personalizada y protegida con contraseña
+    - Panel para actualizar el menú
+    - Menú en turco, inglés y árabe, y menús distintos para cada sucursal
+    - Soportes de mesa con NFC + QR para reseñas de Google e Instagram
+  de:
+    - QR-Speisekarte, die sich auf dem Smartphone öffnet und leicht aktualisieren lässt
+    - Eigene Speisekarten-Website für Ihr Lokal
+    - Gestaltung gedruckter Speisekarten
+    - Passwortgeschützte, individuell bedruckte NFC-Karte
+    - Panel zum Aktualisieren der Speisekarte
+    - Speisekarte auf Türkisch, Englisch und Arabisch, eigene Speisekarten je Filiale
+    - Tischaufsteller mit NFC und QR-Code für Google-Bewertungen und Instagram
+  fr:
+    - Menu QR code consultable sur téléphone et facile à mettre à jour
+    - Site de menu dédié à votre établissement
+    - Conception de menu imprimé
+    - Carte NFC imprimée sur mesure et protégée par mot de passe
+    - Interface de mise à jour du menu
+    - Menu en turc, en anglais et en arabe, menus distincts par établissement
+    - Présentoirs de table NFC + QR pour les avis Google et Instagram
 surec:
   tr:
     - "Menünüzü, kategorilerinizi ve mekânınızın tarzını konuşuruz."
@@ -42,16 +75,43 @@ surec:
     - "We prepare the menu design and send it for your approval."
     - "We publish the menu and prepare the QR codes and cards."
     - "We help with price and product updates."
+  es:
+    - Hablamos sobre su menú, sus categorías y el estilo de su local.
+    - Concretamos el alcance y las cantidades, y le enviamos un presupuesto.
+    - Preparamos el diseño del menú y lo sometemos a su aprobación.
+    - Publicamos el menú y preparamos los códigos QR y las tarjetas.
+    - Le ayudamos con las actualizaciones de precios y productos.
+  de:
+    - Wir besprechen Ihre Speisekarte, Ihre Kategorien und den Stil Ihres Lokals.
+    - Wir klären Umfang und Stückzahlen und erstellen ein Angebot.
+    - Wir gestalten die Speisekarte und legen Ihnen den Entwurf zur Freigabe vor.
+    - Wir schalten die Speisekarte live und erstellen die QR-Codes und Karten.
+    - Bei der Aktualisierung von Preisen und Produkten unterstützen wir Sie.
+  fr:
+    - Nous discutons de votre menu, de vos catégories et du style de votre établissement.
+    - Nous précisons le périmètre et les quantités, puis nous vous envoyons un devis.
+    - Nous préparons la maquette du menu et la soumettons à votre validation.
+    - Nous mettons le menu en ligne et préparons les QR codes et les cartes.
+    - Nous vous accompagnons lors des mises à jour de prix et de produits.
 sss:
-  - soru: { tr: "Fiyatları kendim güncelleyebilir miyim?", en: "Can I update prices myself?" }
+  - soru: { tr: "Fiyatları kendim güncelleyebilir miyim?", en: "Can I update prices myself?", es: ¿Puedo actualizar los precios por mi cuenta?, de: Kann ich die Preise selbst aktualisieren?, fr: Puis-je mettre à jour les prix moi-même ? }
     cevap:
       tr: "Evet. Menü panelinden ürün ve fiyatları güncelleyebilirsiniz. Değişiklik QR menüde hemen görünür."
       en: "Yes. You can update products and prices from the menu panel. Changes appear in the QR menu right away."
-  - soru: { tr: "NFC kart nasıl çalışıyor?", en: "How does the NFC card work?" }
+      es: Sí. Puede actualizar productos y precios desde el panel del menú. Los cambios se ven de inmediato en el menú QR.
+      de: Ja. Im Speisekarten-Panel können Sie Produkte und Preise aktualisieren. Änderungen erscheinen sofort in der QR-Speisekarte.
+      fr: Oui. Vous pouvez mettre à jour les produits et les prix depuis l’interface du menu. Les modifications apparaissent immédiatement dans le menu QR code.
+  - soru: { tr: "NFC kart nasıl çalışıyor?", en: "How does the NFC card work?", es: ¿Cómo funciona la tarjeta NFC?, de: Wie funktioniert die NFC-Karte?, fr: Comment fonctionne la carte NFC ? }
     cevap:
       tr: "Kart, telefona dokundurulduğunda menüyü veya tanımlı sayfayı açar. Kartın ayarı şifre korumalıdır, başkası tarafından değiştirilemez."
       en: "When tapped with a phone, the card opens the menu or another set page. The card's settings are password-protected, so others cannot change them."
-  - soru: { tr: "Birden fazla şubem var, her biri için ayrı menü olur mu?", en: "I have several locations. Can each have its own menu?" }
+      es: Al acercar la tarjeta a un teléfono, se abre el menú o la página que se haya configurado. La configuración de la tarjeta está protegida con contraseña y nadie más puede modificarla.
+      de: Beim Antippen mit dem Smartphone öffnet die Karte die Speisekarte oder eine festgelegte Seite. Die Einstellung der Karte ist passwortgeschützt und kann nicht von anderen geändert werden.
+      fr: "Lorsqu’elle est approchée d’un téléphone, la carte ouvre le menu ou la page configurée. Ses réglages sont protégés par mot de passe : personne d’autre ne peut les modifier."
+  - soru: { tr: "Birden fazla şubem var, her biri için ayrı menü olur mu?", en: "I have several locations. Can each have its own menu?", es: Tengo varias sucursales. ¿Puede cada una tener su propio menú?, de: Ich habe mehrere Filialen. Kann jede Filiale eine eigene Speisekarte bekommen?, fr: J’ai plusieurs établissements. Chacun peut-il avoir son propre menu ? }
     cevap:
       tr: "Evet. Her mekân için ayrı menü ve ayrı QR kod hazırlanabilir."
       en: "Yes. Each venue can have its own menu and QR code."
+      es: Sí. Se puede preparar un menú y un código QR distintos para cada local.
+      de: Ja. Für jeden Standort lassen sich eine eigene Speisekarte und ein eigener QR-Code erstellen.
+      fr: Oui. Chaque établissement peut avoir son propre menu et son propre QR code.

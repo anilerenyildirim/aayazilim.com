@@ -1,0 +1,51 @@
+---
+/**
+ * Almanca, Fransızca ve İspanyolca sayfalar (TR ve EN'in kendi rota dosyaları var).
+ * Yollar src/i18n ROTALAR ile hizmet/proje slug'larından üretilir.
+ */
+import type { GetStaticPaths } from 'astro';
+import AnaSayfa from '../sayfalar/AnaSayfa.astro';
+import HizmetlerListe from '../sayfalar/HizmetlerListe.astro';
+import HizmetDetay from '../sayfalar/HizmetDetay.astro';
+import ProjelerListe from '../sayfalar/ProjelerListe.astro';
+import ProjeDetay from '../sayfalar/ProjeDetay.astro';
+import Hakkimizda from '../sayfalar/Hakkimizda.astro';
+import Iletisim from '../sayfalar/Iletisim.astro';
+import Yasal from '../sayfalar/Yasal.astro';
+import Bulunamadi from '../sayfalar/Bulunamadi.astro';
+import { ROTALAR, hizmetYolu, hizmetleriAl, projeYolu } from '../i18n';
+import { projeleriAl } from '../lib/projeler';
+
+export const getStaticPaths = (async () => {
+  // getStaticPaths ayrı çalışır: dosya düzeyindeki sabitleri göremez, burada tanımlı olmalı.
+  const EK_DILLER = ['de', 'fr', 'es'] as const;
+  const param = (u: string) => u.replace(/^\/|\/$/g, '');
+  const hizmetler = await hizmetleriAl();
+  const projeler = await projeleriAl();
+  return EK_DILLER.flatMap((dil) => [
+    { params: { yol: param(ROTALAR.anasayfa[dil]) }, props: { tur: 'anasayfa' as const, dil } },
+    { params: { yol: param(ROTALAR.hizmetler[dil]) }, props: { tur: 'hizmetler' as const, dil } },
+    ...hizmetler.map((hizmet) => ({ params: { yol: param(hizmetYolu(hizmet, dil)) }, props: { tur: 'hizmet' as const, dil, hizmet } })),
+    { params: { yol: param(ROTALAR.projeler[dil]) }, props: { tur: 'projeler' as const, dil } },
+    ...projeler.map((proje) => ({ params: { yol: param(projeYolu(proje.slug, dil)) }, props: { tur: 'proje' as const, dil, proje } })),
+    { params: { yol: param(ROTALAR.hakkimizda[dil]) }, props: { tur: 'hakkimizda' as const, dil } },
+    { params: { yol: param(ROTALAR.iletisim[dil]) }, props: { tur: 'iletisim' as const, dil } },
+    { params: { yol: param(ROTALAR.kvkk[dil]) }, props: { tur: 'kvkk' as const, dil } },
+    { params: { yol: param(ROTALAR.gizlilik[dil]) }, props: { tur: 'gizlilik' as const, dil } },
+    { params: { yol: param(ROTALAR.cerez[dil]) }, props: { tur: 'cerez' as const, dil } },
+    { params: { yol: `${dil}/404` }, props: { tur: '404' as const, dil } },
+  ]);
+}) satisfies GetStaticPaths;
+
+const p = Astro.props;
+---
+
+{p.tur === 'anasayfa' && <AnaSayfa dil={p.dil} />}
+{p.tur === 'hizmetler' && <HizmetlerListe dil={p.dil} />}
+{p.tur === 'hizmet' && <HizmetDetay dil={p.dil} hizmet={p.hizmet} />}
+{p.tur === 'projeler' && <ProjelerListe dil={p.dil} />}
+{p.tur === 'proje' && <ProjeDetay dil={p.dil} proje={p.proje} />}
+{p.tur === 'hakkimizda' && <Hakkimizda dil={p.dil} />}
+{p.tur === 'iletisim' && <Iletisim dil={p.dil} />}
+{(p.tur === 'kvkk' || p.tur === 'gizlilik' || p.tur === 'cerez') && <Yasal dil={p.dil} sayfa={p.tur} />}
+{p.tur === '404' && <Bulunamadi dil={p.dil} />}

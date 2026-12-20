@@ -11,6 +11,6 @@ whatsapp: "TEYİT: WhatsApp hattı hangi numara (yalnızca rakam, 90 ile başlay
 sosyal: []
 kurucular:
   - ad: "Anıl Eren YILDIRIM"
-    rol: { tr: "Kurucu, Proje Yöneticisi", en: "Founder, Project Manager" }
+    rol: { tr: "Kurucu, Proje Yöneticisi", en: "Founder, Project Manager", es: "Founder, dirección de proyectos", de: "Founder, Projektleitung", fr: "Founder, gestion de projet" }
   - ad: "Alperen GÖKDUMAN"
-    rol: { tr: "Kurucu Ortak, Yazılım Geliştirici", en: "Co-Founder, Software Developer" }
+    rol: { tr: "Kurucu Ortak, Yazılım Geliştirici", en: "Co-Founder, Software Developer", es: "Co-Founder, desarrollo de software", de: "Co-Founder, Softwareentwicklung", fr: "Co-Founder, développement logiciel" }

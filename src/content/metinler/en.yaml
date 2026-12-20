@@ -1,9 +1,7 @@
 genel:
   siteAdi: "A&A Yazılım"
   dilKodu: "en"
-  digerDil: "Türkçe"
-  digerDilKisa: "TR"
-  digerDilEtiket: "This page in Turkish"
+  dilMenu: "Choose language"
   icerigeGec: "Skip to content"
   anaSayfa: "Home"
   menuAc: "Menu"
@@ -14,6 +12,7 @@ genel:
     hakkimizda: "About"
     iletisim: "Contact"
   teklifAl: "Get a quote"
+  koyuTema: "Dark theme"
   whatsapp: "Message us on WhatsApp"
   yeniSekme: "(opens in a new tab)"
   yerTutucu: "Screenshot to be added"
@@ -55,6 +54,14 @@ anasayfa:
   seoAciklama: "A&A Yazılım builds websites, online stores, admin panels and business software for companies. See our projects and get a quote."
   acilis:
     baslik: "We build the software your business uses every day."
+    donenOnce: "We build"
+    donenler:
+      - "the software"
+      - "the website"
+      - "the online store"
+      - "the admin panel"
+      - "the booking system"
+    donenSonra: "your business uses every day."
     aciklama: "Websites, online stores, admin panels and appointment systems. We write the scope with you, send the design for your approval and maintain it after launch."
     ikincil: "See projects"
   bant:
@@ -66,13 +73,6 @@ anasayfa:
     - "WhatsApp automation"
     - "QR menus"
     - "Interactive presentations"
-  vitrin:
-    etiket: "Screens from our projects"
-    rolTanimi: "screen showcase"
-    slaytTanimi: "project"
-    sec: "Show {ad} screens"
-    durdur: "Pause the screen showcase"
-    oynat: "Play the screen showcase"
   oneCikan:
     baslik: "Our projects"
     aciklama: "Some of the work we've done for clients and the products we build ourselves."

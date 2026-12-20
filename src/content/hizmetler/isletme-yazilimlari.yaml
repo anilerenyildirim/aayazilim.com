@@ -1,17 +1,26 @@
 sira: 4
-yol: { tr: isletme-yazilimlari, en: business-software }
-ad: { tr: "İşletme Yazılımları (SaaS)", en: "Business Software (SaaS)" }
-kapsamOzet: { tr: "Randevu/rezervasyon, restoran POS", en: "Appointments and bookings, restaurant POS" }
-seoBaslik: { tr: "Randevu ve Restoran POS Yazılımı", en: "Appointment and Restaurant POS Software" }
+yol: { tr: isletme-yazilimlari, en: business-software, es: software-de-gestion, de: unternehmenssoftware, fr: logiciels-metier }
+ad: { tr: "İşletme Yazılımları (SaaS)", en: "Business Software (SaaS)", es: Software de gestión (SaaS), de: Unternehmenssoftware (SaaS), fr: Logiciels métier (SaaS) }
+kapsamOzet: { tr: "Randevu/rezervasyon, restoran POS", en: "Appointments and bookings, restaurant POS", es: "Citas y reservas, POS para restaurantes", de: "Termine und Reservierungen, POS für Restaurants", fr: "Rendez-vous et réservations, POS pour restaurants" }
+seoBaslik: { tr: "Randevu ve Restoran POS Yazılımı", en: "Appointment and Restaurant POS Software", es: Software de citas y POS para restaurantes, de: Terminsoftware und POS für Restaurants, fr: Logiciel de rendez-vous et POS pour restaurants }
 aciklama:
   tr: "Kendi geliştirdiğimiz işletme yazılımları: hizmet işletmeleri için randevu ve sıra yönetimi, restoranlar için POS."
   en: "Business software we build ourselves: appointment and queue management for service businesses, and POS for restaurants."
+  es: "Software de gestión desarrollado por nosotros: citas y turnos para negocios de servicios, y POS para restaurantes."
+  de: "Von uns selbst entwickelte Unternehmenssoftware: Termin- und Warteschlangenverwaltung für Dienstleistungsbetriebe, POS für Restaurants."
+  fr: "Des logiciels métier que nous développons nous-mêmes : gestion des rendez-vous et de la file d’attente pour les entreprises de services, POS pour les restaurants."
 giris:
   tr: "Kendi geliştirdiğimiz ve işletmelerin abonelikle kullandığı yazılımlar: hizmet işletmeleri için randevu ve sıra yönetimi, restoranlar için sipariş ve kasa sistemi."
   en: "Software we build ourselves and businesses use by subscription: appointment and queue management for service businesses, and an ordering and checkout system for restaurants."
+  es: "Software de desarrollo propio que los negocios usan mediante suscripción: gestión de citas y turnos para negocios de servicios, y un sistema de pedidos y caja para restaurantes."
+  de: "Software, die wir selbst entwickeln und die Unternehmen im Abonnement nutzen: Termin- und Warteschlangenverwaltung für Dienstleistungsbetriebe sowie ein Bestell- und Kassensystem für Restaurants."
+  fr: "Des logiciels que nous développons nous-mêmes et que les entreprises utilisent sur abonnement : gestion des rendez-vous et de la file d’attente pour les entreprises de services, système de commande et de caisse pour les restaurants."
 kimIcin:
   tr: "Randevuyla çalışan hizmet işletmeleri ve sipariş, mutfak ve kasayı tek sistemde toplamak isteyen restoran ve kafeler için."
   en: "For service businesses that work by appointment, and restaurants and cafés that want orders, kitchen and checkout in one system."
+  es: Para negocios de servicios que trabajan con cita previa, y para restaurantes y cafeterías que quieren reunir pedidos, cocina y caja en un solo sistema.
+  de: Für Dienstleistungsbetriebe, die mit Terminen arbeiten, und für Restaurants und Cafés, die Bestellungen, Küche und Kasse in einem System bündeln möchten.
+  fr: Pour les entreprises de services qui travaillent sur rendez-vous, et pour les restaurants et cafés qui veulent réunir commandes, cuisine et caisse dans un seul système.
 kapsam:
   tr:
     - "Randevu, sıra, müşteri, çalışan ve tahsilat yönetimi; WhatsApp ile otomatik randevu onayı ve hatırlatma (ORDER)"
@@ -23,6 +32,21 @@ kapsam:
     - "Waiter mobile app, kitchen display, checkout, QR ordering and payment solutions in partnership with Pavo (ORDER POS, in development)"
     - "Setup and initial configuration"
     - "Usage support"
+  es:
+    - Gestión de citas, turnos, clientes, empleados y cobros; confirmación y recordatorio automáticos de citas por WhatsApp (ORDER)
+    - Aplicación móvil para camareros, pantalla de cocina, caja, pedidos por QR y soluciones de pago en colaboración con Pavo (ORDER POS, en desarrollo)
+    - Puesta en marcha y configuración inicial
+    - Soporte durante el uso
+  de:
+    - Verwaltung von Terminen, Warteschlangen, Kunden, Mitarbeitern und Zahlungen; automatische Terminbestätigung und -erinnerung per WhatsApp (ORDER)
+    - Kellner-App, Küchenmonitor, Kasse, QR-Bestellung und Zahlungslösungen in Zusammenarbeit mit Pavo (ORDER POS, in Entwicklung)
+    - Einrichtung und Grundeinstellungen
+    - Support bei der Nutzung
+  fr:
+    - Gestion des rendez-vous, de la file d’attente, des clients, du personnel et des encaissements ; confirmation et rappel automatiques des rendez-vous sur WhatsApp (ORDER)
+    - Application mobile pour les serveurs, écran cuisine, caisse, commande par QR code et solutions de paiement en partenariat avec Pavo (ORDER POS, en développement)
+    - Mise en place et paramétrage initial
+    - Assistance à l’utilisation
 surec:
   tr:
     - "İşletmenizin nasıl çalıştığını ve ihtiyaçlarınızı konuşuruz."
@@ -36,16 +60,43 @@ surec:
     - "We open your account and enter your services and settings."
     - "We show your team how to use it."
     - "We provide support while you use it."
+  es:
+    - Hablamos sobre cómo funciona su negocio y qué necesita.
+    - Evaluamos juntos si el software se ajusta a su trabajo.
+    - Creamos su cuenta y registramos sus servicios y su configuración.
+    - Mostramos a su equipo cómo usarlo.
+    - Le damos soporte mientras lo usa.
+  de:
+    - Wir besprechen, wie Ihr Betrieb arbeitet und was Sie brauchen.
+    - Gemeinsam prüfen wir, ob die Software zu Ihrer Arbeit passt.
+    - Wir richten Ihr Konto ein und hinterlegen Ihre Dienstleistungen und Einstellungen.
+    - Wir weisen Ihr Team in die Nutzung ein.
+    - Während der Nutzung unterstützen wir Sie.
+  fr:
+    - Nous discutons du fonctionnement de votre entreprise et de vos besoins.
+    - Nous évaluons ensemble si le logiciel convient à votre activité.
+    - Nous créons votre compte et saisissons vos prestations et vos réglages.
+    - Nous montrons à votre équipe comment l’utiliser.
+    - Nous vous apportons notre assistance pendant l’utilisation.
 sss:
-  - soru: { tr: "Yazılımı kendi işletmeme göre uyarlayabilir misiniz?", en: "Can you adapt the software to my business?" }
+  - soru: { tr: "Yazılımı kendi işletmeme göre uyarlayabilir misiniz?", en: "Can you adapt the software to my business?", es: ¿Pueden adaptar el software a mi negocio?, de: Können Sie die Software an meinen Betrieb anpassen?, fr: Pouvez-vous adapter le logiciel à mon entreprise ? }
     cevap:
       tr: "Ayarlar işletmeye göre yapılır. Ayarların karşılamadığı ihtiyaçlar için özel yazılım geliştirme seçeneğini konuşabiliriz."
       en: "Settings are configured for each business. For needs the settings don't cover, we can discuss custom development."
-  - soru: { tr: "ORDER POS kullanıma açık mı?", en: "Is ORDER POS available?" }
+      es: La configuración se hace según cada negocio. Para necesidades que la configuración no cubre, podemos hablar de la opción de desarrollar software a medida.
+      de: Die Einstellungen werden auf den jeweiligen Betrieb abgestimmt. Für Anforderungen, die sich mit den Einstellungen nicht abdecken lassen, können wir über eine individuelle Softwareentwicklung sprechen.
+      fr: Le paramétrage est adapté à chaque entreprise. Pour les besoins que le paramétrage ne couvre pas, nous pouvons discuter d’un développement sur mesure.
+  - soru: { tr: "ORDER POS kullanıma açık mı?", en: "Is ORDER POS available?", es: ¿Está disponible ORDER POS?, de: Ist ORDER POS bereits verfügbar?, fr: ORDER POS est-il disponible ? }
     cevap:
       tr: "ORDER POS şu anda geliştiriliyor. Kullanıma açıldığında haber almak için bizimle iletişime geçebilirsiniz."
       en: "ORDER POS is currently in development. Contact us if you'd like to hear when it becomes available."
-  - soru: { tr: "Kurulum için ne gerekiyor?", en: "What is needed for setup?" }
+      es: ORDER POS está actualmente en desarrollo. Puede ponerse en contacto con nosotros para que le avisemos cuando esté disponible.
+      de: ORDER POS befindet sich derzeit in der Entwicklung. Wenn Sie informiert werden möchten, sobald ORDER POS verfügbar ist, können Sie sich gern bei uns melden.
+      fr: ORDER POS est actuellement en développement. Pour savoir quand il sera disponible, vous pouvez nous contacter.
+  - soru: { tr: "Kurulum için ne gerekiyor?", en: "What is needed for setup?", es: ¿Qué se necesita para la puesta en marcha?, de: Was wird für die Einrichtung benötigt?, fr: Que faut-il pour la mise en place ? }
     cevap:
       tr: "Hizmet listeniz, çalışma saatleriniz ve kullanıcı bilgileri gibi temel bilgiler. Kurulumu birlikte yapıyoruz."
       en: "Basic information such as your service list, opening hours and user details. We do the setup together."
+      es: Información básica, como su lista de servicios, su horario de atención y los datos de los usuarios. La puesta en marcha la hacemos juntos.
+      de: Grundlegende Angaben wie die Liste Ihrer Dienstleistungen, Ihre Öffnungszeiten und die Benutzerdaten. Die Einrichtung nehmen wir gemeinsam vor.
+      fr: Des informations de base, comme la liste de vos prestations, vos horaires d’ouverture et les informations des utilisateurs. Nous effectuons la mise en place avec vous.

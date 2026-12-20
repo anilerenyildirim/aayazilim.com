@@ -119,7 +119,7 @@ const kirintilar = [
               <ul class="mt-6 flex flex-wrap items-center gap-6">
                 {p.kullananlar.map((k) => {
                   const icerik = k.logo ? (
-                    <span class:list={['logo-karo', k.logoZemin === 'koyu' ? 'bg-marka' : 'bg-zemin-2']}>
+                    <span class:list={['logo-karo', k.logoZemin === 'koyu' ? 'bg-lacivert' : 'bg-zemin-2']}>
                       <Image src={k.logo} alt={k.ad} class="h-20 w-auto" loading="lazy" />
                     </span>
                   ) : (

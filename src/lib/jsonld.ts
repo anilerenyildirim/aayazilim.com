@@ -1,4 +1,4 @@
-import { SITE, teyitMi, type Dil } from '../i18n';
+import { SEMA_DIL, SITE, teyitMi, type Dil } from '../i18n';
 
 type Firma = {
   eposta: string;
@@ -29,7 +29,7 @@ export function kurumSemasi(f: Firma) {
     '@id': `${SITE}/#website`,
     url: `${SITE}/`,
     name: 'A&A Yazılım',
-    inLanguage: ['tr-TR', 'en'],
+    inLanguage: ['tr-TR', 'en', 'de', 'fr', 'es'],
     publisher: { '@id': `${SITE}/#organization` },
   };
   return [org, site];
@@ -55,7 +55,7 @@ export function hizmetSemasi(ad: string, aciklama: string, yol: string, dil: Dil
     name: ad,
     description: aciklama,
     url: `${SITE}${yol}`,
-    inLanguage: dil === 'tr' ? 'tr-TR' : 'en',
+    inLanguage: SEMA_DIL[dil],
     provider: { '@id': `${SITE}/#organization` },
   };
 }

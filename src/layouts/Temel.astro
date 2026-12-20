@@ -4,14 +4,14 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CerezSeridi from '../components/CerezSeridi.astro';
 import AcilisEkrani from '../components/AcilisEkrani.astro';
-import { SITE, firma, metinler, type Alternatifler, type Dil } from '../i18n';
+import { DILLER, HTML_DIL, OG_YEREL, SITE, firma, metinler, type Alternatifler, type Dil } from '../i18n';
 import { kurumSemasi, kirintiSemasi, jsonGuvenli, type Kirinti } from '../lib/jsonld';
 
 interface Props {
   dil: Dil;
   baslik: string;
   aciklama: string;
-  /** Sayfanın TR/EN yolları. Verilmezse canonical ve hreflang yazılmaz (404). */
+  /** Sayfanın tüm dillerdeki yolları. Verilmezse canonical ve hreflang yazılmaz (404). */
   alternatifler?: Alternatifler;
   kirintilar?: Kirinti[];
   ekSema?: Record<string, unknown>[];
@@ -44,12 +44,13 @@ const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---
 
 <!doctype html>
-<html lang={dil === 'tr' ? 'tr' : 'en'}>
+<html lang={HTML_DIL[dil]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Açılış ekranı kararı: oturumda ilk sayfa, hareket azaltılmamış. CSP'de bu script'in sha256 özeti var (scripts/csp-hash.mjs). -->
-    <script is:inline>try{if(!sessionStorage.getItem('aa-acilis')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-acilis','');sessionStorage.setItem('aa-acilis','1')}}catch{}</script>
+    <!-- Çizimden önce: tema (kayıtlı seçim ya da sistem) ve açılış ekranı kararı (oturumda ilk sayfa, hareket azaltılmamış).
+         CSP'de bu script'in sha256 özeti var (scripts/csp-hash.mjs). -->
+    <script is:inline>try{const d=document.documentElement;let t=localStorage.getItem('aa-tema');if(t!=='koyu'&&t!=='acik')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';d.setAttribute('data-tema',t);if(!sessionStorage.getItem('aa-acilis')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.setAttribute('data-acilis','');sessionStorage.setItem('aa-acilis','1')}}catch{}</script>
     <title>{sayfaBasligi}</title>
     <meta name="description" content={aciklama} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -57,8 +58,9 @@ const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     {
       alternatifler && (
         <>
-          <link rel="alternate" hreflang="tr" href={`${SITE}${alternatifler.tr}`} />
-          <link rel="alternate" hreflang="en" href={`${SITE}${alternatifler.en}`} />
+          {DILLER.map((d) => (
+            <link rel="alternate" hreflang={HTML_DIL[d]} href={`${SITE}${alternatifler[d]}`} />
+          ))}
           <link rel="alternate" hreflang="x-default" href={`${SITE}${alternatifler.tr}`} />
         </>
       )
@@ -83,8 +85,8 @@ const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A&A Yazılım" />
-    <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
-    <meta property="og:locale:alternate" content={dil === 'tr' ? 'en_US' : 'tr_TR'} />
+    <meta property="og:locale" content={OG_YEREL[dil]} />
+    {DILLER.filter((d) => d !== dil).map((d) => <meta property="og:locale:alternate" content={OG_YEREL[d]} />)}
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={jsonGuvenli(sema)} />
@@ -94,7 +96,7 @@ const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <AcilisEkrani />
     <a
       href="#icerik"
-      class="sr-only z-50 bg-marka px-4 py-3 text-beyaz focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+      class="sr-only z-50 bg-marka px-4 py-3 text-vurgu-metin focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
       >{m.genel.icerigeGec}</a
     >
     <Header dil={dil} m={m} alternatifler={alternatifler} />

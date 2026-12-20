@@ -1,15 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import Temel from '../layouts/Temel.astro';
-import Vitrin from '../components/Vitrin.astro';
+import DonenBaslik from '../components/DonenBaslik.astro';
+import NoktaIzgara from '../components/NoktaIzgara.astro';
 import ProjeGalerisi from '../components/ProjeGalerisi.astro';
 import Bant from '../components/Bant.astro';
 import AkisSeridi from '../components/AkisSeridi.astro';
 import { hizmetOnizlemeleri } from '../lib/onizleme';
-import DurumEtiketi from '../components/DurumEtiketi.astro';
 import TeklifCagrisi from '../components/TeklifCagrisi.astro';
-import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeYolu, rota, type Dil } from '../i18n';
-import { projeleriAl, urunMu, yerTutucuMu } from '../lib/projeler';
+import { ROTALAR, hizmetYolu, hizmetleriAl, metinler, rota, type Dil } from '../i18n';
+import { projeleriAl, yerTutucuMu } from '../lib/projeler';
 
 interface Props {
   dil: Dil;
@@ -18,22 +18,25 @@ const { dil } = Astro.props;
 const m = await metinler(dil);
 const a = m.anasayfa;
 const projeler = await projeleriAl();
-const oneCikanlar = projeler.filter((p) => p.oneCikan).slice(0, 4);
-const urunler = projeler.filter(urunMu);
 const hizmetler = await hizmetleriAl();
 const logolar = projeler.filter((p) => p.logoIzni && p.logo);
-// Vitrinde yalnızca gerçek ekran görüntüsü olan öne çıkan projeler döner.
-const vitrinProjeleri = oneCikanlar.filter((p) => !yerTutucuMu(p.kapak));
 // Galeride gerçek ekran görüntüsü olan tüm projeler.
 const galeriProjeleri = projeler.filter((p) => !yerTutucuMu(p.kapak));
 const onizlemeler = await hizmetOnizlemeleri();
 ---
 
 <Temel dil={dil} baslik={a.seoBaslik} aciklama={a.seoAciklama} alternatifler={rota('anasayfa')} tamBaslik>
-  <section class="acilis pt-12 pb-16 sm:pt-16 lg:pt-24 lg:pb-24" aria-labelledby="acilis-baslik">
-    <div class="kap">
-      <div class="max-w-[62rem]">
-        <h1 id="acilis-baslik" class="bas-dev giris-anim" style="--sira: 0">{a.acilis.baslik}</h1>
+  <section class="acilis relative overflow-hidden pt-16 pb-20 sm:pt-20 lg:pt-28 lg:pb-32" aria-labelledby="acilis-baslik">
+    <NoktaIzgara />
+    <div class="kap relative">
+      <div>
+        <DonenBaslik
+          tamMetin={a.acilis.baslik}
+          once={a.acilis.donenOnce}
+          donenler={a.acilis.donenler}
+          sonra={a.acilis.donenSonra}
+          class="giris-anim"
+        />
         <p class="giris giris-anim mt-6 lg:mt-8" style="--sira: 1">{a.acilis.aciklama}</p>
         <div class="giris-anim mt-8 flex flex-wrap gap-3 lg:mt-10" style="--sira: 2">
           <a href={ROTALAR.iletisim[dil]} class="dugme" data-miknatis>{m.genel.teklifAl}</a>
@@ -41,9 +44,6 @@ const onizlemeler = await hizmetOnizlemeleri();
         </div>
       </div>
 
-      <div class="giris-anim giris-anim-gorsel" style="--sira: 3">
-        <Vitrin dil={dil} m={m} projeler={vitrinProjeleri} />
-      </div>
     </div>
   </section>
 
@@ -76,44 +76,6 @@ const onizlemeler = await hizmetOnizlemeleri();
       </ul>
     </div>
   </section>
-
-  {
-    urunler.length > 0 && (
-      <section class="koyu bolum" aria-labelledby="urunler-baslik">
-        <div class="kap">
-          <div class="max-w-[46rem]">
-            <h2 id="urunler-baslik" class="bas-1">
-              {a.urunler.baslik}
-            </h2>
-            <p class="giris mt-5">{a.urunler.aciklama}</p>
-          </div>
-          <ul class="mt-14 grid gap-12 md:grid-cols-2 md:gap-x-12">
-            {urunler.map((p) => (
-              <li class="belir flex flex-col border-t border-beyaz pt-6">
-                <h3 class="bas-2">{p.ad}</h3>
-                <p class="mt-2 text-lg font-medium">{p.kisaAciklama[dil]}</p>
-                <DurumEtiketi durum={p.durum} m={m} class="mt-4 self-start" />
-                <p class="mt-5">{ce(p.ozet, dil)}</p>
-                {p.durumNotu && <p class="mt-3 font-medium">{p.durumNotu[dil]}</p>}
-                {p.kullananlar && p.kullananlar.length > 0 && (
-                  <p class="mt-3">
-                    {a.urunler.kullananlar} {p.kullananlar.map((k) => k.ad).join(', ')}
-                  </p>
-                )}
-                <span class="flex-1" />
-                <p class="mt-6">
-                  <a href={projeYolu(p.slug, dil)} class="baglanti inline-flex min-h-11 items-center font-medium">
-                    {a.urunler.incele}
-                    <span class="sr-only">: {p.ad}</span>
-                  </a>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
 
   <section class="bolum" aria-labelledby="surec-baslik">
     <div class="kap">

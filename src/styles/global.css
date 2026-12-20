@@ -60,14 +60,45 @@
   line-gap-override: 0%;
 }
 
-/* Kilitli marka token'ları (görev dokümanı 8. bölüm). Palette başka renk yok. */
+/* Renk token'ları. Açık tema görev dokümanının kilitli paleti; koyu tema aynı lacivertten türetildi
+   (docs/kararlar.md K22). --marka "vurgu"dur (düğme, çizgi, odak): açıkta lacivert, koyuda beyaz.
+   --lacivert her temada sabit marka laciverti (açılış ekranı, görsel kutusu). */
 :root {
+  color-scheme: light;
+  --lacivert: #020035;
   --marka: #020035;
+  --vurgu-metin: #ffffff;
+  --koyu-bolum: #020035;
   --zemin: #ffffff;
   --zemin-2: #f3f4f8;
   --murekkep: #020035;
   --metin-2: #4b5068;
   --cizgi: #dadde6;
+}
+html[data-tema='koyu'] {
+  color-scheme: dark;
+  --marka: #ffffff;
+  --vurgu-metin: #020035;
+  --koyu-bolum: #11105a;
+  --zemin: #020035;
+  --zemin-2: #0a0945;
+  --murekkep: #ffffff;
+  --metin-2: #b4b6d6;
+  --cizgi: #2e2d74;
+}
+/* JavaScript yoksa sistem tercihine uy */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tema]) {
+    color-scheme: dark;
+    --marka: #ffffff;
+    --vurgu-metin: #020035;
+    --koyu-bolum: #11105a;
+    --zemin: #020035;
+    --zemin-2: #0a0945;
+    --murekkep: #ffffff;
+    --metin-2: #b4b6d6;
+    --cizgi: #2e2d74;
+  }
 }
 
 @theme inline {
@@ -79,6 +110,9 @@
   --color-metin-2: var(--metin-2);
   --color-cizgi: var(--cizgi);
   --color-beyaz: #ffffff;
+  --color-vurgu-metin: var(--vurgu-metin);
+  --color-lacivert: var(--lacivert);
+  --color-koyu-bolum: var(--koyu-bolum);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -113,6 +147,16 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
+  /* Uzun bileşik kelimeler (özellikle Almanca) dar ekranda taşmasın: dile göre heceleme,
+     heceleme sözlüğü yoksa kelime kenarda kırılır. */
+  :is(h1, h2, h3, .bas-dev, .bas-1, .bas-2, .bas-3) {
+    overflow-wrap: break-word;
+  }
+  :lang(de) :is(h1, h2, h3, .bas-dev, .bas-1, .bas-2, .bas-3),
+  :lang(fr) :is(h1, h2, h3, .bas-dev, .bas-1, .bas-2, .bas-3),
+  :lang(es) :is(h1, h2, h3, .bas-dev, .bas-1, .bas-2, .bas-3) {
+    hyphens: auto;
+  }
   h3,
   h4 {
     font-weight: 500;
@@ -134,7 +178,7 @@
   }
   ::selection {
     background: var(--marka);
-    color: #ffffff;
+    color: var(--vurgu-metin);
   }
 }
 
@@ -198,7 +242,7 @@
     text-decoration: none;
     border: 2px solid var(--marka);
     background: var(--marka);
-    color: #ffffff;
+    color: var(--vurgu-metin);
   }
   .dugme:hover {
     text-decoration: underline;
@@ -211,7 +255,7 @@
   .koyu .dugme {
     background: #ffffff;
     border-color: #ffffff;
-    color: var(--marka);
+    color: var(--koyu-bolum);
   }
   .koyu .dugme-ikincil {
     background: transparent;
@@ -256,7 +300,7 @@
   }
 
   .koyu {
-    background: var(--marka);
+    background: var(--koyu-bolum);
     color: #ffffff;
   }
   /* Koyu bölümde palet dışı gri yok: tüm metin beyaz. */
@@ -497,4 +541,23 @@
 }
 [data-miknatis] {
   will-change: transform;
+}
+
+/* Tema geçişi: yeni tema düğmeden yayılan bir daireyle açılır (aynı sayfa View Transition). */
+html[data-tema-gecis]::view-transition-old(root) {
+  animation: none;
+}
+html[data-tema-gecis]::view-transition-new(root) {
+  animation: tema-daire 620ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+html[data-tema-gecis] .ust {
+  view-transition-name: none;
+}
+@keyframes tema-daire {
+  from {
+    clip-path: circle(0 at var(--tema-x, 50%) var(--tema-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tema-x, 50%) var(--tema-y, 0));
+  }
 }

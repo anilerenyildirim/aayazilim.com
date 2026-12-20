@@ -5,8 +5,12 @@ import { z } from 'astro/zod';
 /** "TEYİT: <ne lazım>" biçimindeki işaret. */
 export const teyit = z.string().regex(/^TEYİT: .+/, 'TEYİT değeri "TEYİT: <ne lazım>" biçiminde olmalı');
 
-const ceviri = z.object({ tr: z.string().min(1), en: z.string().min(1) });
-const ceviriListe = z.object({ tr: z.array(z.string().min(1)), en: z.array(z.string().min(1)) });
+// İki dilli değil beş dilli: her metin tüm dillerde zorunlu (eksik çeviri build'i durdurur).
+const metin = z.string().min(1);
+const liste = z.array(z.string().min(1));
+const ceviri = z.object({ tr: metin, en: metin, de: metin, fr: metin, es: metin });
+const ceviriListe = z.object({ tr: liste, en: liste, de: liste, fr: liste, es: liste });
+const slug = z.string().regex(/^[a-z0-9-]+$/);
 
 export const HIZMET_SLUGLARI = [
   'web-tasarim-ve-gelistirme',
@@ -25,7 +29,7 @@ const hizmetler = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/hizmetler' }),
   schema: z.object({
     sira: z.number().int(),
-    yol: z.object({ tr: z.enum(HIZMET_SLUGLARI), en: z.string().regex(/^[a-z0-9-]+$/) }),
+    yol: z.object({ tr: z.enum(HIZMET_SLUGLARI), en: slug, de: slug, fr: slug, es: slug }),
     ad: ceviri,
     kapsamOzet: ceviri,
     seoBaslik: ceviri,
@@ -118,15 +122,14 @@ const metinler = defineCollection({
     genel: z.strictObject({
       siteAdi: z.literal('A&A Yazılım'),
       dilKodu: s,
-      digerDil: s,
-      digerDilKisa: s,
-      digerDilEtiket: s,
+      dilMenu: s,
       icerigeGec: s,
       anaSayfa: s,
       menuAc: s,
       menuEtiket: s,
       menu: z.strictObject({ hizmetler: s, projeler: s, hakkimizda: s, iletisim: s }),
       teklifAl: s,
+      koyuTema: s,
       whatsapp: s,
       yeniSekme: s,
       yerTutucu: s,
@@ -140,9 +143,15 @@ const metinler = defineCollection({
     }),
     anasayfa: z.strictObject({
       ...seo,
-      acilis: z.strictObject({ baslik: s, aciklama: s, ikincil: s }),
+      acilis: z.strictObject({
+        baslik: s,
+        donenOnce: s,
+        donenler: z.array(s).min(2),
+        donenSonra: s,
+        aciklama: s,
+        ikincil: s,
+      }),
       bant: z.array(s).min(4),
-      vitrin: z.strictObject({ etiket: s, rolTanimi: s, slaytTanimi: s, sec: s, durdur: s, oynat: s }),
       oneCikan: z.strictObject({ baslik: s, aciklama: s, incele: s, tumu: s }),
       hizmetler: baslikAciklama,
       urunler: z.strictObject({ baslik: s, aciklama: s, incele: s, kullananlar: s }),

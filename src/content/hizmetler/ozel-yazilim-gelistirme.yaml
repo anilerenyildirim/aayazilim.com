@@ -1,17 +1,26 @@
 sira: 3
-yol: { tr: ozel-yazilim-gelistirme, en: custom-software-development }
-ad: { tr: "Özel Yazılım Geliştirme", en: "Custom Software Development" }
-kapsamOzet: { tr: "Yönetim paneli, CRM, iş takibi, WhatsApp entegrasyonu", en: "Admin panels, CRM, job tracking, WhatsApp integration" }
-seoBaslik: { tr: "Özel Yazılım: Yönetim Paneli, CRM, İş Takibi", en: "Custom Software: Admin Panels, CRM, Job Tracking" }
+yol: { tr: ozel-yazilim-gelistirme, en: custom-software-development, es: desarrollo-de-software-a-medida, de: individuelle-softwareentwicklung, fr: developpement-logiciel-sur-mesure }
+ad: { tr: "Özel Yazılım Geliştirme", en: "Custom Software Development", es: Desarrollo de software a medida, de: Individuelle Softwareentwicklung, fr: Développement logiciel sur mesure }
+kapsamOzet: { tr: "Yönetim paneli, CRM, iş takibi, WhatsApp entegrasyonu", en: "Admin panels, CRM, job tracking, WhatsApp integration", es: "Panel de administración, CRM, seguimiento de trabajos, integración con WhatsApp", de: "Verwaltungspanel, CRM, Auftragsverwaltung, WhatsApp-Integration", fr: "Interface de gestion, CRM, suivi d’activité, intégration WhatsApp" }
+seoBaslik: { tr: "Özel Yazılım: Yönetim Paneli, CRM, İş Takibi", en: "Custom Software: Admin Panels, CRM, Job Tracking", es: "Software a medida: panel de administración, CRM, seguimiento de trabajos", de: "Individualsoftware: Verwaltungspanel, CRM, Auftragsverwaltung", fr: "Logiciel sur mesure : interface de gestion, CRM, suivi d’activité" }
 aciklama:
   tr: "İşletmenizin kendi iş akışına göre yönetim paneli, müşteri takibi (CRM), iş takibi ve WhatsApp entegrasyonu geliştiriyoruz."
   en: "We build admin panels, customer tracking (CRM), job tracking and WhatsApp integrations around your own workflow."
+  es: Desarrollamos paneles de administración, seguimiento de clientes (CRM), seguimiento de trabajos e integración con WhatsApp según el flujo de trabajo de su empresa.
+  de: Wir entwickeln Verwaltungspanels, Kundenverwaltung (CRM), Auftragsverwaltung und WhatsApp-Integrationen, abgestimmt auf die Arbeitsabläufe Ihres Unternehmens.
+  fr: Nous développons une interface de gestion, un suivi des clients (CRM), un suivi d’activité et une intégration WhatsApp adaptés au fonctionnement de votre entreprise.
 giris:
   tr: "Hazır programlar iş akışınıza uymuyorsa, işi sizin yaptığınız gibi yöneten bir yazılım geliştiriyoruz: yönetim paneli, müşteri takibi, iş takibi ve WhatsApp entegrasyonu."
   en: "If off-the-shelf software doesn't fit the way you work, we build software that manages the work your way: admin panels, customer tracking, job tracking and WhatsApp integration."
+  es: "Si los programas estándar no se adaptan a su forma de trabajar, desarrollamos un software que gestiona el trabajo tal como usted lo hace: panel de administración, seguimiento de clientes, seguimiento de trabajos e integración con WhatsApp."
+  de: "Wenn Standardsoftware nicht zu Ihren Abläufen passt, entwickeln wir Software, die die Arbeit so abbildet, wie Sie sie erledigen: Verwaltungspanel, Kundenverwaltung, Auftragsverwaltung und WhatsApp-Integration."
+  fr: "Si les logiciels standard ne correspondent pas à votre façon de travailler, nous développons un logiciel qui gère le travail à votre manière : interface de gestion, suivi des clients, suivi d’activité et intégration WhatsApp."
 kimIcin:
   tr: "İşlerini tablolar, kâğıt notlar ve dağınık mesajlarla takip eden işletmeler için. Müşterilerini, işlerini ve ekibini tek ekrandan görmek isteyen firmalar için."
   en: "For businesses that track work with spreadsheets, paper notes and scattered messages, and for companies that want to see their customers, jobs and team on one screen."
+  es: Para negocios que llevan el seguimiento de su trabajo con hojas de cálculo, notas en papel y mensajes dispersos. Para empresas que quieren ver a sus clientes, sus trabajos y su equipo en una sola pantalla.
+  de: Für Unternehmen, die ihre Aufträge mit Tabellen, Notizzetteln und verstreuten Nachrichten verwalten. Für Firmen, die ihre Kunden, Aufträge und ihr Team in einer Ansicht sehen möchten.
+  fr: Pour les entreprises qui suivent leur activité avec des tableurs, des notes papier et des messages éparpillés, et pour celles qui veulent voir leurs clients, leur activité et leur équipe sur un seul écran.
 kapsam:
   tr:
     - "İşletmeye özel yönetim paneli"
@@ -27,6 +36,27 @@ kapsam:
     - "Notification and messaging integration with WhatsApp"
     - "Role-based user permissions"
     - "Connection to your existing website"
+  es:
+    - Panel de administración hecho para su negocio
+    - Registro y seguimiento de clientes (CRM)
+    - Seguimiento de trabajos, tareas y citas
+    - Integración de notificaciones y mensajes por WhatsApp
+    - Permisos de usuario según el rol
+    - Conexión con su sitio web actual
+  de:
+    - Verwaltungspanel, zugeschnitten auf Ihr Unternehmen
+    - Kundenerfassung und -verwaltung (CRM)
+    - Verwaltung von Aufträgen, Aufgaben und Terminen
+    - Integration von Benachrichtigungen und Nachrichten über WhatsApp
+    - Rollenbasierte Benutzerrechte
+    - Anbindung an die bestehende Website
+  fr:
+    - Interface de gestion conçue pour votre entreprise
+    - Enregistrement et suivi des clients (CRM)
+    - Suivi de l’activité, des tâches et des rendez-vous
+    - Intégration WhatsApp pour les notifications et les messages
+    - Droits d’accès des utilisateurs selon leur rôle
+    - Connexion avec votre site web existant
 surec:
   tr:
     - "Bugün işi nasıl yürüttüğünüzü adım adım dinleriz."
@@ -40,20 +70,50 @@ surec:
     - "We design the screens and send them for your approval."
     - "We build the software in parts and show you each stage."
     - "We roll it out with your team and continue with maintenance and improvements."
+  es:
+    - Escuchamos, paso a paso, cómo lleva hoy el trabajo.
+    - Definimos por escrito el alcance, es decir, lo que hará el software, y le enviamos un presupuesto.
+    - Preparamos el diseño de las pantallas y lo sometemos a su aprobación.
+    - Desarrollamos el software por partes y le mostramos cada etapa.
+    - Lo ponemos en marcha junto con su equipo y seguimos con el mantenimiento y las mejoras.
+  de:
+    - Wir hören uns Schritt für Schritt an, wie Sie Ihre Arbeit heute erledigen.
+    - Wir halten in einem schriftlichen Leistungsumfang fest, was die Software können soll, und erstellen ein Angebot.
+    - Wir gestalten die Bildschirmansichten und legen sie Ihnen zur Freigabe vor.
+    - Wir entwickeln die Software in Etappen und zeigen Ihnen in jeder Phase den Stand.
+    - Gemeinsam mit Ihrem Team nehmen wir die Software in Betrieb und kümmern uns weiter um Wartung und Weiterentwicklung.
+  fr:
+    - Nous vous écoutons décrire, étape par étape, votre façon de travailler aujourd’hui.
+    - Nous définissons par écrit le périmètre, c’est-à-dire ce que fera le logiciel, puis nous vous envoyons un devis.
+    - Nous préparons les maquettes des écrans et les soumettons à votre validation.
+    - Nous développons le logiciel pièce par pièce et vous le montrons à chaque étape.
+    - Nous le mettons en service avec votre équipe, puis nous poursuivons la maintenance et les évolutions.
 sss:
-  - soru: { tr: "Hazır bir program yerine neden özel yazılım?", en: "Why custom software instead of an off-the-shelf product?" }
+  - soru: { tr: "Hazır bir program yerine neden özel yazılım?", en: "Why custom software instead of an off-the-shelf product?", es: ¿Por qué software a medida en lugar de un programa estándar?, de: Warum Individualsoftware statt eines Standardprogramms?, fr: Pourquoi un logiciel sur mesure plutôt qu’un logiciel standard ? }
     cevap:
       tr: "Hazır program işinize uyuyorsa onu kullanmanızı öneririz. Özel yazılım, iş akışınız hazır programlara sığmadığında anlamlıdır."
       en: "If an off-the-shelf product fits your work, we'll recommend using it. Custom software makes sense when your workflow doesn't fit existing products."
-  - soru: { tr: "WhatsApp entegrasyonu ne işe yarar?", en: "What does WhatsApp integration do?" }
+      es: Si un programa estándar se adapta a su trabajo, le recomendamos usarlo. El software a medida tiene sentido cuando su flujo de trabajo no encaja en los programas estándar.
+      de: Wenn ein Standardprogramm zu Ihrer Arbeit passt, empfehlen wir Ihnen, es zu nutzen. Individualsoftware ist sinnvoll, wenn Ihre Abläufe nicht in Standardprogramme passen.
+      fr: Si un logiciel standard convient à votre activité, nous vous conseillons de l’utiliser. Un logiciel sur mesure se justifie lorsque votre façon de travailler ne correspond pas aux logiciels existants.
+  - soru: { tr: "WhatsApp entegrasyonu ne işe yarar?", en: "What does WhatsApp integration do?", es: ¿Para qué sirve la integración con WhatsApp?, de: Wozu dient die WhatsApp-Integration?, fr: À quoi sert l’intégration WhatsApp ? }
     cevap:
       tr: "Müşterilerinize ve ekibinize randevu, iş durumu gibi bilgileri WhatsApp üzerinden iletmenizi sağlar. Kurulumu WhatsApp'ın iş kurallarına göre yapılır."
       en: "It lets you send information such as appointments and job status to your customers and team over WhatsApp. It is set up according to WhatsApp's business rules."
-  - soru: { tr: "Verilerimiz kimde kalıyor?", en: "Who keeps our data?" }
+      es: Le permite enviar por WhatsApp a sus clientes y a su equipo información como citas o el estado de un trabajo. Se configura de acuerdo con las normas de WhatsApp para empresas.
+      de: Damit können Sie Informationen wie Termine oder den Auftragsstatus per WhatsApp an Ihre Kunden und Ihr Team senden. Die Einrichtung erfolgt nach den Regeln, die WhatsApp für Unternehmen vorgibt.
+      fr: Elle vous permet d’envoyer à vos clients et à votre équipe, par WhatsApp, des informations comme les rendez-vous ou l’avancement d’un dossier. Elle est configurée conformément aux règles de WhatsApp pour les entreprises.
+  - soru: { tr: "Verilerimiz kimde kalıyor?", en: "Who keeps our data?", es: ¿Quién conserva nuestros datos?, de: Bei wem liegen unsere Daten?, fr: Qui conserve nos données ? }
     cevap:
       tr: "Yazılımdaki veriler işletmenize aittir. Verilerin nerede tutulacağını ve nasıl yedekleneceğini kapsamda birlikte belirleriz."
       en: "The data in the software belongs to your business. We agree on where it is stored and how it is backed up as part of the scope."
-  - soru: { tr: "Yazılım bittikten sonra destek veriyor musunuz?", en: "Do you provide support after delivery?" }
+      es: Los datos del software pertenecen a su empresa. Al definir el alcance, decidimos juntos dónde se almacenarán y cómo se harán las copias de seguridad.
+      de: Die Daten in der Software gehören Ihrem Unternehmen. Wo sie gespeichert und wie sie gesichert werden, legen wir gemeinsam im Projektumfang fest.
+      fr: Les données du logiciel appartiennent à votre entreprise. Nous définissons ensemble, dans le périmètre du projet, où elles seront stockées et comment elles seront sauvegardées.
+  - soru: { tr: "Yazılım bittikten sonra destek veriyor musunuz?", en: "Do you provide support after delivery?", es: ¿Ofrecen soporte una vez terminado el software?, de: Bieten Sie nach der Fertigstellung Support an?, fr: Proposez-vous une assistance une fois le logiciel terminé ? }
     cevap:
       tr: "Evet. Bakım, hata düzeltme ve yeni özellikler için bir çalışma düzeni belirleriz."
       en: "Yes. We agree on a routine for maintenance, bug fixes and new features."
+      es: Sí. Acordamos una forma de trabajo para el mantenimiento, la corrección de errores y las nuevas funciones.
+      de: Ja. Für Wartung, Fehlerbehebung und neue Funktionen vereinbaren wir ein festes Vorgehen.
+      fr: Oui. Nous convenons d’une organisation pour la maintenance, la correction des bugs et les nouvelles fonctionnalités.

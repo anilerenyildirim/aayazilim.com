@@ -21,6 +21,7 @@ These are needed for the site to work and stay secure, and do not depend on your
 | Name | Purpose | Where it is stored | Duration |
 |---|---|---|---|
 | `aa-cerez-tercihi` | Remembers your choice in this strip so it does not appear on every page | Your browser's local storage (localStorage), not a cookie | 12 months; then you are asked again |
+| `aa-tema` | Remembers the light or dark theme you chose | Your browser's local storage (localStorage), not a cookie | Until you change it |
 | Cloudflare Turnstile | Protects the contact form against automated submissions; loaded only on the contact page | Cloudflare's own domain (challenges.cloudflare.com) | As set by Cloudflare |
 | Cloudflare security cookies (e.g. `__cf_bm`) | Cloudflare, which hosts the site, may use them when needed to tell malicious traffic apart | Cookie | Up to 30 minutes |
 

@@ -1,9 +1,7 @@
 genel:
   siteAdi: "A&A Yazılım"
   dilKodu: "tr-TR"
-  digerDil: "English"
-  digerDilKisa: "EN"
-  digerDilEtiket: "Sayfanın İngilizcesi"
+  dilMenu: "Dil seçin"
   icerigeGec: "İçeriğe geç"
   anaSayfa: "Ana sayfa"
   menuAc: "Menü"
@@ -14,6 +12,7 @@ genel:
     hakkimizda: "Hakkımızda"
     iletisim: "İletişim"
   teklifAl: "Teklif al"
+  koyuTema: "Koyu tema"
   whatsapp: "WhatsApp'tan yazın"
   yeniSekme: "(yeni sekmede açılır)"
   yerTutucu: "Ekran görüntüsü eklenecek"
@@ -55,6 +54,14 @@ anasayfa:
   seoAciklama: "A&A Yazılım işletmeler için web sitesi, e-ticaret mağazası, yönetim paneli ve işletme yazılımları geliştirir. Projelerimizi inceleyin, teklif alın."
   acilis:
     baslik: "İşletmenizin her gün kullandığı yazılımı yapıyoruz."
+    donenOnce: "İşletmenizin her gün kullandığı"
+    donenler:
+      - "yazılımı"
+      - "web sitesini"
+      - "e-ticaret mağazasını"
+      - "yönetim panelini"
+      - "randevu sistemini"
+    donenSonra: "yapıyoruz."
     aciklama: "Web sitesi, e-ticaret mağazası, yönetim paneli ve randevu sistemi. Kapsamı birlikte yazıyor, tasarımı onayınıza sunuyor, yayından sonra da bakımını yapıyoruz."
     ikincil: "Projeleri gör"
   bant:
@@ -66,13 +73,6 @@ anasayfa:
     - "WhatsApp otomasyonu"
     - "QR menü"
     - "İnteraktif sunumlar"
-  vitrin:
-    etiket: "Projelerimizden ekranlar"
-    rolTanimi: "ekran gösterisi"
-    slaytTanimi: "proje"
-    sec: "{ad} ekranlarını göster"
-    durdur: "Ekran gösterisini durdur"
-    oynat: "Ekran gösterisini başlat"
   oneCikan:
     baslik: "Projelerimiz"
     aciklama: "Müşterilerimiz için yaptığımız ve kendi geliştirdiğimiz işlerden bazıları."

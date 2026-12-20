@@ -1,17 +1,26 @@
 sira: 2
-yol: { tr: e-ticaret-cozumleri, en: e-commerce-solutions }
-ad: { tr: "E-Ticaret Çözümleri", en: "E-Commerce Solutions" }
-kapsamOzet: { tr: "Mağaza, yönetim paneli, Trendyol, Hepsiburada ve N11 entegrasyonu", en: "Online stores, admin panels, Trendyol, Hepsiburada and N11 integration" }
-seoBaslik: { tr: "E-Ticaret Sitesi ve Pazaryeri Entegrasyonu", en: "E-Commerce Store and Marketplace Integration" }
+yol: { tr: e-ticaret-cozumleri, en: e-commerce-solutions, es: soluciones-de-comercio-electronico, de: e-commerce-loesungen, fr: solutions-e-commerce }
+ad: { tr: "E-Ticaret Çözümleri", en: "E-Commerce Solutions", es: Soluciones de comercio electrónico, de: E-Commerce-Lösungen, fr: Solutions e-commerce }
+kapsamOzet: { tr: "Mağaza, yönetim paneli, Trendyol, Hepsiburada ve N11 entegrasyonu", en: "Online stores, admin panels, Trendyol, Hepsiburada and N11 integration", es: "Tienda en línea, panel de administración, integración con Trendyol, Hepsiburada y N11", de: "Onlineshop, Verwaltungspanel, Integration von Trendyol, Hepsiburada und N11", fr: "Boutique en ligne, interface de gestion, intégration Trendyol, Hepsiburada et N11" }
+seoBaslik: { tr: "E-Ticaret Sitesi ve Pazaryeri Entegrasyonu", en: "E-Commerce Store and Marketplace Integration", es: Tienda en línea e integración con marketplaces, de: Onlineshop und Marktplatz-Integration, fr: Site e-commerce et intégration aux places de marché }
 aciklama:
   tr: "E-ticaret mağazası, yönetim paneli ve Trendyol, Hepsiburada, N11 başta olmak üzere pazaryeri entegrasyonları. Tüm satış kanallarınızı tek panelden yönetin."
   en: "An online store, an admin panel and integrations with marketplaces such as Trendyol, Hepsiburada and N11. Manage all your sales channels from one panel."
+  es: Tienda en línea, panel de administración e integraciones con marketplaces, en especial Trendyol, Hepsiburada y N11. Gestione todos sus canales de venta desde un solo panel.
+  de: Onlineshop, Verwaltungspanel und Marktplatz-Integrationen, allen voran Trendyol, Hepsiburada und N11. Verwalten Sie alle Ihre Vertriebskanäle über ein einziges Panel.
+  fr: Boutique en ligne, interface de gestion et intégrations aux places de marché, notamment Trendyol, Hepsiburada et N11. Gérez tous vos canaux de vente depuis une seule interface.
 giris:
   tr: "Ürünlerinizi internetten satmanız için mağaza sitesi ve siparişleri, ürünleri, stoğu yöneteceğiniz bir panel kuruyoruz. Trendyol, Hepsiburada ve N11 başta olmak üzere pazaryerlerini bu panele bağlıyoruz; mağazanızı ve pazaryerlerini tek yerden yönetiyorsunuz."
   en: "We build a store for selling your products online, and a panel for managing orders, products and stock. We connect marketplaces such as Trendyol, Hepsiburada and N11 to this panel, so you manage your store and marketplaces in one place."
+  es: Creamos una tienda en línea para que venda sus productos por internet y un panel para gestionar los pedidos, los productos y el stock. Conectamos a este panel los marketplaces, en especial Trendyol, Hepsiburada y N11; así gestiona su tienda y los marketplaces desde un solo lugar.
+  de: Damit Sie Ihre Produkte online verkaufen können, bauen wir einen Onlineshop und ein Panel auf, in dem Sie Bestellungen, Produkte und Lagerbestand verwalten. Marktplätze, allen voran Trendyol, Hepsiburada und N11, binden wir an dieses Panel an; so verwalten Sie Ihren Shop und die Marktplätze an einem Ort.
+  fr: "Nous mettons en place une boutique en ligne pour vendre vos produits et une interface pour gérer les commandes, les produits et les stocks. Nous connectons à cette interface les places de marché, notamment Trendyol, Hepsiburada et N11 : vous gérez votre boutique et les places de marché depuis un seul endroit."
 kimIcin:
   tr: "Ürünlerini internetten satmak isteyen üreticiler, markalar ve mağazalar için. Pazaryerlerinde satış yapan ve mağazasıyla pazaryerlerini tek panelden yönetmek isteyen işletmeler için de uygundur."
   en: "For manufacturers, brands and shops that want to sell online, including businesses that sell on marketplaces and want to manage their store and marketplaces from one panel."
+  es: Para fabricantes, marcas y tiendas que quieren vender sus productos por internet. También es adecuado para negocios que venden en marketplaces y quieren gestionar su tienda y los marketplaces desde un solo panel.
+  de: Für Hersteller, Marken und Geschäfte, die ihre Produkte online verkaufen möchten. Auch geeignet für Unternehmen, die auf Marktplätzen verkaufen und ihren Shop und die Marktplätze über ein einziges Panel verwalten möchten.
+  fr: Pour les fabricants, les marques et les commerces qui veulent vendre leurs produits en ligne. Ce service convient aussi aux entreprises qui vendent sur les places de marché et veulent gérer leur boutique et ces places de marché depuis une seule interface.
 kapsam:
   tr:
     - "Ürün listeleme, kategori ve ürün detay sayfaları"
@@ -29,6 +38,30 @@ kapsam:
     - "Marketplace integrations, including Trendyol, Hepsiburada and N11"
     - "Syncing products, stock and prices with marketplaces, and collecting marketplace orders in the panel"
     - "Mobile-friendly store design"
+  es:
+    - Listado de productos, páginas de categoría y de detalle de producto
+    - Carrito y proceso de compra
+    - Integración con la pasarela de pago
+    - Panel de gestión de pedidos, productos y stock
+    - Integraciones con marketplaces, en especial Trendyol, Hepsiburada y N11
+    - Sincronización de productos, stock y precios con los marketplaces, y centralización de los pedidos de los marketplaces en el panel
+    - Diseño de tienda adaptado a dispositivos móviles
+  de:
+    - Produktlisten, Kategorie- und Produktdetailseiten
+    - Warenkorb und Bestellablauf
+    - Integration des Zahlungsanbieters
+    - Verwaltungspanel für Bestellungen, Produkte und Lagerbestand
+    - Marktplatz-Integrationen, allen voran Trendyol, Hepsiburada und N11
+    - Abgleich von Produkten, Lagerbestand und Preisen mit den Marktplätzen; Bündelung der Marktplatz-Bestellungen im Panel
+    - Mobilfreundliches Shop-Design
+  fr:
+    - Listes de produits, pages de catégories et fiches produits
+    - Panier et tunnel de commande
+    - Intégration de la solution de paiement
+    - Interface de gestion des commandes, des produits et des stocks
+    - Intégrations aux places de marché, notamment Trendyol, Hepsiburada et N11
+    - Synchronisation des produits, des stocks et des prix avec les places de marché, et centralisation des commandes des places de marché dans l’interface
+    - Design de boutique adapté aux mobiles
 surec:
   tr:
     - "Ürünlerinizi, satış şeklinizi, kullandığınız ödeme altyapısını ve satış yaptığınız pazaryerlerini konuşuruz."
@@ -42,20 +75,50 @@ surec:
     - "We prepare the store design and send it for your approval."
     - "We build the store, the panel and the marketplace integrations, then upload the products together."
     - "We test the flow with test orders, then launch."
+  es:
+    - Hablamos sobre sus productos, su forma de vender, la pasarela de pago que utiliza y los marketplaces en los que vende.
+    - Definimos por escrito el alcance de la tienda y del panel, y le enviamos un presupuesto.
+    - Preparamos el diseño de la tienda y lo sometemos a su aprobación.
+    - Desarrollamos la tienda, el panel y las integraciones con los marketplaces, y cargamos los productos junto con usted.
+    - Probamos el proceso con pedidos de prueba y después publicamos la tienda.
+  de:
+    - Wir besprechen Ihre Produkte, Ihre Vertriebsweise, Ihren Zahlungsanbieter und die Marktplätze, auf denen Sie verkaufen.
+    - Wir halten den Umfang von Shop und Panel schriftlich fest und erstellen ein Angebot.
+    - Wir gestalten den Shop und legen Ihnen das Design zur Freigabe vor.
+    - Wir entwickeln den Shop, das Panel und die Marktplatz-Integrationen und pflegen die Produkte gemeinsam mit Ihnen ein.
+    - Wir prüfen den Ablauf mit Testbestellungen und schalten den Shop danach live.
+  fr:
+    - Nous discutons de vos produits, de votre façon de vendre, de la solution de paiement que vous utilisez et des places de marché sur lesquelles vous vendez.
+    - Nous définissons par écrit le périmètre de la boutique et de l’interface, puis nous vous envoyons un devis.
+    - Nous préparons la maquette de la boutique et la soumettons à votre validation.
+    - Nous développons la boutique, l’interface et les intégrations aux places de marché, puis nous ajoutons les produits avec vous.
+    - Après avoir testé le parcours avec des commandes test, nous mettons la boutique en ligne.
 sss:
-  - soru: { tr: "Hangi ödeme altyapılarıyla çalışıyorsunuz?", en: "Which payment providers do you work with?" }
+  - soru: { tr: "Hangi ödeme altyapılarıyla çalışıyorsunuz?", en: "Which payment providers do you work with?", es: ¿Con qué pasarelas de pago trabajan?, de: Mit welchen Zahlungsanbietern arbeiten Sie?, fr: Avec quelles solutions de paiement travaillez-vous ? }
     cevap:
       tr: "Firmanızın anlaşma yaptığı ödeme kuruluşuna göre entegrasyon yapıyoruz. Bunu görüşmede birlikte netleştiriyoruz."
       en: "We integrate with the payment provider your company has an agreement with. We confirm this together in our first meeting."
-  - soru: { tr: "Ürünleri kim yüklüyor?", en: "Who uploads the products?" }
+      es: Hacemos la integración con el proveedor de pagos con el que su empresa tenga un acuerdo. Lo concretamos juntos en la reunión.
+      de: Wir binden den Zahlungsdienstleister an, mit dem Ihr Unternehmen einen Vertrag hat. Das klären wir gemeinsam im Gespräch.
+      fr: Nous réalisons l’intégration avec le prestataire de paiement auprès duquel votre entreprise a souscrit un contrat. Nous le précisons ensemble lors de notre échange.
+  - soru: { tr: "Ürünleri kim yüklüyor?", en: "Who uploads the products?", es: ¿Quién carga los productos?, de: Wer pflegt die Produkte ein?, fr: Qui ajoute les produits ? }
     cevap:
       tr: "Panel sayesinde ürünleri siz yükleyip güncelleyebilirsiniz. İlk yüklemeyi birlikte yapabiliriz."
       en: "With the panel you can add and update products yourself. We can do the first upload together."
-  - soru: { tr: "Siparişleri nasıl takip ederim?", en: "How do I track orders?" }
+      es: Con el panel, puede cargar y actualizar los productos por su cuenta. La primera carga podemos hacerla juntos.
+      de: Über das Panel können Sie Produkte selbst einpflegen und aktualisieren. Die Ersterfassung können wir gemeinsam erledigen.
+      fr: Grâce à l’interface, vous pouvez ajouter et mettre à jour les produits vous-même. Nous pouvons réaliser ensemble le premier ajout de produits.
+  - soru: { tr: "Siparişleri nasıl takip ederim?", en: "How do I track orders?", es: ¿Cómo hago el seguimiento de los pedidos?, de: Wie verfolge ich die Bestellungen?, fr: Comment suivre mes commandes ? }
     cevap:
       tr: "Yönetim panelinden siparişleri, durumlarını ve müşteri bilgilerini görürsünüz."
       en: "You see orders, their status and customer details in the admin panel."
-  - soru: { tr: "Hangi pazaryerleriyle entegrasyon yapıyorsunuz?", en: "Which marketplaces do you integrate with?" }
+      es: Desde el panel de administración puede ver los pedidos, su estado y los datos de los clientes.
+      de: Im Verwaltungspanel sehen Sie die Bestellungen, ihren Status und die Kundendaten.
+      fr: Dans l’interface de gestion, vous voyez les commandes, leur statut et les informations des clients.
+  - soru: { tr: "Hangi pazaryerleriyle entegrasyon yapıyorsunuz?", en: "Which marketplaces do you integrate with?", es: ¿Con qué marketplaces hacen integraciones?, de: Welche Marktplätze binden Sie an?, fr: Quelles places de marché intégrez-vous ? }
     cevap:
       tr: "Başta Trendyol, Hepsiburada ve N11 olmak üzere satış yaptığınız pazaryerlerini panelinize bağlıyoruz. Ürün, stok ve fiyatlar eşitlenir, pazaryeri siparişleri panelde toplanır. Hangi pazaryerlerinin bağlanacağını kapsamda birlikte belirliyoruz."
       en: "We connect the marketplaces you sell on to your panel, mainly Trendyol, Hepsiburada and N11. Products, stock and prices stay in sync, and marketplace orders are collected in the panel. We decide together which marketplaces to connect as part of the scope."
+      es: Conectamos a su panel los marketplaces en los que vende, en especial Trendyol, Hepsiburada y N11. Los productos, el stock y los precios se sincronizan, y los pedidos de los marketplaces se centralizan en el panel. Al definir el alcance, decidimos juntos qué marketplaces se conectarán.
+      de: Wir binden die Marktplätze, auf denen Sie verkaufen, an Ihr Panel an, allen voran Trendyol, Hepsiburada und N11. Produkte, Lagerbestand und Preise werden abgeglichen, und die Marktplatz-Bestellungen laufen im Panel zusammen. Welche Marktplätze angebunden werden, legen wir gemeinsam im Projektumfang fest.
+      fr: Nous connectons à votre interface les places de marché sur lesquelles vous vendez, notamment Trendyol, Hepsiburada et N11. Les produits, les stocks et les prix sont synchronisés, et les commandes des places de marché sont centralisées dans l’interface. Nous déterminons ensemble, dans le périmètre du projet, quelles places de marché connecter.

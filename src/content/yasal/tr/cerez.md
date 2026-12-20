@@ -21,6 +21,7 @@ Bunlar sitenin çalışması ve güvenliği için gereklidir, onayınıza bağl�
 | Ad | Ne işe yarar | Nerede saklanır | Süre |
 |---|---|---|---|
 | `aa-cerez-tercihi` | Bu şeritteki seçiminizi hatırlar, şeridin her sayfada yeniden çıkmasını önler | Tarayıcınızın yerel deposu (localStorage), çerez değil | 12 ay; sonra seçim yeniden sorulur |
+| `aa-tema` | Seçtiğiniz açık ya da koyu temayı hatırlar | Tarayıcınızın yerel deposu (localStorage), çerez değil | Siz değiştirene kadar |
 | Cloudflare Turnstile | İletişim formunu otomatik gönderimlere karşı korur; yalnızca iletişim sayfasında yüklenir | Cloudflare'in kendi alan adı (challenges.cloudflare.com) | Cloudflare'in belirlediği süre |
 | Cloudflare güvenlik çerezleri (ör. `__cf_bm`) | Siteyi barındıran Cloudflare, kötü amaçlı trafiği ayırt etmek için gerektiğinde kullanabilir | Çerez | En fazla 30 dakika |
 

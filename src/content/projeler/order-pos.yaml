@@ -1,19 +1,25 @@
 ad: "ORDER POS"
 slug: order-pos
 sira: 5
-kisaAciklama: { tr: "Restoran ve kafeler için sipariş, mutfak ve kasa sistemi", en: "Ordering, kitchen and checkout system for restaurants and cafés" }
-musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)" }
-kategoriler: [urunumuz]
-sektor: { tr: "Restoran ve kafe", en: "Restaurants and cafés" }
+kisaAciklama: { tr: "Restoran ve kafeler için sipariş, mutfak ve kasa sistemi", en: "Ordering, kitchen and checkout system for restaurants and cafés", es: "Sistema de pedidos, cocina y caja para restaurantes y cafeterías", de: "Bestell-, Küchen- und Kassensystem für Restaurants und Cafés", fr: "Système de commande, de cuisine et de caisse pour les restaurants et les cafés" }
+musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)", es: A&A Yazılım (producto propio), de: A&A Yazılım (eigenes Produkt), fr: A&A Yazılım (notre propre produit) }
+kategoriler: [ urunumuz ]
+sektor: { tr: "Restoran ve kafe", en: "Restaurants and cafés", es: Restaurantes y cafeterías, de: Restaurants und Cafés, fr: Restaurants et cafés }
 durum: gelistiriliyor
 oneCikan: false
 url: "https://pos.cabukrandevu.com"
 ozet:
   tr: "Restoran ve kafeler için garson mobil uygulaması, mutfak ekranı, kasa ve QR sipariş sistemi. onlinemenu-qr ile bağlantılı çalışır; ödeme çözümlerini Pavo iş birliğiyle sunar."
   en: "A waiter mobile app, kitchen display, checkout and QR ordering system for restaurants and cafés. It works together with onlinemenu-qr and offers payment solutions in partnership with Pavo."
+  es: Aplicación móvil para camareros, pantalla de cocina, caja y sistema de pedidos por QR para restaurantes y cafeterías. Funciona junto con onlinemenu-qr y ofrece soluciones de pago en colaboración con Pavo.
+  de: Kellner-App, Küchenmonitor, Kasse und QR-Bestellsystem für Restaurants und Cafés. Das System ist mit onlinemenu-qr verbunden und bietet Zahlungslösungen in Zusammenarbeit mit Pavo.
+  fr: Application mobile pour les serveurs, écran cuisine, caisse et système de commande par QR code pour les restaurants et les cafés. Le système fonctionne en lien avec onlinemenu-qr et propose des solutions de paiement en partenariat avec Pavo.
 ihtiyac:
   tr: "Restoranlarda siparişin masadan mutfağa ve kasaya, ödemeyle birlikte tek bir sistem üzerinden akması."
   en: "Letting orders in restaurants flow from the table to the kitchen and checkout, including payment, through one system."
+  es: Que en los restaurantes el pedido pase de la mesa a la cocina y a la caja, incluido el pago, a través de un único sistema.
+  de: In Restaurants soll eine Bestellung vom Tisch über die Küche bis zur Kasse, einschließlich der Bezahlung, durch ein einziges System laufen.
+  fr: Faire circuler la commande, dans les restaurants, de la table à la cuisine puis à la caisse, paiement compris, au sein d’un seul système.
 yapilanlar:
   tr:
     - "Garson mobil uygulaması"
@@ -27,14 +33,35 @@ yapilanlar:
     - "Checkout"
     - "QR ordering through the onlinemenu-qr menu"
     - "Payment solutions in partnership with Pavo"
+  es:
+    - Aplicación móvil para camareros
+    - Pantalla de cocina
+    - Caja
+    - Pedidos por QR desde el menú de onlinemenu-qr
+    - Soluciones de pago en colaboración con Pavo
+  de:
+    - Kellner-App
+    - Küchenmonitor
+    - Kasse
+    - QR-Bestellung über die Speisekarte von onlinemenu-qr
+    - Zahlungslösungen in Zusammenarbeit mit Pavo
+  fr:
+    - Application mobile pour les serveurs
+    - Écran cuisine
+    - Caisse
+    - Commande par QR code via le menu onlinemenu-qr
+    - Solutions de paiement en partenariat avec Pavo
 logoIzni: true
-hizmetler: [isletme-yazilimlari]
+hizmetler: [ isletme-yazilimlari ]
 kapak: ../../assets/projeler/order-pos/masaustu-1.png
-kapakAlt: { tr: "ORDER POS tanıtım sitesi ana sayfası", en: "ORDER POS product website home page" }
+kapakAlt: { tr: "ORDER POS tanıtım sitesi", en: "The ORDER POS product website", es: Sitio web de presentación de ORDER POS, de: Produktwebsite von ORDER POS, fr: Site de présentation d’ORDER POS }
 ekranlar:
   - gorsel: ../../assets/projeler/order-pos/masaustu-1.png
     tur: masaustu
-    alt: { tr: "ORDER POS tanıtım sitesi masaüstü ana sayfası", en: "ORDER POS product website desktop home page" }
+    alt: { tr: "ORDER POS tanıtım sitesi", en: "The ORDER POS product website", es: Sitio web de presentación de ORDER POS, de: Produktwebsite von ORDER POS, fr: Site de présentation d’ORDER POS }
   - gorsel: ../../assets/projeler/order-pos/mobil-1.png
     tur: mobil
-    alt: { tr: "ORDER POS tanıtım sitesi, mobil", en: "ORDER POS product website, mobile" }
+    alt: { tr: "ORDER POS tanıtım sitesi, mobil", en: "The ORDER POS product website on mobile", es: "Sitio web de presentación de ORDER POS, versión móvil", de: Produktwebsite von ORDER POS (mobil), fr: "Site de présentation d’ORDER POS, version mobile" }
+  - gorsel: ../../assets/projeler/order-pos/mobil-2.png
+    tur: mobil
+    alt: { tr: "Adisyon ve garson, mutfak ekranı, kasa ve ödeme özellikleri, mobil", en: "Features: orders and waiters, kitchen display, checkout and payment, on mobile", es: "Funciones de comandas y camareros, pantalla de cocina, caja y pago, versión móvil", de: "Funktionen für Bestellungen und Kellner, Küchenmonitor, Kasse und Bezahlung (mobil)", fr: "Fonctionnalités : prise de commande et serveurs, écran cuisine, caisse et paiement, version mobile" }

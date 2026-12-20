@@ -11,7 +11,57 @@ declare global {
   }
 }
 
+/** Tema düğmesi: seçimi saklar; destekleyen tarayıcıda düğmeden yayılan daireyle geçer. */
+function temayiBaglat(): void {
+  const kok = document.documentElement;
+  const dugmeler = [...document.querySelectorAll<HTMLButtonElement>('[data-tema-dugme]')];
+  const guncelle = () => {
+    const koyu = kok.getAttribute('data-tema') === 'koyu';
+    for (const d of dugmeler) d.setAttribute('aria-pressed', String(koyu));
+  };
+  guncelle();
+  for (const d of dugmeler) {
+    d.addEventListener('click', () => {
+      const yeni = kok.getAttribute('data-tema') === 'koyu' ? 'acik' : 'koyu';
+      const uygula = () => {
+        kok.setAttribute('data-tema', yeni);
+        try {
+          localStorage.setItem('aa-tema', yeni);
+        } catch {
+          /* depolama kapalı */
+        }
+        guncelle();
+      };
+      const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || azHareket) return uygula();
+      const r = d.getBoundingClientRect();
+      kok.style.setProperty('--tema-x', `${r.left + r.width / 2}px`);
+      kok.style.setProperty('--tema-y', `${r.top + r.height / 2}px`);
+      kok.setAttribute('data-tema-gecis', '');
+      const gecis = document.startViewTransition(uygula);
+      gecis.finished.finally(() => kok.removeAttribute('data-tema-gecis'));
+    });
+  }
+}
+
+/** Dil menüsü (<details>): dışarı tıklayınca ya da Escape ile kapanır. */
+function dilMenusunuBaglat(): void {
+  const menu = document.querySelector<HTMLDetailsElement>('[data-dil-menu]');
+  if (!menu) return;
+  document.addEventListener('click', (e) => {
+    if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+}
+
 export function genelBaglat(): void {
+  temayiBaglat();
+  dilMenusunuBaglat();
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
   akisMenuyuBaglat();
 

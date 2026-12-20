@@ -19,8 +19,10 @@ const kaynaklar = {
   isaret: { lacivert: isaretLacivert, beyaz: isaretBeyaz },
 };
 const erisim = susle ? 'aria-hidden="true" focusable="false"' : 'role="img" aria-label="A&amp;A Yazılım"';
+// Lacivert sürüm metin rengini (currentColor) alır: açık temada lacivert, koyu temada beyaz.
 const svg = kaynaklar[tur][renk]
   .replace(/<title>.*?<\/title>/, '')
+  .replace(/fill="#020035"/g, 'fill="currentColor"')
   .replace(/\s(width|height)="[^"]*"/g, '')
   .replace('<svg ', `<svg class="${sinif}" ${erisim} `);
 ---

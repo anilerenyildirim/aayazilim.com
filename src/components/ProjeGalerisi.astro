@@ -36,31 +36,54 @@ const a = m.anasayfa.oneCikan;
       <ul class="galeri-serit" aria-label={a.baslik}>
         {
           projeler.map((p) => {
-            const mobil = p.ekranlar.find((e) => e.tur === 'mobil');
+            // Kapak ilk slayt; ardından kapakla aynı olmayan masaüstü ekranları. Mobil ekranlar ayrı katmanda.
+            const masaustu = p.ekranlar.filter((e) => e.tur === 'masaustu' && e.gorsel.src !== p.kapak.src);
+            const mobiller = p.ekranlar.filter((e) => e.tur === 'mobil');
             return (
               <li class="galeri-kart">
                 <a href={projeYolu(p.slug, dil)} class="galeri-kart-baglanti group block">
-                  <div class="galeri-kart-gorsel relative">
-                    <ProjeGorsel
-                      gorsel={p.kapak}
-                      alt={ce(p.kapakAlt, dil)}
-                      m={m}
-                      sizes="(min-width: 64rem) 56vw, 85vw"
-                      gecisAdi={p.slug}
-                    />
-                    {mobil && (
+                  <div class="galeri-kart-gorsel relative" data-kart-slayt>
+                    <div class="kart-slaytlar">
                       <ProjeGorsel
-                        gorsel={mobil.gorsel}
-                        alt={ce(mobil.alt, dil)}
+                        gorsel={p.kapak}
+                        alt={ce(p.kapakAlt, dil)}
                         m={m}
-                        tur="mobil"
-                        sizes="(min-width: 64rem) 10vw, 18vw"
-                        class="galeri-kart-mobil"
+                        sizes="(min-width: 64rem) 56vw, 85vw"
+                        gecisAdi={p.slug}
+                        class="kart-slayt"
+                        aktif
                       />
+                      {masaustu.map((e) => (
+                        <ProjeGorsel gorsel={e.gorsel} alt="" m={m} sizes="(min-width: 64rem) 56vw, 85vw" class="kart-slayt" gizli />
+                      ))}
+                    </div>
+                    {mobiller.length > 0 && (
+                      <div class="galeri-kart-mobil kart-slaytlar">
+                        {mobiller.map((e, i) => (
+                          <ProjeGorsel
+                            gorsel={e.gorsel}
+                            alt={i === 0 ? ce(e.alt, dil) : ''}
+                            m={m}
+                            tur="mobil"
+                            sizes="(min-width: 64rem) 10vw, 18vw"
+                            class="kart-slayt"
+                            gizli={i > 0}
+                            aktif={i === 0}
+                          />
+                        ))}
+                      </div>
+                    )}
+                    {masaustu.length + mobiller.length > 1 && (
+                      <span class="kart-noktalar" aria-hidden="true">
+                        {[p.kapak, ...masaustu].map((_, i) => <span data-aktif={i === 0 ? '' : undefined} />)}
+                      </span>
                     )}
                   </div>
                   <div class="mt-6">
-                    <span class="ikincil block">{ce(p.sektor, dil)}</span>
+                    <span class="ikincil block">
+                      {ce(p.sektor, dil)}
+                      {p.kategoriler.includes('urunumuz') && <span class="urun-etiketi">{m.genel.kategoriler.urunumuz}</span>}
+                    </span>
                     <span class="bas-2 galeri-kart-ad mt-1 block">{p.ad}</span>
                     <span class="mt-1 block text-lg font-medium">{p.kisaAciklama[dil]}</span>
                   </div>
@@ -86,7 +109,7 @@ const a = m.anasayfa.oneCikan;
 
 <style>
   .galeri {
-    padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+    padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
   }
   .galeri-serit {
     display: flex;
@@ -110,14 +133,46 @@ const a = m.anasayfa.oneCikan;
   .galeri-kart-son a {
     min-height: 16rem;
   }
-  .galeri-kart-gorsel :global(.galeri-kart-mobil) {
+  .galeri-kart-mobil {
     position: absolute;
     right: 4%;
     bottom: -8%;
     width: 19%;
+    border-radius: 1rem;
     box-shadow:
       0 0 0 1px var(--cizgi),
       0 0 0 5px var(--zemin);
+  }
+  /* Kart slayt gösterisi: görseller üst üste, etkin olan görünür (src/scripts/galeri.ts, 4 sn). */
+  .kart-slaytlar {
+    display: grid;
+  }
+  .kart-slaytlar > :global(.kart-slayt) {
+    grid-area: 1 / 1;
+  }
+  .kart-slaytlar > :global(.kart-slayt:not([data-aktif])) {
+    opacity: 0;
+  }
+  .kart-noktalar {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: flex;
+    gap: 0.375rem;
+    padding: 0.4rem 0.55rem;
+    border-radius: 999px;
+    background: rgb(2 0 53 / 0.55);
+  }
+  .kart-noktalar span {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: #ffffff;
+    opacity: 0.45;
+  }
+  .kart-noktalar span[data-aktif] {
+    opacity: 1;
+    width: 1.1rem;
   }
   .galeri-kart-baglanti:hover .galeri-kart-ad,
   .galeri-kart-baglanti:focus-visible .galeri-kart-ad {
@@ -128,13 +183,31 @@ const a = m.anasayfa.oneCikan;
   .galeri-ilerleme {
     display: none;
   }
+  .urun-etiketi {
+    display: inline-block;
+    margin-left: 0.6rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    vertical-align: 0.1em;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
-    .galeri-kart-gorsel :global(.galeri-kart-mobil) {
+    .galeri-kart-mobil {
       transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .galeri-kart-baglanti:hover :global(.galeri-kart-mobil) {
+    .galeri-kart-baglanti:hover .galeri-kart-mobil {
       transform: translateY(-0.75rem) rotate(-2deg);
+    }
+    .kart-slaytlar > :global(.kart-slayt) {
+      transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .kart-noktalar span {
+      transition:
+        width 400ms ease,
+        opacity 400ms ease;
     }
     .galeri-ok {
       transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -163,6 +236,9 @@ const a = m.anasayfa.oneCikan;
         flex-direction: column;
         justify-content: center;
         overflow: hidden;
+        /* Üstteki şeritle başlık arasında nefes payı */
+        padding-top: clamp(4.5rem, 10vh, 7rem);
+        padding-bottom: clamp(1.5rem, 4vh, 3rem);
       }
       .galeri-serit {
         width: max-content;
@@ -177,13 +253,13 @@ const a = m.anasayfa.oneCikan;
         animation-range: contain 6% contain 94%;
       }
       .galeri-kart {
-        flex-basis: min(56vw, calc((100svh - 21rem) * 1.6));
+        flex-basis: min(54vw, calc((100svh - 27rem) * 1.6));
       }
       .galeri-kart-son {
         flex-basis: min(28vw, 26rem);
       }
       .galeri-kart-son a {
-        height: calc(min(56vw, calc((100svh - 21rem) * 1.6)) / 1.6);
+        height: calc(min(54vw, calc((100svh - 27rem) * 1.6)) / 1.6);
       }
       .galeri-ilerleme {
         display: block;
@@ -212,6 +288,7 @@ const a = m.anasayfa.oneCikan;
 </style>
 
 <script>
-  import { galeriyiBaglat } from '../scripts/galeri';
+  import { galeriyiBaglat, kartSlaytlariniBaglat } from '../scripts/galeri';
   galeriyiBaglat();
+  kartSlaytlariniBaglat(4000);
 </script>

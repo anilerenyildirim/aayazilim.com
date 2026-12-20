@@ -78,3 +78,20 @@ Hedef < 50 KB: sağlanıyor. React veya benzeri bir çatı yok.
 | `npm run check:links` | kırık iç bağlantı yok |
 | `npm run build` (preview) | geçiyor, TEYİT uyarısı veriyor |
 | `npm run build:production` | **bilerek başarısız**: açık TEYİT'ler var (`docs/eksikler.md`) |
+
+## Güncelleme: 2026-12-21 gecesi (beş dil, yeni açılış, proje slaytları)
+
+| Denetim | Sonuç |
+|---|---|
+| Sayfa sayısı | 115 (5 dil × 23); production 110 (teyitsiz STC Cam Balkon gizli) |
+| Lighthouse mobil, ana sayfa (3 çalıştırma) | Performans 98–100, Erişilebilirlik / En İyi Uygulamalar / SEO 100, LCP 1,1–1,2 sn, CLS 0 |
+| Playwright akış + axe (WCAG 2.2 AA, açık ve koyu tema, 5 dil) | 287 geçti, 1 bilerek atlandı |
+| Yatay taşma taraması | 110 sayfa × 360 ve 390 px: sorun yok (Almanca uzun kelimeler için dile göre heceleme) |
+| Kırık iç bağlantı | 11.223 bağlantı, kırık yok |
+| `astro check`, lint, Worker tip denetimi, birim testleri | temiz, 19/19 |
+| Production build'de görünür TEYİT | yok |
+| npm audit | 0 bulgu |
+
+Notlar:
+- Nokta ızgarası yalnızca fareli cihazlarda canvas ile çalışır; dokunmatikte CSS deseni kullanılır (mobil ana iş parçacığı yükü yok).
+- Çeviriler Türkçe asıldan yapıldı; 612 çevrilmiş alanın YAML'a doğru yazıldığı ve TR/EN metinlerin değişmediği script ile doğrulandı.

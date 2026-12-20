@@ -4,6 +4,8 @@ aciklama: "Information on the personal data processed through the contact form a
 guncelleme: "TEYİT: effective date"
 ---
 
+The Turkish version is the binding text.
+
 
 ## Data controller
 

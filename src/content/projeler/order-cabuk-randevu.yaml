@@ -1,19 +1,25 @@
 ad: "ORDER (Çabuk Randevu)"
 slug: order-cabuk-randevu
 sira: 3
-kisaAciklama: { tr: "Hizmet işletmeleri için randevu ve müşteri takip sistemi", en: "Booking and customer management system for service businesses" }
-musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)" }
-kategoriler: [urunumuz]
-sektor: { tr: "Hizmet işletmeleri", en: "Service businesses" }
+kisaAciklama: { tr: "Hizmet işletmeleri için randevu ve müşteri takip sistemi", en: "Booking and customer management system for service businesses", es: Sistema de citas y seguimiento de clientes para negocios de servicios, de: Termin- und Kundenverwaltung für Dienstleistungsbetriebe, fr: Système de rendez-vous et de suivi client pour les entreprises de services }
+musteri: { tr: "A&A Yazılım (kendi ürünümüz)", en: "A&A Yazılım (our own product)", es: A&A Yazılım (producto propio), de: A&A Yazılım (eigenes Produkt), fr: A&A Yazılım (notre propre produit) }
+kategoriler: [ urunumuz ]
+sektor: { tr: "Hizmet işletmeleri", en: "Service businesses", es: Negocios de servicios, de: Dienstleistungsbetriebe, fr: Entreprises de services }
 durum: yayinda
 oneCikan: true
 url: "https://cabukrandevu.com"
 ozet:
   tr: "Hizmet işletmeleri için müşteri takip sistemi: randevu, müşteri, çalışan ve tahsilat tek yerde. Randevu linki, onayı ve hatırlatması WhatsApp'ta otomatik."
   en: "A customer management system for service businesses: appointments, customers, staff and payments in one place. Booking links, confirmations and reminders go out automatically on WhatsApp."
+  es: "Sistema de seguimiento de clientes para negocios de servicios: citas, clientes, empleados y cobros en un solo lugar. El enlace de reserva, la confirmación y el recordatorio de la cita se envían automáticamente por WhatsApp."
+  de: "Kundenverwaltung für Dienstleistungsbetriebe: Termine, Kunden, Mitarbeiter und Zahlungen an einem Ort. Buchungslink, Bestätigung und Erinnerung kommen automatisch per WhatsApp."
+  fr: "Un système de suivi client pour les entreprises de services : rendez-vous, clients, personnel et encaissements au même endroit. Le lien de prise de rendez-vous, la confirmation et le rappel sont envoyés automatiquement sur WhatsApp."
 ihtiyac:
   tr: "Randevuyla çalışan işletmelerin randevularını, müşterilerini, çalışanlarını ve tahsilatlarını tek yerden yönetebilmesi; müşteri iletişimini WhatsApp üzerinden otomatikleştirmesi."
   en: "Letting appointment-based businesses manage bookings, customers, staff and payments from one place, and automate customer communication over WhatsApp."
+  es: Que los negocios que trabajan con cita previa puedan gestionar sus citas, clientes, empleados y cobros desde un solo lugar, y automatizar la comunicación con los clientes por WhatsApp.
+  de: Betriebe, die mit Terminen arbeiten, sollen Termine, Kunden, Mitarbeiter und Zahlungen an einem Ort verwalten und die Kundenkommunikation über WhatsApp automatisieren können.
+  fr: Permettre aux entreprises qui travaillent sur rendez-vous de gérer leurs rendez-vous, leurs clients, leur personnel et leurs encaissements depuis un seul endroit, et d’automatiser la communication avec leurs clients sur WhatsApp.
 yapilanlar:
   tr:
     - "WhatsApp otomasyonu: müşteri \"randevu\" yazar, randevu linki, onay ve hatırlatma otomatik gönderilir"
@@ -31,14 +37,65 @@ yapilanlar:
     - "Accounting: revenue, expenses, cash and commissions calculated automatically, plus staff performance"
     - "New appointment notifications"
     - "Modules for specific business types: queue and appointments, tattoo sessions and deposits, car wash packages and vehicle tracking, gym memberships and classes"
+  es:
+    - "Automatización de WhatsApp: el cliente escribe «randevu» (cita) y el enlace de reserva, la confirmación y el recordatorio se envían automáticamente"
+    - "Página de reservas en línea propia de cada negocio: pasos de servicio, empleado, fecha y datos de contacto"
+    - Seguimiento y edición de citas, con el estado de las citas del día
+    - Gestión de empleados y horarios semanales de trabajo
+    - "Contabilidad: cálculo automático de ingresos, gastos, caja y comisiones, y rendimiento de los empleados"
+    - Notificaciones de nuevas citas
+    - "Módulos para cada tipo de negocio: turnos y citas, sesiones de tatuaje y anticipos, paquetes de lavado y seguimiento de vehículos, membresías y clases de gimnasio"
+  de:
+    - "WhatsApp-Automatisierung: Der Kunde schreibt „randevu“ (Termin), und Buchungslink, Bestätigung und Erinnerung werden automatisch gesendet"
+    - "Eigene Online-Buchungsseite für jeden Betrieb: Schritte für Dienstleistung, Mitarbeiter, Datum und Kontaktdaten"
+    - Terminübersicht und -bearbeitung, Terminstatus im Tagesverlauf
+    - Mitarbeiterverwaltung und wöchentliche Arbeitszeiten
+    - "Buchhaltung: automatische Berechnung von Umsatz, Ausgaben, Kassenstand und Provisionen; Leistung der Mitarbeiter"
+    - Benachrichtigungen über neue Termine
+    - "Branchenspezifische Module: Warteschlange und Termine, Tattoo-Sitzungen und Anzahlungen, Waschpakete und Fahrzeugverwaltung für Autowaschanlagen, Mitgliedschaften und Kurse für Fitnessstudios"
+  fr:
+    - "Automatisation WhatsApp : le client écrit « randevu » (rendez-vous) et reçoit automatiquement le lien de prise de rendez-vous, la confirmation et le rappel"
+    - "Page de réservation en ligne propre à chaque entreprise, en plusieurs étapes : prestation, employé, date et coordonnées"
+    - Suivi et modification des rendez-vous, statut des rendez-vous de la journée
+    - Gestion du personnel et des horaires de travail hebdomadaires
+    - "Comptabilité : calcul automatique du chiffre d’affaires, des dépenses, de la caisse et des commissions ; performance des employés"
+    - Notifications de nouveaux rendez-vous
+    - "Modules propres à chaque type d’activité : file d’attente et rendez-vous, séances de tatouage et acomptes, formules de lavage auto et suivi des véhicules, abonnements et cours de salle de sport"
 logoIzni: true
-hizmetler: [isletme-yazilimlari]
+hizmetler: [ isletme-yazilimlari ]
 kapak: ../../assets/projeler/order-cabuk-randevu/masaustu-1.png
-kapakAlt: { tr: "ORDER tanıtım sitesi ana sayfası", en: "ORDER product website home page" }
+kapakAlt: { tr: "ORDER tanıtım sitesinin ana sayfası", en: "The ORDER product website home page", es: Página de inicio del sitio web de presentación de ORDER, de: Startseite der Produktwebsite von ORDER, fr: Page d’accueil du site de présentation d’ORDER }
 ekranlar:
   - gorsel: ../../assets/projeler/order-cabuk-randevu/masaustu-1.png
     tur: masaustu
-    alt: { tr: "ORDER tanıtım sitesi masaüstü ana sayfası", en: "ORDER product website desktop home page" }
+    alt: { tr: "ORDER tanıtım sitesinin ana sayfası", en: "The ORDER product website home page", es: Página de inicio del sitio web de presentación de ORDER, de: Startseite der Produktwebsite von ORDER, fr: Page d’accueil du site de présentation d’ORDER }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/masaustu-2.png
+    tur: masaustu
+    alt: { tr: "Müşteri WhatsApp’ta “randevu” yazınca randevu bağlantısının ve onayın otomatik gönderildiği ekran", en: "Screen showing the booking link and confirmation sent automatically when a customer types “randevu” on WhatsApp", es: Pantalla que muestra el envío automático del enlace de reserva y de la confirmación cuando el cliente escribe «randevu» en WhatsApp, de: "Ansicht, in der Buchungslink und Bestätigung automatisch gesendet werden, sobald ein Kunde auf WhatsApp „randevu“ schreibt", fr: Écran montrant l’envoi automatique du lien de prise de rendez-vous et de la confirmation lorsque le client écrit « randevu » sur WhatsApp }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/masaustu-3.png
+    tur: masaustu
+    alt: { tr: "İşletmeye özel online rezervasyon sayfası", en: "A business’s own online booking page", es: Página de reservas en línea propia de un negocio, de: Eigene Online-Buchungsseite eines Betriebs, fr: Page de réservation en ligne propre à une entreprise }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/masaustu-4.png
+    tur: masaustu
+    alt: { tr: "İşletme türüne özel modüller", en: "Modules for specific business types", es: Módulos para cada tipo de negocio, de: Branchenspezifische Module, fr: Modules propres à chaque type d’activité }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/masaustu-5.png
+    tur: masaustu
+    alt: { tr: "Ciro, gider ve komisyonun otomatik hesaplandığı muhasebe ekranı", en: "Accounting screen where revenue, expenses and commissions are calculated automatically", es: "Pantalla de contabilidad con el cálculo automático de ingresos, gastos y comisiones", de: "Buchhaltungsansicht mit automatischer Berechnung von Umsatz, Ausgaben und Provisionen", fr: "Écran de comptabilité avec calcul automatique du chiffre d’affaires, des dépenses et des commissions" }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/masaustu-6.png
+    tur: masaustu
+    alt: { tr: "Yeni randevu bildirimleri ve günlük randevu listesi", en: "New booking notifications and the daily appointment list", es: Notificaciones de nuevas citas y lista de citas del día, de: Benachrichtigungen über neue Termine und Terminliste des Tages, fr: Notifications de nouveaux rendez-vous et liste des rendez-vous du jour }
   - gorsel: ../../assets/projeler/order-cabuk-randevu/mobil-1.png
     tur: mobil
-    alt: { tr: "ORDER tanıtım sitesi, mobil", en: "ORDER product website, mobile" }
+    alt: { tr: "ORDER tanıtım sitesi, mobil", en: "The ORDER product website on mobile", es: "Sitio web de presentación de ORDER, versión móvil", de: Produktwebsite von ORDER (mobil), fr: "Site de présentation d’ORDER, version mobile" }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/mobil-2.png
+    tur: mobil
+    alt: { tr: "WhatsApp üzerinden randevu onayı, mobil", en: "Booking confirmation over WhatsApp, on mobile", es: "Confirmación de cita por WhatsApp, versión móvil", de: Terminbestätigung per WhatsApp (mobil), fr: "Confirmation de rendez-vous sur WhatsApp, version mobile" }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/mobil-3.png
+    tur: mobil
+    alt: { tr: "Çalışan seçimiyle rezervasyon adımı, mobil", en: "Booking step with staff selection, on mobile", es: "Paso de la reserva con selección de empleado, versión móvil", de: Buchungsschritt mit Mitarbeiterauswahl (mobil), fr: "Étape de réservation avec choix de l’employé, version mobile" }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/mobil-4.png
+    tur: mobil
+    alt: { tr: "Muhasebe özeti, mobil", en: "Accounting summary, on mobile", es: "Resumen de contabilidad, versión móvil", de: Buchhaltungsübersicht (mobil), fr: "Résumé comptable, version mobile" }
+  - gorsel: ../../assets/projeler/order-cabuk-randevu/mobil-5.png
+    tur: mobil
+    alt: { tr: "Yeni randevu bildirimi, mobil", en: "New booking notification, on mobile", es: "Notificación de nueva cita, versión móvil", de: Benachrichtigung über einen neuen Termin (mobil), fr: "Notification de nouveau rendez-vous, version mobile" }

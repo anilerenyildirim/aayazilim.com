@@ -13,7 +13,7 @@ test.beforeEach(async ({ context }, info) => {
 
 test('ana sayfa açılır, teklif al iletişime götürür', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('İşletmenizin her gün kullandığı yazılımı yapıyoruz.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('İşletmenizin her gün kullandığı yazılımı yapıyoruz.');
   await page.locator('main').getByRole('link', { name: 'Teklif al' }).first().click();
   await expect(page).toHaveURL(/\/iletisim\/$/);
 });
@@ -57,7 +57,7 @@ test('proje listesi kategoriye göre süzülür', async ({ page }) => {
   await expect(gorunur.first()).toBeVisible();
   expect(await gorunur.count()).toBeLessThan(toplam);
   for (const ad of await gorunur.locator('h2').allTextContents()) {
-    expect(['fabrikadann', 'ORDER (Çabuk Randevu)', 'ORDER POS', 'onlinemenu-qr']).toContain(ad.trim());
+    expect(['fabrikadann', 'ORDER (Çabuk Randevu)', 'ORDER POS', 'onlinemenu-qr', 'ORBIT-360']).toContain(ad.trim());
   }
   await page.getByRole('button', { name: 'Tümü' }).click();
   await expect(page.locator('.proje-kart:visible')).toHaveCount(toplam);
@@ -73,6 +73,7 @@ test('proje detayından sonraki projeye geçilir', async ({ page }) => {
 test('dil değiştirici sayfanın karşılığına gider', async ({ page, isMobile }) => {
   await page.goto('/hizmetler/ozel-yazilim-gelistirme/');
   if (isMobile) await page.getByRole('button', { name: 'Menü' }).click();
+  await page.locator('[data-dil-menu] summary').click();
   await page.getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL(/\/en\/services\/custom-software-development\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -145,23 +146,25 @@ test.describe('çerez şeridi', () => {
   });
 });
 
-test.describe('açılış vitrini', () => {
-  test('düğmeyle projeler arasında geçilir, durdur düğmesi döngüyü durdurur', async ({ page }) => {
+test.describe('açılış başlığı ve proje kartları', () => {
+  test('başlığın ortadaki satırı sırayla değişir', async ({ page }) => {
     await page.goto('/');
-    const vitrin = page.getByRole('region', { name: 'Projelerimizden ekranlar' });
-    const aktifYazi = vitrin.locator('[data-yazi][data-aktif]');
-    await expect(aktifYazi).toContainText('fabrikadann');
-    await vitrin.getByRole('button', { name: 'Konfor Temizlik ekranlarını göster' }).click();
-    await expect(aktifYazi).toContainText('Konfor Temizlik');
-    // Etkin olmayan slaytlar odaklanamaz
-    expect(await vitrin.locator('[data-slayt][inert]').count()).toBeGreaterThan(0);
-    const durdur = vitrin.getByRole('button', { name: 'Ekran gösterisini durdur' });
-    await durdur.click();
-    await expect(vitrin).toHaveAttribute('data-durdu', '');
-    await expect(vitrin.getByRole('button', { name: 'Ekran gösterisini başlat' })).toBeVisible();
+    const aktif = page.locator('[data-donen] .donen-kelime[data-aktif]');
+    await expect(aktif).toHaveText('yazılımı');
+    await expect(aktif).not.toHaveText('yazılımı', { timeout: 6000 });
   });
 
-  test('hareketi azalt açıkken kendiliğinden dönmez', async ({ browser }) => {
+  test('proje kartlarındaki ekranlar 4 saniyede bir değişir', async ({ page }) => {
+    await page.goto('/projeler/');
+    await page.goto('/');
+    const kart = page.locator('[data-kart-slayt]').first();
+    await kart.scrollIntoViewIfNeeded();
+    const ilk = kart.locator('.kart-slaytlar').first().locator(':scope > .kart-slayt').first();
+    await expect(ilk).toHaveAttribute('data-aktif', '');
+    await expect(ilk).not.toHaveAttribute('data-aktif', '', { timeout: 7000 });
+  });
+
+  test('hareketi azalt açıkken başlık sabit kalır', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
     await ctx.addInitScript(() => {
       sessionStorage.setItem('aa-acilis', '1');
@@ -169,10 +172,8 @@ test.describe('açılış vitrini', () => {
     });
     const page = await ctx.newPage();
     await page.goto('/');
-    const vitrin = page.locator('[data-vitrin]');
-    await expect(vitrin).toHaveAttribute('data-durdu', '');
-    await page.waitForTimeout(7000);
-    await expect(vitrin.locator('[data-yazi][data-aktif]')).toContainText('fabrikadann');
+    await page.waitForTimeout(3500);
+    await expect(page.locator('[data-donen] .donen-kelime[data-aktif]')).toHaveText('yazılımı');
     await ctx.close();
   });
 });
@@ -211,13 +212,68 @@ test.describe('ekran galerisi', () => {
     await ilk.click();
     const kutu = page.getByRole('dialog', { name: 'Ekran görüntüleri' });
     await expect(kutu).toBeVisible();
-    await expect(kutu.locator('.isik-sayac')).toHaveText('1 / 4');
+    await expect(kutu.locator('.isik-sayac')).toHaveText('1 / 8');
     await page.keyboard.press('ArrowRight');
-    await expect(kutu.locator('.isik-sayac')).toHaveText('2 / 4');
+    await expect(kutu.locator('.isik-sayac')).toHaveText('2 / 8');
     await kutu.getByRole('button', { name: 'Önceki görsel' }).click();
-    await expect(kutu.locator('.isik-sayac')).toHaveText('1 / 4');
+    await expect(kutu.locator('.isik-sayac')).toHaveText('1 / 8');
     await page.keyboard.press('Escape');
     await expect(kutu).toBeHidden();
     await expect(ilk).toBeFocused();
+  });
+});
+
+test.describe('tema', () => {
+  test('tema düğmesi koyu/açık arasında geçer ve seçim sayfalar arasında kalır', async ({ page, isMobile }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    const kok = page.locator('html');
+    await expect(kok).toHaveAttribute('data-tema', 'acik');
+    const dugme = page.getByRole('button', { name: 'Koyu tema' });
+    await expect(dugme).toHaveAttribute('aria-pressed', 'false');
+    await dugme.click();
+    await expect(kok).toHaveAttribute('data-tema', 'koyu');
+    await expect(dugme).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/projeler/');
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'koyu');
+    if (!isMobile) await expect(page.getByRole('button', { name: 'Koyu tema' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('kayıtlı seçim yoksa sistem tercihine uyar', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'koyu');
+  });
+});
+
+test.describe('diller', () => {
+  test('dil menüsünden Almancaya geçilir; sayfa her dilde hreflang taşır', async ({ page, isMobile }) => {
+    await page.goto('/projeler/orbit-360/');
+    const etiketler = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((l) => l.map((e) => e.getAttribute('hreflang')));
+    expect(etiketler.sort()).toEqual(['de', 'en', 'es', 'fr', 'tr', 'x-default']);
+    if (isMobile) await page.getByRole('button', { name: 'Menü' }).click();
+    await page.locator('[data-dil-menu] summary').click();
+    await page.getByRole('link', { name: 'Deutsch' }).click();
+    await expect(page).toHaveURL(/\/de\/projekte\/orbit-360\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  });
+
+  for (const [yol, dil] of [
+    ['/fr/', 'fr'],
+    ['/es/', 'es'],
+    ['/de/kontakt/', 'de'],
+  ] as const) {
+    test(`${yol} açılır ve doğru dilde`, async ({ page }) => {
+      const yanit = await page.goto(yol);
+      expect(yanit?.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', dil);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    });
+  }
+
+  test('bilinmeyen Almanca adres Almanca 404 sayfasını gösterir', async ({ page }) => {
+    const yanit = await page.goto('/de/gibt-es-nicht/');
+    expect(yanit?.status()).toBe(404);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   });
 });

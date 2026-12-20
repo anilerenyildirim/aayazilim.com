@@ -6,7 +6,6 @@ Production build bu listedeki TEYİT'ler kapanmadan geçmez (`npm run build:prod
 
 | Eksik | Nereye |
 |---|---|
-| ORBIT-360 ekran görüntüleri (proje sahibi gönderecek) | `assets-kaynak/projeler/orbit-360/` → `npm run assets:sync` → `orbit-360.yaml` |
 | Konfor Temizlik panel görselleri (isteğe bağlı, **yalnızca sahte veriyle**); şu an yalnızca herkese açık site gösteriliyor | `assets-kaynak/projeler/konfor-temizlik/` |
 | STC Cam Balkon görselleri (proje kalacaksa) | `assets-kaynak/projeler/stc-cam-balkon/` |
 
@@ -23,7 +22,7 @@ Siteden kaldırılanlar (2026-12-21, proje sahibinin talimatı): Nurcan Kurt Bil
 | ORDER (Çabuk Randevu) | yayında | yok |
 | onlinemenu-qr | yayında | yok |
 | ORDER POS | geliştiriliyor | yok |
-| ORBIT-360 | demo | görseller, demo adresi (yayında bir demo yoksa `url` satırı silinir) |
+| ORBIT-360 | demo | yok (demo adresi eklenirse `url` satırıyla gösterilir) |
 | STC Cam Balkon | TEYİT | durum, canlı adres, ihtiyaç; ya da siteden kaldırılması |
 
 Leo mekânları onlinemenu-qr sayfasında logolarıyla gösteriliyor. Ana sayfadaki müşteri logoları bölümü, dokümandaki kural gereği izinli logo sayısı 5'e ulaşınca görünür.

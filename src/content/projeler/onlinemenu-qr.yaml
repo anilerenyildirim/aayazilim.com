@@ -1,19 +1,25 @@
 ad: "onlinemenu-qr"
 slug: onlinemenu-qr
 sira: 4
-kisaAciklama: { tr: "QR menü, NFC stant ve mekân siteleri", en: "QR menus, NFC stands and venue websites" }
-musteri: { tr: "A&A Yazılım (kendi ürünümüz, ORDER altyapısı)", en: "A&A Yazılım (our own product, built on ORDER)" }
-kategoriler: [urunumuz, qr-menu]
-sektor: { tr: "Yeme-içme işletmeleri", en: "Food and beverage businesses" }
+kisaAciklama: { tr: "QR menü, NFC stant ve mekân siteleri", en: "QR menus, NFC stands and venue websites", es: "Menús QR, soportes NFC y sitios web para locales", de: "QR-Speisekarten, NFC-Aufsteller und Websites für Lokale", fr: "Menus QR code, présentoirs NFC et sites d’établissements" }
+musteri: { tr: "A&A Yazılım (kendi ürünümüz, ORDER altyapısı)", en: "A&A Yazılım (our own product, built on ORDER)", es: "A&A Yazılım (producto propio, basado en la plataforma ORDER)", de: A&A Yazılım (eigenes Produkt auf Basis von ORDER), fr: "A&A Yazılım (notre propre produit, sur la plateforme ORDER)" }
+kategoriler: [ urunumuz, qr-menu ]
+sektor: { tr: "Yeme-içme işletmeleri", en: "Food and beverage businesses", es: Negocios de comida y bebida, de: Gastronomie, fr: Restauration }
 durum: yayinda
 oneCikan: true
 url: "https://onlinemenu-qr.com"
 ozet:
   tr: "Kafe ve restoranlar için QR menü, NFC masa stantları ve menüyle aynı tasarım dilinde mekân siteleri. ORDER altyapısı üzerinde çalışan ürünümüz."
   en: "QR menus, NFC table stands and venue websites in the same design language as the menu, for cafés and restaurants. Our product, built on the ORDER platform."
+  es: "Para cafeterías y restaurantes: menús QR, soportes de mesa NFC y sitios web del local con el mismo lenguaje de diseño que el menú. Es un producto propio que funciona sobre la plataforma ORDER."
+  de: "Für Cafés und Restaurants: QR-Speisekarten, NFC-Tischaufsteller und Websites für Lokale in derselben Designsprache wie die Speisekarte. Unser Produkt läuft auf der ORDER-Plattform."
+  fr: Menus QR code, présentoirs de table NFC et sites d’établissements dans le même style graphique que le menu, pour les cafés et les restaurants. Notre produit fonctionne sur la plateforme ORDER.
 ihtiyac:
   tr: "Yeme-içme işletmelerinin menülerini baskıya gerek kalmadan güncel tutması ve misafirlerini Google yorumlarına, Instagram'a ve web sitesine tek dokunuşla yönlendirebilmesi."
   en: "Letting food and beverage businesses keep their menus up to date without reprinting, and send guests to their Google reviews, Instagram and website with a single tap."
+  es: Que los negocios de comida y bebida puedan mantener sus menús actualizados sin tener que reimprimirlos, y dirigir a sus clientes a sus reseñas de Google, a su Instagram y a su sitio web con un solo toque.
+  de: Gastronomiebetriebe sollen ihre Speisekarten ohne Neudruck aktuell halten und ihre Gäste mit einem einzigen Antippen zu ihren Google-Bewertungen, zu Instagram und auf ihre Website leiten können.
+  fr: Permettre aux établissements de restauration de tenir leurs menus à jour sans réimpression, et de diriger leurs clients vers leurs avis Google, leur compte Instagram et leur site web d’un simple contact.
 yapilanlar:
   tr:
     - "Uygulama veya üyelik gerektirmeden tarayıcıda açılan QR menü"
@@ -31,8 +37,32 @@ yapilanlar:
     - "Separate menus per branch or section"
     - "Password-protected NFC + QR table stands for Google reviews and Instagram"
     - "Mobile-first venue websites in the same design language as the menu"
+  es:
+    - Menú QR que se abre en el navegador, sin necesidad de aplicación ni registro
+    - "Panel de administración: edición de productos, precios, descripciones, fotos y categorías; los cambios se reflejan en el menú en cuanto se guardan"
+    - Diseño de menú creado sin plantillas, a partir del logotipo y los colores corporativos de cada negocio
+    - Menú en turco, inglés y árabe (con diseño de derecha a izquierda para el árabe)
+    - Menús distintos por sucursal y por sección
+    - Soportes de mesa NFC + QR protegidos con contraseña para reseñas de Google e Instagram
+    - Sitios web para locales con el mismo lenguaje de diseño que el menú, pensados primero para móviles
+  de:
+    - QR-Speisekarte, die sich ohne App oder Registrierung im Browser öffnet
+    - Verwaltungspanel zum Bearbeiten von Produkten, Preisen, Beschreibungen, Fotos und Kategorien; Änderungen erscheinen in der Speisekarte, sobald sie gespeichert sind
+    - Speisekartendesign ohne Vorlage, gestaltet nach Logo und Firmenfarben des jeweiligen Betriebs
+    - Speisekarte auf Türkisch, Englisch und Arabisch (Layout von rechts nach links für Arabisch)
+    - Eigene Speisekarten je Filiale und Bereich
+    - Passwortgeschützte Tischaufsteller mit NFC und QR-Code für Google-Bewertungen und Instagram
+    - Websites für Lokale nach dem Mobile-First-Prinzip, in derselben Designsprache wie die Speisekarte
+  fr:
+    - Menu QR code qui s’ouvre dans le navigateur, sans application ni inscription
+    - "Interface de gestion : modification des produits, des prix, des descriptions, des photos et des catégories ; les changements apparaissent dans le menu dès leur enregistrement"
+    - Design de menu créé sans modèle, à partir du logo et des couleurs de l’établissement
+    - Menu en turc, en anglais et en arabe (mise en page de droite à gauche pour l’arabe)
+    - Menus distincts par établissement et par espace
+    - Présentoirs de table NFC + QR protégés par mot de passe, pour les avis Google et Instagram
+    - Sites d’établissements pensés d’abord pour le mobile, dans le même style graphique que le menu
 logoIzni: true
-hizmetler: [dijital-menu-ve-nfc, web-tasarim-ve-gelistirme]
+hizmetler: [ dijital-menu-ve-nfc, web-tasarim-ve-gelistirme ]
 kullananlar:
   - ad: "Cafe Leo Teras"
     url: "https://cafe-leo.onlinemenu-qr.com"
@@ -43,17 +73,29 @@ kullananlar:
     logo: ../../assets/projeler/onlinemenu-qr/logo-leo-lounge.png
     logoZemin: koyu
 kapak: ../../assets/projeler/onlinemenu-qr/masaustu-1.png
-kapakAlt: { tr: "onlinemenu-qr.com ana sayfası", en: "onlinemenu-qr.com home page" }
+kapakAlt: { tr: "onlinemenu-qr.com ana sayfası", en: "The onlinemenu-qr.com home page", es: Página de inicio de onlinemenu-qr.com, de: Startseite von onlinemenu-qr.com, fr: Page d’accueil d’onlinemenu-qr.com }
 ekranlar:
   - gorsel: ../../assets/projeler/onlinemenu-qr/masaustu-1.png
     tur: masaustu
-    alt: { tr: "onlinemenu-qr.com masaüstü ana sayfası", en: "onlinemenu-qr.com desktop home page" }
+    alt: { tr: "onlinemenu-qr.com ana sayfası", en: "The onlinemenu-qr.com home page", es: Página de inicio de onlinemenu-qr.com, de: Startseite von onlinemenu-qr.com, fr: Page d’accueil d’onlinemenu-qr.com }
+  - gorsel: ../../assets/projeler/onlinemenu-qr/masaustu-2.png
+    tur: masaustu
+    alt: { tr: "Masadaki QR menü standı", en: "The QR menu stand on the table", es: Soporte de menú QR en la mesa, de: Tischaufsteller mit QR-Speisekarte, fr: Présentoir de menu QR code sur la table }
+  - gorsel: ../../assets/projeler/onlinemenu-qr/masaustu-3.png
+    tur: masaustu
+    alt: { tr: "Google yorum ve Instagram için NFC stantları", en: "NFC stands for Google reviews and Instagram", es: Soportes NFC para reseñas de Google e Instagram, de: NFC-Aufsteller für Google-Bewertungen und Instagram, fr: Présentoirs NFC pour les avis Google et Instagram }
   - gorsel: ../../assets/projeler/onlinemenu-qr/mobil-1.png
     tur: mobil
-    alt: { tr: "onlinemenu-qr.com mobil ana sayfası", en: "onlinemenu-qr.com mobile home page" }
+    alt: { tr: "onlinemenu-qr.com ana sayfası, mobil", en: "The onlinemenu-qr.com home page on mobile", es: "Página de inicio de onlinemenu-qr.com, versión móvil", de: Startseite von onlinemenu-qr.com (mobil), fr: "Page d’accueil d’onlinemenu-qr.com, version mobile" }
+  - gorsel: ../../assets/projeler/onlinemenu-qr/mobil-2.png
+    tur: mobil
+    alt: { tr: "Masada QR ve NFC, internette web sitesi bölümü, mobil", en: "QR and NFC at the table, website online, on mobile", es: "Sección sobre QR y NFC en la mesa y sitio web en internet, versión móvil", de: Bereich zu QR und NFC am Tisch und zur Website im Internet (mobil), fr: "Section « QR et NFC à table, site web en ligne », version mobile" }
+  - gorsel: ../../assets/projeler/onlinemenu-qr/mobil-3.png
+    tur: mobil
+    alt: { tr: "NFC Google yorum ve Instagram stantları, mobil", en: "NFC Google review and Instagram stands, on mobile", es: "Soportes NFC para reseñas de Google e Instagram, versión móvil", de: NFC-Aufsteller für Google-Bewertungen und Instagram (mobil), fr: "Présentoirs NFC pour les avis Google et Instagram, version mobile" }
   - gorsel: ../../assets/projeler/onlinemenu-qr/mobil-cafe-leo.png
     tur: mobil
-    alt: { tr: "Cafe Leo Teras QR menüsü", en: "Cafe Leo Teras QR menu" }
+    alt: { tr: "Cafe Leo Teras QR menüsü", en: "Cafe Leo Teras QR menu", es: Menú QR de Cafe Leo Teras, de: QR-Speisekarte von Cafe Leo Teras, fr: Menu QR code de Cafe Leo Teras }
   - gorsel: ../../assets/projeler/onlinemenu-qr/mobil-leo-lounge.png
     tur: mobil
-    alt: { tr: "Leo Lounge QR menüsü", en: "Leo Lounge QR menu" }
+    alt: { tr: "Leo Lounge QR menüsü", en: "Leo Lounge QR menu", es: Menú QR de Leo Lounge, de: QR-Speisekarte von Leo Lounge, fr: Menu QR code de Leo Lounge }

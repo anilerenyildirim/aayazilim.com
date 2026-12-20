@@ -88,3 +88,15 @@ Proje sahibi (2026-12-21) sitenin durgun olduğunu, güncel animasyon, kaydırma
 - **Akıllı header** ve üstte sayfa ilerleme çizgisi.
 - react-bits yalnızca React bileşenleri sunduğu (React sitede yok) için kodu kopyalanmadı; aynı davranışlar GSAP/CSS ile yazıldı.
 - CSS küçültücü `animation` ile `animation-timeline`'ı tek kısa yazıma birleştirip bozduğu için zaman çizelgeleri ayrı `html ...` kurallarında (global.css NOT).
+
+### K22. Koyu tema
+Proje sahibinin isteğiyle (görev dokümanı koyu temayı bu sürümün dışında tutuyordu). Koyu tema marka lacivertinden türetildi: zemin `#020035`, ikinci zemin `#0A0945`, koyu bölüm `#11105A`, ikincil metin `#B4B6D6` (zeminde 10,06:1), çizgi `#2E2D74`. `--marka` vurgu rengidir: açıkta lacivert, koyuda beyaz; düğmelerin üzerindeki metin `--vurgu-metin`. Açılış ekranı ve görsel kutusu her temada sabit lacivert (`--lacivert`). Varsayılan sistem tercihi; seçim `localStorage` (`aa-tema`) ile saklanır ve sayfa çizilmeden uygulanır (parlama yok). Logonun lacivert sürümü `currentColor` ile metin rengini alır (açıkta lacivert, koyuda beyaz; logo renkleri dışına çıkılmaz). Tema geçişi destekleyen tarayıcıda düğmeden yayılan daireyle.
+
+### K23. Beş dil: TR, EN, DE, FR, ES
+Proje sahibi "daha fazla yaygın dil" istedi. Almanca, Fransızca ve İspanyolca eklendi. Arapça ve Rusça eklenmedi: kilitli marka fontu Red Hat Display Arapça ve Kiril harflerini içermiyor (başlıklar sistem fontuna düşerdi) ve Arapça sağdan sola düzen ister. Çeviriler Türkçe asıldan yapıldı (İngilizce yardımcı), marka ve ürün adları çevrilmedi. Yollar dile göre çevrildi (`src/i18n` `ROTALAR`; hizmet slug'ları içerikte). DE/FR/ES sayfaları tek rota dosyasından (`src/pages/[...yol].astro`) üretilir. Her metin beş dilde zorunlu (şema); eksik çeviri build'i durdurur. Çeviri aracı: `scripts/ceviri.mjs` (`cikar`, `birlestir <dil>`, `eksik <dil>`). Yasal metinlerde bağlayıcı olanın Türkçe metin olduğu notu korunur.
+
+### K24. Açılış bölümü ve proje slaytları
+Projeler ana sayfada iki kez (açılış vitrini + galeri, ayrıca "Kendi ürünlerimiz") gösteriliyordu. Tekrar kaldırıldı: projeler yalnızca galeride. Açılış bölümü tipografi ağırlıklı: başlığın orta satırı sırayla değişir (yazılımı / web sitesini / e-ticaret mağazasını / yönetim panelini / randevu sistemini); tüm seçenekler aynı kutuda durduğu için sayfa kaymaz. Arkada imlece tepki veren nokta ızgarası (react-bits "Dot Grid" mantığı, canvas, yalnızca hareket varken çizer). Galeri kartlarında her projenin ekranları 4 saniyede bir değişir (yalnızca ekrandaki kartlar; "hareketi azalt"ta durur); kendi ürünlerimiz kartta etiketle belirtilir.
+
+### K25. Ekran görüntüsü oranları
+Masaüstü ekran görüntüleri 16:10 çerçeveye kırpılmadan, üst/alt kenar rengiyle uzatılarak getirilir (içerik kesilmez); mobiller 390:844'e alttan uzatılır ya da kırpılır (`scripts/assets-sync.mjs`).
