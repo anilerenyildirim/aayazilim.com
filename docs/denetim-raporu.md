@@ -63,11 +63,7 @@ Hedef < 50 KB: sağlanıyor. React veya benzeri bir çatı yok.
 
 ### npm audit
 
-```
-4 moderate: css-what <= 8.0.0 (css-select → svgo → astro)
-```
-
-Zincir yalnızca build sırasında Astro'nun SVG optimizasyonunda çalışıyor ve yalnızca repodaki kendi SVG'lerimizi işliyor. Site statik olduğu için çalışma anında karşılığı yok. `npm audit fix --force` Astro'yu 5.x'e düşürdüğü için uygulanmadı. Astro yeni bir sürüm çıkarınca yeniden bakılmalı.
+**0 bulgu.** Önceden 4 orta seviye bulgu vardı: `css-what <= 8.0.0` zinciri (astro → svgo → css-select → css-what), yalnızca build sırasında çalışıyordu. Astro'nun bağımlılığı sürüm 7'ye sabit olduğu için `package.json`'a `"overrides": { "css-what": "^8.1.0" }` eklendi. Build çıktısı override öncesiyle birebir aynı. Astro, svgo'yu düzeltilmiş sürüme geçirince bu override kaldırılabilir.
 
 ## Kalite kapıları
 
