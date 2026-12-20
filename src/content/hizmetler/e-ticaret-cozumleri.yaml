@@ -1,42 +1,46 @@
 sira: 2
 yol: { tr: e-ticaret-cozumleri, en: e-commerce-solutions }
 ad: { tr: "E-Ticaret Çözümleri", en: "E-Commerce Solutions" }
-kapsamOzet: { tr: "Mağaza, yönetim paneli", en: "Online stores, admin panels" }
-seoBaslik: { tr: "E-Ticaret Sitesi ve Yönetim Paneli", en: "E-Commerce Store and Admin Panel" }
+kapsamOzet: { tr: "Mağaza, yönetim paneli, Trendyol, Hepsiburada ve N11 entegrasyonu", en: "Online stores, admin panels, Trendyol, Hepsiburada and N11 integration" }
+seoBaslik: { tr: "E-Ticaret Sitesi ve Pazaryeri Entegrasyonu", en: "E-Commerce Store and Marketplace Integration" }
 aciklama:
-  tr: "Ürünlerinizi internetten satacağınız e-ticaret mağazası ve siparişlerinizi yöneteceğiniz yönetim paneli."
-  en: "An online store to sell your products and an admin panel to manage your orders."
+  tr: "E-ticaret mağazası, yönetim paneli ve Trendyol, Hepsiburada, N11 başta olmak üzere pazaryeri entegrasyonları. Tüm satış kanallarınızı tek panelden yönetin."
+  en: "An online store, an admin panel and integrations with marketplaces such as Trendyol, Hepsiburada and N11. Manage all your sales channels from one panel."
 giris:
-  tr: "Ürünlerinizi internetten satmanız için mağaza sitesi ve siparişleri, ürünleri, stoğu yöneteceğiniz bir panel kuruyoruz."
-  en: "We build a store for selling your products online, and a panel for managing orders, products and stock."
+  tr: "Ürünlerinizi internetten satmanız için mağaza sitesi ve siparişleri, ürünleri, stoğu yöneteceğiniz bir panel kuruyoruz. Trendyol, Hepsiburada ve N11 başta olmak üzere pazaryerlerini bu panele bağlıyoruz; mağazanızı ve pazaryerlerini tek yerden yönetiyorsunuz."
+  en: "We build a store for selling your products online, and a panel for managing orders, products and stock. We connect marketplaces such as Trendyol, Hepsiburada and N11 to this panel, so you manage your store and marketplaces in one place."
 kimIcin:
-  tr: "Ürünlerini internetten satmak isteyen üreticiler, markalar ve mağazalar için. Pazaryerlerinin yanında kendi satış kanalını kurmak isteyen işletmeler için de uygundur."
-  en: "For manufacturers, brands and shops that want to sell online, including businesses that want their own sales channel alongside marketplaces."
+  tr: "Ürünlerini internetten satmak isteyen üreticiler, markalar ve mağazalar için. Pazaryerlerinde satış yapan ve mağazasıyla pazaryerlerini tek panelden yönetmek isteyen işletmeler için de uygundur."
+  en: "For manufacturers, brands and shops that want to sell online, including businesses that sell on marketplaces and want to manage their store and marketplaces from one panel."
 kapsam:
   tr:
     - "Ürün listeleme, kategori ve ürün detay sayfaları"
     - "Sepet ve sipariş akışı"
     - "Ödeme altyapısı entegrasyonu"
     - "Sipariş, ürün ve stok yönetim paneli"
+    - "Trendyol, Hepsiburada ve N11 başta olmak üzere pazaryeri entegrasyonları"
+    - "Ürün, stok ve fiyatların pazaryerleriyle eşitlenmesi, pazaryeri siparişlerinin panelde toplanması"
     - "Mobil uyumlu mağaza tasarımı"
   en:
     - "Product listing, category and product pages"
     - "Cart and checkout flow"
     - "Payment provider integration"
     - "Admin panel for orders, products and stock"
+    - "Marketplace integrations, including Trendyol, Hepsiburada and N11"
+    - "Syncing products, stock and prices with marketplaces, and collecting marketplace orders in the panel"
     - "Mobile-friendly store design"
 surec:
   tr:
-    - "Ürünlerinizi, satış şeklinizi ve kullandığınız ödeme altyapısını konuşuruz."
+    - "Ürünlerinizi, satış şeklinizi, kullandığınız ödeme altyapısını ve satış yaptığınız pazaryerlerini konuşuruz."
     - "Mağaza ve panel kapsamını yazılı olarak çıkarır, teklif veririz."
     - "Mağaza tasarımını hazırlar, onayınıza sunarız."
-    - "Mağazayı ve paneli geliştirir, ürünleri birlikte yükleriz."
+    - "Mağazayı, paneli ve pazaryeri entegrasyonlarını geliştirir, ürünleri birlikte yükleriz."
     - "Test siparişleriyle akışı denedikten sonra yayına alırız."
   en:
-    - "We talk about your products, how you sell and which payment provider you use."
+    - "We talk about your products, how you sell, which payment provider you use and which marketplaces you sell on."
     - "We write down the store and panel scope, then send a quote."
     - "We prepare the store design and send it for your approval."
-    - "We build the store and panel, then upload the products together."
+    - "We build the store, the panel and the marketplace integrations, then upload the products together."
     - "We test the flow with test orders, then launch."
 sss:
   - soru: { tr: "Hangi ödeme altyapılarıyla çalışıyorsunuz?", en: "Which payment providers do you work with?" }
@@ -51,3 +55,7 @@ sss:
     cevap:
       tr: "Yönetim panelinden siparişleri, durumlarını ve müşteri bilgilerini görürsünüz."
       en: "You see orders, their status and customer details in the admin panel."
+  - soru: { tr: "Hangi pazaryerleriyle entegrasyon yapıyorsunuz?", en: "Which marketplaces do you integrate with?" }
+    cevap:
+      tr: "Başta Trendyol, Hepsiburada ve N11 olmak üzere satış yaptığınız pazaryerlerini panelinize bağlıyoruz. Ürün, stok ve fiyatlar eşitlenir, pazaryeri siparişleri panelde toplanır. Hangi pazaryerlerinin bağlanacağını kapsamda birlikte belirliyoruz."
+      en: "We connect the marketplaces you sell on to your panel, mainly Trendyol, Hepsiburada and N11. Products, stock and prices stay in sync, and marketplace orders are collected in the panel. We decide together which marketplaces to connect as part of the scope."
