@@ -14,7 +14,7 @@ const PROJELER = ['fabrikadann', 'order-cabuk-randevu', 'onlinemenu-qr', 'konfor
 const arg = process.argv.slice(2);
 const onizlemeSira = arg.indexOf('--onizleme');
 const onizleme = onizlemeSira >= 0 ? resolve(arg[onizlemeSira + 1]) : null;
-const cikti = resolve(arg.find((a, i) => !a.startsWith('--') && i !== onizlemeSira + 1) ?? resolve(KLASOR, 'A&A Yazılım şirket profili.pdf'));
+const cikti = resolve(arg.find((a, i) => !a.startsWith('--') && !(onizlemeSira >= 0 && i === onizlemeSira + 1)) ?? resolve(KLASOR, 'A&A Yazılım şirket profili.pdf'));
 
 // 1. Proje ekranları: 16:10 masaüstü görüntüleri, PDF küçük kalsın diye JPEG.
 await mkdir(resolve(KLASOR, 'gorseller'), { recursive: true });

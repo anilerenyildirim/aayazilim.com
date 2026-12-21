@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<title>A&amp;A Yazılım: sana kalan görevler</title>
+<!-- Görev listesi (A4). PDF: node scripts/belge-pdf.mjs belgeler/gorevler/gorevler.html <çıktı.pdf> -->
+<style>
+  @font-face { font-family: 'Red Hat Display'; font-weight: 400; src: url('../../public/fonts/red-hat-display-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 400; src: url('../../public/fonts/red-hat-display-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 500; src: url('../../public/fonts/red-hat-display-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 500; src: url('../../public/fonts/red-hat-display-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 700; src: url('../../public/fonts/red-hat-display-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 700; src: url('../../public/fonts/red-hat-display-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  @page { size: A4; margin: 16mm 17mm 18mm; }
+  :root { --lacivert: #020035; --zemin-2: #f3f4f8; --metin-2: #4b5068; --cizgi: #dadde6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Red Hat Display', sans-serif; color: var(--lacivert); font-size: 9.6pt; line-height: 1.5; }
+  @media screen { body { width: 176mm; margin: 10mm auto; } }
+  p, li { text-wrap: pretty; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+
+  .bas { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 6mm; border-bottom: 0.6mm solid var(--lacivert); }
+  .bas img { height: 9mm; }
+  .bas .tarih { font-size: 8.5pt; color: var(--metin-2); }
+  h1 { margin-top: 8mm; font-size: 26pt; letter-spacing: -0.02em; }
+  .giris { margin-top: 3mm; font-size: 11pt; color: var(--metin-2); width: 160mm; }
+
+  .ozet { margin-top: 7mm; background: var(--zemin-2); padding: 5mm 6mm; }
+  .ozet h2 { font-size: 11pt; }
+  .ozet ul { margin-top: 2mm; list-style: none; columns: 2; column-gap: 8mm; }
+  .ozet li { font-size: 9pt; padding-left: 5mm; position: relative; break-inside: avoid; margin-top: 1mm; }
+  .ozet li::before { content: ''; position: absolute; left: 0; top: 1.3mm; width: 2.6mm; height: 2.6mm; border: 0.35mm solid var(--lacivert); border-radius: 0.5mm; }
+
+  .gorev { margin-top: 9mm; break-inside: avoid-page; }
+  .gorev-bas { display: flex; gap: 4mm; align-items: baseline; padding-bottom: 2mm; border-bottom: 0.3mm solid var(--cizgi); }
+  .kutu { flex: none; width: 4.5mm; height: 4.5mm; border: 0.45mm solid var(--lacivert); border-radius: 0.8mm; transform: translateY(0.6mm); }
+  .gorev h2 { font-size: 14pt; }
+  .oncelik { margin-left: auto; flex: none; font-size: 7.5pt; font-weight: 500; padding: 0.4mm 2mm; border-radius: 10mm; border: 0.3mm solid var(--lacivert); }
+  .oncelik.yuksek { background: var(--lacivert); color: #fff; }
+  .neden { margin-top: 2.5mm; color: var(--metin-2); }
+  .gorev h3 { margin-top: 3.5mm; font-size: 10pt; }
+  ol, .liste { margin-top: 1.5mm; padding-left: 5.5mm; }
+  ol li, .liste li { margin-top: 1.2mm; }
+  .liste { list-style: disc; }
+  .gonder { margin-top: 3mm; padding: 2.5mm 4mm; border-left: 0.8mm solid var(--lacivert); background: var(--zemin-2); font-size: 9pt; }
+  .gonder b { font-weight: 700; }
+  .hazir { margin-top: 2.5mm; padding: 3mm 4mm; border: 0.3mm dashed var(--metin-2); border-radius: 1mm; font-size: 9pt; }
+  .hazir .etiket { display: block; font-size: 7.8pt; font-weight: 500; color: var(--metin-2); margin-bottom: 1mm; }
+  .not { margin-top: 2.5mm; font-size: 8.6pt; color: var(--metin-2); }
+  b { font-weight: 700; }
+  code { font-family: inherit; font-weight: 500; background: var(--zemin-2); padding: 0 1mm; border-radius: 0.5mm; }
+
+  .yapilan { margin-top: 10mm; break-inside: avoid-page; }
+  .yapilan h2 { font-size: 14pt; padding-bottom: 2mm; border-bottom: 0.3mm solid var(--cizgi); }
+  .yapilan ul { margin-top: 2mm; list-style: none; }
+  .yapilan li { margin-top: 1.4mm; padding-left: 6mm; position: relative; font-size: 9pt; }
+  .yapilan li::before { content: '✓'; position: absolute; left: 0; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="bas">
+  <img src="../../src/assets/marka/aa-yazilim-yatay-lacivert.svg" alt="A&amp;A Yazılım" />
+  <span class="tarih">21 Aralık 2026</span>
+</div>
+
+<h1>Sana kalan görevler</h1>
+<p class="giris">Sitenin Google'da, Haritalar'da ve yapay zekâ aramalarında görünmesi için teknik altyapı hazır. Aşağıdakiler yalnız senin yapabileceğin işler: kimlik doğrulama, hesap açma, müşteriyle iletişim ve bilgi verme. Her görevin altında adımlar ve bana göndermen gerekenler var.</p>
+
+<div class="ozet">
+  <h2>Kısa liste</h2>
+  <ul>
+    <li>Google İşletme Profili'ni doğrula</li>
+    <li>Sosyal medya hesaplarını aç, adresleri bana gönder</li>
+    <li>Müşterilerden Google yorumu iste</li>
+    <li>Müşteri sitelerine A&amp;A Yazılım bağlantısı için onay al</li>
+    <li>WhatsApp numarasını ve şirket hikâyesini gönder</li>
+    <li>Yasal metinleri hukukçuya kontrol ettir</li>
+    <li>Konfor Temizlik'in kopya profilini çöz</li>
+    <li>İstersen: Apple, Yandex ve Bing haritalarına ekle</li>
+  </ul>
+</div>
+
+<!-- 1 -->
+<section class="gorev">
+  <div class="gorev-bas"><span class="kutu"></span><h2>Google İşletme Profili'ni doğrula</h2><span class="oncelik yuksek">Önce bu</span></div>
+  <p class="neden">"İstanbul yazılım firması", "Büyükçekmece web tasarım" gibi yerel aramalarda ve Haritalar'da görünmenin en etkili yolu. Profili "A&amp;A Yazılım" adıyla, <b>Yazılım şirketi</b> kategorisinde, hizmet bölgesi İstanbul olacak şekilde oluşturdum; adres herkese gösterilmeyecek. Doğrulamayı yalnız sen yapabilirsin.</p>
+  <h3>Nasıl yapılır</h3>
+  <ol>
+    <li><b>business.google.com</b> adresine anilereny@gmail.com hesabıyla gir, listede <b>A&amp;A Yazılım</b>'ı aç.</li>
+    <li><b>Doğrula</b>'ya bas. Google senden posta adresi isteyecek: açık adresini yaz (ilçe Büyükçekmece, il İstanbul). Bu adres herkese gösterilmez; posta kutusu kabul edilmez.</li>
+    <li>Google'ın sunduğu doğrulama yöntemini seç ve ekrandaki talimatları izle. Video doğrulamada genelde şunları göstermen istenir: bulunduğun yer, işi yaptığını gösteren ekipman (bilgisayar, çalışma ortamı) ve işletmeyi yönettiğini gösteren bir belge.</li>
+    <li>Doğrulama birkaç gün sürebilir; sonuç e-postayla gelir.</li>
+  </ol>
+  <p class="not">Not: Google İşletme Profili, müşterileriyle yüz yüze temas kuran işletmeler içindir; yalnız internetten çalışan işletmeler uygun sayılmaz. Profil, müşterinin yerine giden hizmet bölgesi işletmesi olarak açıldı (menü ve NFC kurulumları, görüşmeler gibi).</p>
+  <h3>Doğrulandıktan sonra</h3>
+  <ul class="liste">
+    <li>Logo ve kapak görseli ekle (istersen kare logo ve kapak görselini ben hazırlarım).</li>
+    <li>Açıklama alanına aşağıdaki metni yapıştır; hizmetler bölümüne sitedeki 8 hizmeti ekle.</li>
+    <li>Proje ekran görüntülerini fotoğraf olarak yükle.</li>
+  </ul>
+  <div class="hazir"><span class="etiket">Hazır metin: işletme açıklaması</span>A&amp;A Yazılım, İstanbul'da işletmelere web sitesi, e-ticaret mağazası, pazaryeri entegrasyonu, özel yazılım (yönetim paneli, CRM), SEO ve GEO çalışması ile Meta reklam yönetimi sunan bir yazılım şirketidir. Kendi ürünlerimiz: e-ticaret platformu fabrikadann, randevu ve müşteri takip sistemi ORDER ve QR menü ürünü onlinemenu-qr. Kapsamı yazılı olarak çıkarıyor, tasarımı onaya sunuyor, yayından sonra bakımı sürdürüyoruz.</div>
+  <div class="gonder"><b>Bana gönder:</b> Doğrulama tamamlanınca haber ver; profil bağlantısını siteye ekleyeyim.</div>
+</section>
+
+<!-- 2 -->
+<section class="gorev">
+  <div class="gorev-bas"><span class="kutu"></span><h2>Sosyal medya hesaplarını aç</h2><span class="oncelik yuksek">Önemli</span></div>
+  <p class="neden">Google ve yapay zekâ araçları bir şirketi, farklı yerlerde aynı bilgilerle görünen hesaplarından tanır. Bu hesapları sitenin yapılandırılmış verisine bağlayacağım.</p>
+  <h3>Nasıl yapılır</h3>
+  <ol>
+    <li><b>LinkedIn şirket sayfası</b> aç (kişisel profilinden "Sayfa oluştur" → Şirket).</li>
+    <li><b>Instagram</b>'da işletme hesabı aç; <b>Facebook sayfası</b> oluştur. A&amp;A Yazılım'ın kendi Meta reklamları için de gerekli.</li>
+    <li>Her hesapta aynı bilgileri kullan: ad <b>A&amp;A Yazılım</b>, web <b>aayazilim.com</b>, e-posta <b>destek@aayazilim.com</b>, telefon <b>+90 543 817 22 35</b>, konum <b>Büyükçekmece / İstanbul</b>.</li>
+    <li>Profil fotoğrafı olarak marka paketindeki kare "A" işaretini kullan.</li>
+  </ol>
+  <div class="hazir"><span class="etiket">Hazır metin: kısa tanıtım (Instagram, en fazla 150 karakter)</span>Web sitesi, e-ticaret, özel yazılım, SEO ve GEO, Meta reklam yönetimi. İstanbul. Teklif: aayazilim.com</div>
+  <div class="hazir"><span class="etiket">Hazır metin: uzun tanıtım (LinkedIn "Hakkında", Facebook)</span>A&amp;A Yazılım; işletmelere web sitesi, e-ticaret, pazaryeri entegrasyonu, özel yazılım, SEO ve GEO ile Meta reklam yönetimi sunan İstanbul merkezli bir yazılım şirketidir. Müşteri projelerinin yanında kendi ürünlerini de canlıda çalıştırır: e-ticaret platformu fabrikadann, randevu sistemi ORDER ve QR menü ürünü onlinemenu-qr. Kapsamı yazılı olarak çıkarır, tasarımı onaya sunar, yayından sonra bakımı sürdürür.</div>
+  <div class="gonder"><b>Bana gönder:</b> Açtığın hesapların adresleri.</div>
+</section>
+
+<!-- 3 -->
+<section class="gorev">
+  <div class="gorev-bas"><span class="kutu"></span><h2>Müşterilerden Google yorumu iste</h2><span class="oncelik">Profil doğrulandıktan sonra</span></div>
+  <p class="neden">Yorumlar Haritalar'daki sıralamayı ve güveni doğrudan etkiler. Gerçek müşteri yorumu yapay zekâ özetlerinde de işletmenin anılmasına katkı sağlar.</p>
+  <ol>
+    <li>Profilde <b>Yorum isteyin</b> bağlantısını kopyala.</li>
+    <li>Birlikte çalıştığın müşterilere (Konfor Temizlik, Cafe Leo Teras, Leo Lounge, fabrikadann) kısa bir mesajla gönder.</li>
+    <li>Gelen her yoruma profil üzerinden kısa ve kişisel bir cevap yaz.</li>
+  </ol>
+  <p class="not">Google, karşılığında indirim ya da hediye verilerek alınan yorumları ve sahte yorumları yasaklar; profil kapatılabilir. Yalnız gerçek müşterilerden, karşılıksız iste.</p>
+  <div class="hazir"><span class="etiket">Hazır mesaj</span>Merhaba, birlikte çalışmamızdan memnun kaldıysanız Google'da kısa bir yorum yazmanız bize çok yardımcı olur: [yorum bağlantısı]. Teşekkürler, A&amp;A Yazılım</div>
+</section>
+
+<!-- 4 -->
+<section class="gorev">
+  <div class="gorev-bas"><span class="kutu"></span><h2>Müşteri sitelerine A&amp;A Yazılım bağlantısı</h2><span class="oncelik">Önemli</span></div>
+  <p class="neden">Başka sitelerden gelen bağlantılar, Google'ın bir siteye güvenmesindeki en güçlü sinyallerden biri. Yaptığımız sitelerin altbilgisine küçük bir "Web sitesi: A&amp;A Yazılım" bağlantısı koymak bu sinyali verir.</p>
+  <ol>
+    <li>Müşterilerden onay al: <b>fabrikadann.com</b>, <b>konfortemizlik.com</b>, Leo menü siteleri. Kendi ürünlerimiz (<b>onlinemenu-qr.com</b>, <b>cabukrandevu.com</b>, <b>pos.cabukrandevu.com</b>) için onay gerekmiyor.</li>
+    <li>Onay verenleri bana yaz; bağlantıları ilgili projelere ben eklerim.</li>
+  </ol>
+  <div class="gonder"><b>Bana gönder:</b> Onay veren müşterilerin listesi.</div>
+</section>
+
+<!-- 5 -->
+<section class="gorev">
+  <div class="gorev-bas"><span class="kutu"></span><h2>WhatsApp numarası ve şirket hikâyesi</h2></div>
+  <p class="neden">Sitede WhatsApp bağlantısı ve "Hakkımızda"daki şirket hikâyesi, bilgi gelene kadar gizli duruyor.</p>
+  <ul class="liste">
+    <li><b>WhatsApp:</b> Müşterilerin yazacağı numara (WhatsApp Business önerilir).</li>
+    <li><b>Şirket hikâyesi:</b> 2–3 cümle: A&amp;A Yazılım nasıl başladı, adındaki iki A neyi temsil ediyor, nerede çalışıyorsunuz. Yıl ya da rakam zorunlu değil.</li>
+  </ul>
+  <div class="gonder"><b>Bana gönder:</b> Numara ve hikâye metni; beş dile ben çeviririm.</div>
+</section>
+
+<!-- 6 -->
+<section class="gorev">
+  <div class="gorev-bas"><span class="kutu"></span><h2>Yasal metinleri hukukçuya kontrol ettir</h2></div>
+  <p class="neden">KVKK aydınlatma metni, gizlilik ve çerez politikaları gerçek veri akışına göre yazıldı ve bugün Google Analytics'e göre güncellendi. Bir hukukçunun kontrol etmesi gerekiyor.</p>
+  <ul class="liste">
+    <li>Özellikle: Google Analytics ve Cloudflare, Resend gibi hizmetler nedeniyle <b>yurt dışına veri aktarımı</b> ve bunun hukuki dayanağı.</li>
+    <li>VERBİS kaydı yükümlülüğünüz olup olmadığı.</li>
+    <li>Metinler: aayazilim.com/kvkk-aydinlatma-metni, /gizlilik-politikasi, /cerez-politikasi.</li>
+  </ul>
+  <div class="gonder"><b>Bana gönder:</b> Hukukçunun düzeltmeleri; beş dilde ben işlerim.</div>
+</section>
+
+<!-- 7 -->
+<section class="gorev">
+  <div class="gorev-bas"><span class="kutu"></span><h2>Konfor Temizlik'in kopya profili</h2></div>
+  <p class="neden">Google İşletme Profili hesabında iki ayrı, doğrulanmamış "Konfor Temizlik" kaydı var. Kopya kayıtlar Haritalar'da müşterinin görünürlüğünü bölebilir.</p>
+  <ol>
+    <li>Müşteriyle konuş: hangisi doğru kayıt?</li>
+    <li>Doğru kaydı müşteri doğrulasın; diğerini business.google.com üzerinden kaldırın.</li>
+  </ol>
+</section>
+
+<!-- 8 -->
+<section class="gorev">
+  <div class="gorev-bas"><span class="kutu"></span><h2>İstersen: diğer haritalar</h2><span class="oncelik">İsteğe bağlı</span></div>
+  <ul class="liste">
+    <li><b>Bing Places:</b> Google İşletme Profili doğrulandıktan sonra bilgileri oradan içe aktarabilir.</li>
+    <li><b>Apple Business Connect:</b> iPhone'larda Apple Haritalar'da görünmek için.</li>
+    <li><b>Yandex Business:</b> Yandex Haritalar için.</li>
+  </ul>
+  <p class="not">Her yerde aynı ad, telefon ve web adresi kullanılmalı.</p>
+</section>
+
+<section class="yapilan">
+  <h2>Benim yaptıklarım</h2>
+  <ul>
+    <li>Google Search Console: aayazilim.com doğrulandı, site haritası gönderildi, 10 sayfa için dizine ekleme istendi.</li>
+    <li>Bing Webmaster Tools: site doğrulandı, site haritası gönderildi; adresler IndexNow ile Bing ve Yandex'e bildiriliyor.</li>
+    <li>Google Analytics: "A&amp;A Yazılım" hesabı ve aayazilim.com mülkü kuruldu. Ziyaretçi onayıyla çalışıyor; reklam özellikleri kapalı.</li>
+    <li>Google İşletme Profili oluşturuldu (doğrulama sende).</li>
+    <li>Site: SEO ve GEO hizmeti, Yazılım Rehberi ve ilk 4 yazı, yapılandırılmış veri, llms.txt; çerez, gizlilik ve KVKK metinleri 5 dilde güncellendi.</li>
+  </ul>
+  <p class="not">Devam eden: kalan sayfalar için dizine ekleme istekleri, yeni rehber yazıları ve Search Console takibi.</p>
+</section>
+
+</body>
+</html>
