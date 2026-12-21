@@ -2,7 +2,7 @@
 import Temel from '../layouts/Temel.astro';
 import { ROTALAR, firma, hizmetleriAl, metinler, rota, type Dil } from '../i18n';
 import { telBaglantisi, whatsappBaglantisi } from '../lib/iletisim';
-import { LIMITLER, TUZAK_ALANI } from '../sunucu/iletisim/kurallar';
+import { LIMITLER, TURNSTILE_EYLEMI, TUZAK_ALANI } from '../sunucu/iletisim/kurallar';
 import { productionMi } from '../lib/ortam';
 
 interface Props {
@@ -115,6 +115,7 @@ const alanSinifi =
                 name="telefon"
                 type="tel"
                 autocomplete="tel"
+                inputmode="tel"
                 maxlength={LIMITLER.telefon.max}
                 aria-describedby="telefon-hata"
                 class={alanSinifi}
@@ -173,7 +174,8 @@ const alanSinifi =
             class="cf-turnstile mt-8 min-h-[65px]"
             data-sitekey={siteAnahtari}
             data-language={dil}
-            data-theme="light"
+            data-action={TURNSTILE_EYLEMI}
+            data-theme="auto"
             data-size="flexible"
           >
           </div>

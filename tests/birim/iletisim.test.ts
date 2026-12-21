@@ -41,7 +41,9 @@ class BellekDepo implements Depo {
   }
 }
 
-function kur(secenek: { turnstile?: boolean; resendDurum?: number } = {}) {
+function kur(
+  secenek: { turnstile?: boolean; resendDurum?: number; hostname?: string; action?: string } = {},
+) {
   const depo = new BellekDepo();
   const loglar: { olay: string; ayrinti?: Record<string, string | number> }[] = [];
   const cagrilar: { url: string; govde: unknown }[] = [];
@@ -49,7 +51,14 @@ function kur(secenek: { turnstile?: boolean; resendDurum?: number } = {}) {
     const url = String(girdi);
     cagrilar.push({ url, govde: init?.body });
     if (url.includes('turnstile')) {
-      return new Response(JSON.stringify({ success: secenek.turnstile ?? true }), { status: 200 });
+      return new Response(
+        JSON.stringify({
+          success: secenek.turnstile ?? true,
+          hostname: secenek.hostname ?? 'aayazilim.com',
+          action: secenek.action ?? 'iletisim',
+        }),
+        { status: 200 },
+      );
     }
     return new Response('{}', { status: secenek.resendDurum ?? 200 });
   }) as unknown as typeof fetch;
@@ -164,6 +173,62 @@ describe('iletisimIsle', () => {
     expect(cagrilar.some((c) => c.url.includes('resend'))).toBe(false);
   });
 
+  it('gerçek anahtarda başka alan adından ya da başka eylemden gelen token reddedilir', async () => {
+    const GERCEK = { ...ORTAM, TURNSTILE_SECRET_KEY: '0xGERCEK' };
+    expect((await iletisimIsle(istek(gecerli), GERCEK, kur().b)).status).toBe(200);
+    expect((await iletisimIsle(istek(gecerli), GERCEK, kur({ hostname: 'kotu.example' }).b)).status).toBe(403);
+    expect((await iletisimIsle(istek(gecerli), GERCEK, kur({ action: 'giris' }).b)).status).toBe(403);
+    expect((await iletisimIsle(istek(gecerli), GERCEK, kur({ hostname: 'www.aayazilim.com' }).b)).status).toBe(200);
+  });
+
+  it('Turnstile başarısız denemeleri de hız sınırına sayılır', async () => {
+    const { b } = kur({ turnstile: false });
+    for (let i = 0; i < 5; i++) expect((await iletisimIsle(istek(gecerli), ORTAM, b)).status).toBe(403);
+    expect((await iletisimIsle(istek(gecerli), ORTAM, b)).status).toBe(429);
+  });
+
+  it('günlük site sınırı aşılınca kaydetmeden 429 döner', async () => {
+    const { depo, cagrilar, b } = kur();
+    const gun = Math.floor(1_700_000_000_000 / (24 * 60 * 60 * 1000));
+    depo.sayac.set(`gun:site:${gun}`, 80);
+    const y = await iletisimIsle(istek(gecerli), ORTAM, b);
+    expect(y.status).toBe(429);
+    expect(depo.kayitlar.size).toBe(0);
+    expect(cagrilar.some((c) => c.url.includes('resend'))).toBe(false);
+  });
+
+  it('Content-Length olmadan gönderilen büyük gövdeyi okumayı keser', async () => {
+    const { b } = kur();
+    const parca = new TextEncoder().encode('x'.repeat(4096));
+    let n = 0;
+    const akis = new ReadableStream<Uint8Array>({
+      pull(c) {
+        if (n++ < 100) c.enqueue(parca);
+        else c.close();
+      },
+    });
+    const y = await iletisimIsle(
+      new Request(URL_, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: 'https://aayazilim.com' },
+        body: akis,
+        // @ts-expect-error Node fetch akış gövdesi için gerekli
+        duplex: 'half',
+      }),
+      ORTAM,
+      b,
+    );
+    expect(y.status).toBe(413);
+    expect(n).toBeLessThan(10);
+  });
+
+  it('API yanıtları güvenlik başlıklarını taşır', async () => {
+    const y = await iletisimIsle(istek(gecerli, { yontem: 'GET' }), ORTAM, kur().b);
+    expect(y.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(y.headers.get('Cache-Control')).toBe('no-store');
+    expect(y.headers.get('Strict-Transport-Security')).toContain('max-age=');
+  });
+
   it('loglarda kişisel veri yok', async () => {
     const { loglar, b } = kur({ resendDurum: 500 });
     await iletisimIsle(istek(gecerli), ORTAM, b);
@@ -214,6 +279,35 @@ describe('doğrulama', () => {
   it('bilinmeyen hizmeti reddeder', () => {
     const d = formuDogrula({ ...gecerli, hizmet: 'fotograf-cekimi' });
     expect(d).toMatchObject({ tur: 'hatali', alanlar: ['hizmet'] });
+  });
+
+  it('telefon: gerçekçi uzunluk ve biçim', () => {
+    for (const t of ['+90 555 000 00 00', '0 (543) 817 22 35', '05438172235', '+44 20 7946 0958']) {
+      expect(formuDogrula({ ...gecerli, telefon: t }).tur, t).toBe('gecerli');
+    }
+    for (const t of ['5438172222222222222222222', '123456', '+90+555 000 00 00', '555-abc-0000', '1'.repeat(16)]) {
+      expect(formuDogrula({ ...gecerli, telefon: t }), t).toMatchObject({ tur: 'hatali', alanlar: ['telefon'] });
+      expect(istemciDogrula({ ...gecerli, telefon: t }), t).toEqual(['telefon']);
+    }
+  });
+
+  it('görünmez ve yön değiştiren karakterleri temizler', () => {
+    const d = formuDogrula({
+      ...gecerli,
+      adSoyad: 'Ali\u202eredla\u200b Veli',
+      firma: 'Fir\u0000ma\r\nLtd',
+      mesaj: 'Merhaba,\r\nbir \u2066panel\u2069 istiyoruz.\u0007',
+    });
+    expect(d.tur).toBe('gecerli');
+    if (d.tur !== 'gecerli') return;
+    expect(d.veri.adSoyad).toBe('Aliredla Veli');
+    expect(d.veri.firma).toBe('Firma Ltd');
+    expect(d.veri.mesaj).toBe('Merhaba,\nbir panel istiyoruz.');
+  });
+
+  it('harf içermeyen adı reddeder', () => {
+    expect(formuDogrula({ ...gecerli, adSoyad: '12345' })).toMatchObject({ alanlar: ['adSoyad'] });
+    expect(istemciDogrula({ ...gecerli, adSoyad: '!!!' })).toEqual(['adSoyad']);
   });
 
   it('istemci kontrolü sunucuyla aynı alanları yakalar', () => {

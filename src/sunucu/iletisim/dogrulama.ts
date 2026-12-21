@@ -1,20 +1,34 @@
 import { z } from 'zod';
-import { ALANLAR, HIZMET_DEGERLERI, LIMITLER, TELEFON_DESENI, TUZAK_ALANI, type Alan } from './kurallar';
+import {
+  ALANLAR,
+  HARF_DESENI,
+  HIZMET_DEGERLERI,
+  LIMITLER,
+  TUZAK_ALANI,
+  metinTemizle,
+  telefonGecerli,
+  type Alan,
+} from './kurallar';
 
-const metin = (min: number, max: number) => z.string().trim().min(min).max(max);
+// Ham girdi önce kabaca sınırlanır (dev metinler temizlenmeden reddedilsin), sonra
+// görünmez/yön değiştiren karakterler temizlenip asıl uzunluk kuralları uygulanır.
+const temiz = (hamAzami: number, cokSatir = false) =>
+  z
+    .string()
+    .max(hamAzami * 2)
+    .transform((s) => metinTemizle(s, cokSatir));
 
 export const formSemasi = z.object({
-  adSoyad: metin(LIMITLER.adSoyad.min, LIMITLER.adSoyad.max),
+  adSoyad: temiz(LIMITLER.adSoyad.max).pipe(
+    z.string().min(LIMITLER.adSoyad.min).max(LIMITLER.adSoyad.max).regex(HARF_DESENI),
+  ),
   eposta: z.string().trim().max(LIMITLER.eposta.max).pipe(z.email()),
-  telefon: z
-    .string()
-    .trim()
-    .max(LIMITLER.telefon.max)
-    .refine((t) => t === '' || TELEFON_DESENI.test(t))
+  telefon: temiz(LIMITLER.telefon.max)
+    .pipe(z.string().refine((t) => t === '' || telefonGecerli(t)))
     .default(''),
-  firma: z.string().trim().max(LIMITLER.firma.max).default(''),
+  firma: temiz(LIMITLER.firma.max).pipe(z.string().max(LIMITLER.firma.max)).default(''),
   hizmet: z.union([z.enum(HIZMET_DEGERLERI), z.literal('')]).default(''),
-  mesaj: metin(LIMITLER.mesaj.min, LIMITLER.mesaj.max),
+  mesaj: temiz(LIMITLER.mesaj.max, true).pipe(z.string().min(LIMITLER.mesaj.min).max(LIMITLER.mesaj.max)),
   dil: z.enum(['tr', 'en', 'de', 'fr', 'es']).default('tr'),
   turnstile: z.string().min(1).max(4096),
   [TUZAK_ALANI]: z.string().max(500).default(''),

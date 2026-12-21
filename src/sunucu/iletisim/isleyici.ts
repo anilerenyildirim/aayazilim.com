@@ -1,5 +1,5 @@
 import { formuDogrula } from './dogrulama';
-import { AZAMI_GOVDE_BAYT, HIZ_PENCERESI_MS, HIZ_SINIRI } from './kurallar';
+import { AZAMI_GOVDE_BAYT, GUN_MS, GUNLUK_SINIR, HIZ_PENCERESI_MS, HIZ_SINIRI } from './kurallar';
 import { ipHmac } from './yardimcilar';
 import { bildirimGonder, turnstileDogrula } from './servisler';
 import type { Depo } from './depo';
@@ -30,11 +30,47 @@ const HIZMET_ADLARI: Record<string, string> = {
   diger: 'Diğer / emin değil',
 };
 
+/** API yanıtları statik dosyalardaki _headers'tan geçmez; güvenlik başlıkları burada. */
+export const API_BASLIKLARI = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  'Referrer-Policy': 'no-referrer',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+} as const;
+
 function json(durum: number, govde: Record<string, unknown>, ekBaslik: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(govde), {
     status: durum,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...ekBaslik },
+    headers: { ...API_BASLIKLARI, ...ekBaslik },
   });
+}
+
+/** Gövdeyi en çok `azami` bayt okur; aşılırsa okumayı keser ve null döner. */
+async function sinirliOku(istek: Request, azami: number): Promise<string | null> {
+  if (!istek.body) return '';
+  const okuyucu = istek.body.getReader();
+  const parcalar: Uint8Array[] = [];
+  let toplam = 0;
+  for (;;) {
+    const { done, value } = await okuyucu.read();
+    if (done) break;
+    toplam += value.byteLength;
+    if (toplam > azami) {
+      await okuyucu.cancel().catch(() => {});
+      return null;
+    }
+    parcalar.push(value);
+  }
+  const birlesik = new Uint8Array(toplam);
+  let konum = 0;
+  for (const p of parcalar) {
+    birlesik.set(p, konum);
+    konum += p.byteLength;
+  }
+  return new TextDecoder().decode(birlesik);
 }
 
 export async function iletisimIsle(istek: Request, ortam: Ortam, b: Bagimliliklar): Promise<Response> {
@@ -52,8 +88,9 @@ export async function iletisimIsle(istek: Request, ortam: Ortam, b: Bagimlilikla
 
   const uzunluk = Number(istek.headers.get('Content-Length') ?? '0');
   if (uzunluk > AZAMI_GOVDE_BAYT) return json(413, { hata: 'boyut' });
-  const ham = await istek.text();
-  if (new TextEncoder().encode(ham).byteLength > AZAMI_GOVDE_BAYT) return json(413, { hata: 'boyut' });
+  // Content-Length gönderilmeyen (chunked) isteklerde gövde sınırı aşılınca okumayı bırak.
+  const ham = await sinirliOku(istek, AZAMI_GOVDE_BAYT);
+  if (ham === null) return json(413, { hata: 'boyut' });
 
   let girdi: unknown;
   try {
@@ -79,17 +116,10 @@ export async function iletisimIsle(istek: Request, ortam: Ortam, b: Bagimlilikla
     return json(500, { hata: 'sunucu' });
   }
 
-  // 3. Turnstile sunucuda
+  // 3. IP bazlı hız sınırı (HMAC'lenmiş IP). Turnstile'dan önce: başarısız denemeler de sayılır.
   const ip = istek.headers.get('CF-Connecting-IP') ?? '';
-  const insan = await turnstileDogrula(v.turnstile, ortam.TURNSTILE_SECRET_KEY, ip, b.getir);
-  if (!insan) {
-    b.log('turnstile_reddedildi');
-    return json(403, { hata: 'turnstile' });
-  }
-
-  // 4. IP bazlı hız sınırı (HMAC'lenmiş IP)
   try {
-    const anahtar = await ipHmac(ip || 'bilinmiyor', ortam.IP_HMAC_SECRET);
+    const anahtar = `ip:${await ipHmac(ip || 'bilinmiyor', ortam.IP_HMAC_SECRET)}`;
     const pencere = Math.floor(b.simdi() / HIZ_PENCERESI_MS);
     const sayi = await b.depo.hizSayaci(anahtar, pencere);
     if (sayi > HIZ_SINIRI) {
@@ -98,6 +128,26 @@ export async function iletisimIsle(istek: Request, ortam: Ortam, b: Bagimlilikla
     }
   } catch {
     b.log('hiz_siniri_hata');
+    return json(500, { hata: 'sunucu' });
+  }
+
+  // 4. Turnstile sunucuda
+  const insan = await turnstileDogrula(v.turnstile, ortam.TURNSTILE_SECRET_KEY, ip, b.getir);
+  if (!insan) {
+    b.log('turnstile_reddedildi');
+    return json(403, { hata: 'turnstile' });
+  }
+
+  // 4b. Sitenin tamamı için günlük üst sınır (yalnız doğrulanmış gönderimler sayılır).
+  try {
+    const gun = Math.floor(b.simdi() / GUN_MS);
+    const toplam = await b.depo.hizSayaci('gun:site', gun);
+    if (toplam > GUNLUK_SINIR) {
+      b.log('gunluk_sinir');
+      return json(429, { hata: 'hiz' }, { 'Retry-After': '3600' });
+    }
+  } catch {
+    b.log('gunluk_sinir_hata');
     return json(500, { hata: 'sunucu' });
   }
 

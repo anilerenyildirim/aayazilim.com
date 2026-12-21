@@ -1,9 +1,19 @@
 import { htmlKacis, baslikTemizle } from './yardimcilar';
 import type { Basvuru } from './depo';
+import { IZINLI_ALAN_ADLARI, TURNSTILE_EYLEMI } from './kurallar';
 
 type Fetch = typeof fetch;
 
-/** Turnstile token'ını sunucuda doğrular. */
+/** Dış servis çağrıları asılı kalmasın. */
+const TURNSTILE_ZAMAN_ASIMI_MS = 5000;
+const RESEND_ZAMAN_ASIMI_MS = 10000;
+
+/**
+ * Turnstile token'ını sunucuda doğrular. Gerçek anahtarda (0x…) yanıttaki alan adı
+ * ve eylem de kontrol edilir: başka bir sitede ya da başka bir widget'ta alınmış
+ * token kabul edilmez. Cloudflare'in test anahtarları (1x/2x/3x…) bu alanları
+ * gerçek değerle döndürmediği için yerel testlerde bu iki kontrol atlanır.
+ */
 export async function turnstileDogrula(
   token: string,
   gizli: string,
@@ -18,10 +28,16 @@ export async function turnstileDogrula(
     const yanit = await getir('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       body: govde,
+      signal: AbortSignal.timeout(TURNSTILE_ZAMAN_ASIMI_MS),
     });
     if (!yanit.ok) return false;
-    const veri = (await yanit.json()) as { success?: boolean };
-    return veri.success === true;
+    const veri = (await yanit.json()) as { success?: boolean; hostname?: string; action?: string };
+    if (veri.success !== true) return false;
+    if (!gizli.startsWith('0x')) return true;
+    return (
+      (IZINLI_ALAN_ADLARI as readonly string[]).includes(veri.hostname ?? '') &&
+      veri.action === TURNSTILE_EYLEMI
+    );
   } catch {
     return false;
   }
@@ -71,6 +87,7 @@ export async function bildirimGonder(
         text: metin,
         html,
       }),
+      signal: AbortSignal.timeout(RESEND_ZAMAN_ASIMI_MS),
     });
     if (!yanit.ok) return { ok: false, kod: `resend_${yanit.status}` };
     return { ok: true };

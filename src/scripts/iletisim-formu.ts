@@ -1,4 +1,4 @@
-import { ALANLAR, TUZAK_ALANI, istemciDogrula, type Alan, type FormVerisi } from '../sunucu/iletisim/kurallar';
+import { ALANLAR, LIMITLER, TUZAK_ALANI, istemciDogrula, type Alan, type FormVerisi } from '../sunucu/iletisim/kurallar';
 
 type Metinler = {
   hatalar: Record<Alan, string>;
@@ -64,6 +64,16 @@ export function formuBaglat(): void {
     dugme.setAttribute('aria-busy', String(evet));
     dugme.textContent = evet ? metin.gonderiliyor : metin.gonder;
   };
+
+  // Telefon: yalnız rakam, boşluk, parantez, tire ve baştaki +; 15 haneden fazlası yazılmaz.
+  const tel = alan('telefon') as HTMLInputElement;
+  tel.addEventListener('input', () => {
+    let d = tel.value.replace(/[^0-9+()\-\s]/g, '');
+    d = d.slice(0, 1) + d.slice(1).replace(/\+/g, '');
+    let hane = 0;
+    d = [...d].filter((c) => !/\d/.test(c) || ++hane <= LIMITLER.telefon.maxHane).join('');
+    if (d !== tel.value) tel.value = d;
+  });
 
   // Düzeltilen alanın hatasını yazarken kaldır.
   for (const a of ALANLAR) {

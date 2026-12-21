@@ -100,3 +100,12 @@ Projeler ana sayfada iki kez (açılış vitrini + galeri, ayrıca "Kendi ürün
 
 ### K25. Ekran görüntüsü oranları
 Masaüstü ekran görüntüleri 16:10 çerçeveye kırpılmadan, üst/alt kenar rengiyle uzatılarak getirilir (içerik kesilmez); mobiller 390:844'e alttan uzatılır ya da kırpılır (`scripts/assets-sync.mjs`).
+
+### K26. Güvenlik sertleştirmesi (21.12.2026)
+- Form: telefon 7–15 hane (E.164), en çok 20 karakter, + yalnız başta; istemci izinsiz karakteri yazdırmaz. Tüm metin alanlarında görünmez ve yön değiştiren Unicode karakterler (bidi override, sıfır genişlik, kontrol) temizlenir; ad en az bir harf içerir.
+- Turnstile: gerçek anahtarda yanıttaki `hostname` (`aayazilim.com`, `www.aayazilim.com`) ve `action` (`iletisim`) kontrol edilir; siteverify 5 sn, Resend 10 sn zaman aşımı.
+- Hız sınırı Turnstile'dan önce (başarısız denemeler de sayılır); ayrıca site geneli günlük 80 başvuru sınırı (D1 ve Resend kotası toplu doldurulamaz). Sayaç anahtarları önekli (`ip:`, `gun:`).
+- Gövde, Content-Length olmasa da 16 KB'ta okunmayı keser.
+- API yanıtlarında nosniff, no-store, `default-src 'none'` CSP, CORP, HSTS. Statik sayfalarda HSTS (`max-age=31536000; includeSubDomains`).
+- `/.well-known/security.txt` (RFC 9116), son geçerlilik 21.12.2027: yıllık yenilenmeli.
+- Cloudflare alan adı ayarları: Always Use HTTPS açık, en düşük TLS 1.2.

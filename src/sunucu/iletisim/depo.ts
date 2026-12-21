@@ -33,7 +33,13 @@ type D1Benzeri = {
 export function d1Depo(db: D1Benzeri): Depo {
   return {
     async hizSayaci(anahtar, pencere) {
-      await db.prepare('DELETE FROM hiz_siniri WHERE pencere < ?').bind(pencere).run();
+      // Anahtarlar türüne göre önekli ("ip:…", "gun:…"); pencere birimleri farklı olduğundan
+      // eski satırlar yalnız aynı önek içinde temizlenir.
+      const onek = anahtar.slice(0, anahtar.indexOf(':') + 1);
+      await db
+        .prepare("DELETE FROM hiz_siniri WHERE pencere < ? AND substr(anahtar, 1, length(?)) = ?")
+        .bind(pencere, onek, onek)
+        .run();
       const satir = await db
         .prepare(
           `INSERT INTO hiz_siniri (anahtar, pencere, sayi) VALUES (?, ?, 1)
