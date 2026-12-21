@@ -21,7 +21,8 @@
     "check:links": "node scripts/link-kontrol.mjs",
     "dev:worker": "wrangler dev -c wrangler.yerel.toml --port 8788",
     "db:yerel": "wrangler d1 migrations apply aayazilim-iletisim --local -c wrangler.yerel.toml",
-    "seo:indexnow": "node scripts/indexnow.mjs"
+    "seo:indexnow": "node scripts/indexnow.mjs",
+    "belge:profil": "node scripts/sirket-profili.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

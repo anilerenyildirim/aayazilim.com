@@ -24,3 +24,7 @@ ekran-goruntuleri/
 .idea/
 ceviri-gecici/
 yeniekrangoruntuleri/
+
+# Şirket profili: üretilen görseller ve PDF (npm run belge:profil)
+belgeler/sirket-profili/gorseller/
+belgeler/**/*.pdf

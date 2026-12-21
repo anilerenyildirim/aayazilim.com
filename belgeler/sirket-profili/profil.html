@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<title>A&amp;A Yazılım şirket profili</title>
+<!--
+  A&A Yazılım şirket profili (A4 broşür). PDF: npm run belge:profil
+  Logo ve renkler kilitli marka paketinden; font Red Hat Display (public/fonts).
+  Metin: Claude Docs'taki "A&A Yazılım şirket profili" belgesiyle aynı; uydurma rakam yok.
+-->
+<style>
+  @font-face { font-family: 'Red Hat Display'; font-weight: 400; src: url('../../public/fonts/red-hat-display-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 400; src: url('../../public/fonts/red-hat-display-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 500; src: url('../../public/fonts/red-hat-display-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 500; src: url('../../public/fonts/red-hat-display-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 700; src: url('../../public/fonts/red-hat-display-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Red Hat Display'; font-weight: 700; src: url('../../public/fonts/red-hat-display-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  @page { size: A4; margin: 0; }
+  :root {
+    --lacivert: #020035;
+    --zemin-2: #f3f4f8;
+    --metin-2: #4b5068;
+    --cizgi: #dadde6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Red Hat Display', sans-serif; color: var(--lacivert); font-size: 9.5pt; line-height: 1.5; background: #c9ccd6; }
+  img { display: block; }
+
+  .sayfa {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    padding: 20mm 18mm 22mm;
+    background: #fff;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sayfa:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .sayfa { margin: 0 auto 8mm; } }
+  .koyu { background: var(--lacivert); color: #fff; }
+  p { text-wrap: pretty; }
+  h1, h2, h3, q { text-wrap: balance; }
+  /* İç sayfalar: içerik sayfa yüksekliğine yayılır, altbilgiyle arasında boşluk kalır. */
+  .ic { display: flex; flex-direction: column; padding-bottom: 30mm; }
+  .yay { flex: 1; }
+
+  /* İç sayfa altbilgisi */
+  .alt {
+    position: absolute; left: 18mm; right: 18mm; bottom: 10mm;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 3.5mm; border-top: 0.3mm solid var(--cizgi);
+    font-size: 7.5pt; color: var(--metin-2);
+  }
+  .alt img { height: 4.2mm; }
+  .alt .sol { display: flex; align-items: center; gap: 2.5mm; }
+
+  h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+  .bolum-baslik { font-size: 24pt; letter-spacing: -0.02em; }
+  .giris { font-size: 13pt; line-height: 1.45; font-weight: 400; }
+  .ikincil { color: var(--metin-2); }
+  .ince { font-size: 8.5pt; }
+
+  /* Kapak */
+  .kapak { padding: 18mm; }
+  .kapak .logo { width: 64mm; }
+  .kapak .isaret { position: absolute; width: 150mm; right: -22mm; bottom: 0; }
+  .kapak h1 { margin-top: 62mm; font-size: 46pt; letter-spacing: -0.03em; line-height: 1.02; }
+  .kapak .alt-baslik { margin-top: 7mm; width: 118mm; font-size: 15pt; line-height: 1.4; font-weight: 400; }
+  .kapak .kunye { position: absolute; left: 18mm; bottom: 18mm; font-size: 10pt; line-height: 1.75; }
+  .kapak .kunye .tarih { margin-top: 4mm; font-size: 8.5pt; opacity: 0.8; }
+
+  /* Sayfa 2 */
+  .kisaca .giris { margin-top: 8mm; width: 168mm; font-size: 14.5pt; }
+  .kisaca .devam { margin-top: 5mm; width: 160mm; font-size: 11pt; }
+  .adimlar { margin-top: 18mm; }
+  .adimlar h2 { font-size: 17pt; }
+  .adim-liste { list-style: none; margin-top: 6mm; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
+  .adim-liste li { border-top: 0.6mm solid var(--lacivert); padding-top: 3mm; }
+  .adim-liste .no { font-size: 9pt; font-weight: 500; color: var(--metin-2); }
+  .adim-liste h3 { margin-top: 1.5mm; font-size: 12pt; }
+  .adim-liste p { margin-top: 2mm; font-size: 9.4pt; line-height: 1.45; color: var(--metin-2); }
+  .veri-notu { margin-top: 8mm; font-size: 9.4pt; color: var(--metin-2); width: 160mm; }
+  .ekip { margin-top: auto; background: var(--zemin-2); padding: 9mm 9mm; display: grid; grid-template-columns: 46mm 1fr 1fr; gap: 6mm; align-items: start; }
+  .ekip h2 { font-size: 17pt; }
+  .ekip .kisi strong { display: block; font-size: 13pt; }
+  .ekip .kisi span { font-size: 10pt; color: var(--metin-2); }
+  .ekip .not { grid-column: 2 / 4; font-size: 9.4pt; color: var(--metin-2); }
+
+  /* Hizmetler */
+  .hizmet-izgara { margin-top: 8mm; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; column-gap: 9mm; }
+  .hizmet { padding: 5mm 0 5mm; border-top: 0.3mm solid var(--cizgi); }
+  .hizmet h3 { font-size: 13pt; }
+  .hizmet p { margin-top: 2mm; font-size: 9.6pt; line-height: 1.45; }
+  .hizmet .kim { margin-top: 2mm; font-size: 8.7pt; color: var(--metin-2); }
+  .hizmet .kim b { font-weight: 500; color: var(--lacivert); }
+  .hizmet-notu { margin-top: 3mm; font-size: 8pt; color: var(--metin-2); }
+
+  /* Projeler */
+  .proje-liste { margin-top: 9mm; display: grid; grid-template-rows: repeat(3, 1fr); gap: 8mm; align-items: center; }
+  .proje { display: grid; grid-template-columns: 92mm 1fr; gap: 8mm; align-items: center; }
+  .proje .gorsel { width: 92mm; height: 57.5mm; object-fit: cover; border-radius: 1.5mm; border: 0.3mm solid var(--cizgi); }
+  .proje h3 { font-size: 13pt; }
+  .etiketler { margin-top: 1.6mm; display: flex; gap: 1.6mm; flex-wrap: wrap; }
+  .etiket { font-size: 7.2pt; font-weight: 500; padding: 0.5mm 2mm; border-radius: 10mm; border: 0.3mm solid var(--lacivert); }
+  .etiket.dolu { background: var(--lacivert); color: #fff; }
+  .etiket.gri { border-color: var(--cizgi); background: var(--zemin-2); }
+  .proje p { margin-top: 2.4mm; font-size: 9.2pt; line-height: 1.45; }
+  .proje .adres { margin-top: 1.8mm; font-size: 8.5pt; font-weight: 500; }
+  .proje .adres.ikincil { font-weight: 400; }
+
+  /* Bizi kime önerebilirsiniz */
+  .soru-liste { margin-top: 8mm; border-top: 0.6mm solid var(--lacivert); display: flex; flex-direction: column; }
+  .soru { flex: 1; display: grid; grid-template-columns: 1fr 66mm; gap: 6mm; padding: 3mm 0; border-bottom: 0.3mm solid var(--cizgi); align-items: center; }
+  .soru q { font-size: 10.5pt; quotes: '“' '”'; }
+  .soru span { font-size: 9pt; font-weight: 500; }
+
+  /* Arka kapak */
+  .arka { padding: 18mm; }
+  .arka .isaret { width: 22mm; }
+  .arka h2 { margin-top: 40mm; font-size: 34pt; letter-spacing: -0.025em; line-height: 1.08; width: 150mm; }
+  .arka .giris { margin-top: 6mm; width: 140mm; }
+  .iletisim { margin-top: 18mm; display: grid; grid-template-columns: 34mm 1fr; row-gap: 4mm; font-size: 12pt; }
+  .iletisim dt { font-size: 9pt; opacity: 0.75; padding-top: 1mm; }
+  .iletisim dd { font-weight: 500; }
+  .arka .logo { position: absolute; left: 18mm; bottom: 18mm; width: 52mm; }
+  .arka .diller { position: absolute; right: 18mm; bottom: 19mm; font-size: 8.5pt; opacity: 0.8; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- 1. Kapak -->
+<section class="sayfa koyu kapak">
+  <img class="logo" src="../../src/assets/marka/aa-yazilim-yatay-beyaz.svg" alt="A&amp;A Yazılım" />
+  <h1>Şirket profili</h1>
+  <p class="alt-baslik">Web sitesi, e-ticaret, özel yazılım, SEO ve GEO, Meta reklam yönetimi.</p>
+  <img class="isaret" src="../../src/assets/marka/aa-yazilim-isaret-beyaz.svg" alt="" />
+  <div class="kunye">
+    <div>aayazilim.com</div>
+    <div>destek@aayazilim.com</div>
+    <div>+90 543 817 22 35</div>
+    <div class="tarih">Aralık 2026</div>
+  </div>
+</section>
+
+<!-- 2. Kısaca, nasıl çalışıyoruz, ekip -->
+<section class="sayfa ic kisaca">
+  <h2 class="bolum-baslik">Kısaca A&amp;A Yazılım</h2>
+  <p class="giris">A&amp;A Yazılım; işletmelere web sitesi, e-ticaret, özel yazılım, SEO ve GEO ile Meta reklam yönetimi sunan İstanbul merkezli bir yazılım şirketidir. Müşteri projelerinin yanında kendi ürünlerini de canlıda çalıştırır: e-ticaret platformu fabrikadann, randevu sistemi ORDER ve QR menü ürünü onlinemenu-qr bunların başında gelir.</p>
+  <p class="devam">Yazılımı tek seferlik bir teslimat olarak görmüyoruz. Kapsamı yazılı olarak çıkarıyor, tasarımı onaya sunuyor, geliştirmeyi aşama aşama gösteriyor ve yayından sonra bakımı sürdürüyoruz.</p>
+
+  <div class="adimlar">
+    <h2>Nasıl çalışıyoruz</h2>
+    <ol class="adim-liste">
+      <li><span class="no">1</span><h3>Dinleriz</h3><p>Bugün işi nasıl yürüttüğünüzü, hedef kitlenizi ve ihtiyacınızı konuşuruz.</p></li>
+      <li><span class="no">2</span><h3>Yazılı kapsam ve teklif</h3><p>Yapılacakları madde madde çıkarır, teklif veririz. Bakıma neyin dahil olduğu da teklifte yazar.</p></li>
+      <li><span class="no">3</span><h3>Tasarım onayı</h3><p>Ekranları ya da sayfaları geliştirmeden önce onayınıza sunarız.</p></li>
+      <li><span class="no">4</span><h3>Aşama aşama geliştirme</h3><p>Yazılımı parça parça geliştirir, her aşamada size gösteririz.</p></li>
+      <li><span class="no">5</span><h3>Yayın ve bakım</h3><p>Yayına alır, ekibinizle kullanıma geçirir; bakım ve geliştirmeye devam ederiz.</p></li>
+    </ol>
+    <p class="veri-notu">Veriler işletmenize aittir. Nerede tutulacağını ve nasıl yedekleneceğini kapsamda birlikte belirleriz. Kendi sitemizi de aynı özenle kuruyoruz: zorunlu HTTPS, güvenlik başlıkları, bot doğrulaması ve hız sınırlarıyla korunuyor.</p>
+  </div>
+
+  <div class="ekip">
+    <h2>Ekip</h2>
+    <div class="kisi"><strong>Anıl Eren YILDIRIM</strong><span>Kurucu, proje yöneticisi</span></div>
+    <div class="kisi"><strong>Alperen GÖKDUMAN</strong><span>Kurucu ortak, yazılım geliştirici</span></div>
+    <p class="not">Projeyi baştan sona aynı kişiler yürütür. Görüşmede konuştuğunuz kişi, yazılımı geliştiren ve yayından sonra bakımını yapan ekibin içindedir.</p>
+  </div>
+
+  <div class="alt"><span class="sol"><img src="../../src/assets/marka/aa-yazilim-isaret-lacivert.svg" alt="" />A&amp;A Yazılım şirket profili</span><span>2</span></div>
+</section>
+
+<!-- 3. Hizmetler -->
+<section class="sayfa ic">
+  <h2 class="bolum-baslik">Hizmetler</h2>
+  <p class="giris" style="margin-top:5mm;width:165mm;font-size:11pt">Sekiz alanda çalışıyoruz; çoğu projede birkaçı bir arada yürür. Örneğin bir e-ticaret mağazası, pazaryeri entegrasyonu ve Meta reklamlarıyla birlikte kurulabilir.</p>
+  <div class="hizmet-izgara yay">
+    <div class="hizmet"><h3>Web tasarım ve geliştirme</h3><p>Kurumsal site, landing page, iletişim ve teklif formları, yayından sonra bakım.</p><p class="kim"><b>Kimler için:</b> İlk sitesini yaptıracak ya da eskiyen sitesini yenileyecek firmalar.</p></div>
+    <div class="hizmet"><h3>E-ticaret çözümleri</h3><p>Mağaza sitesi; ürün, stok ve sipariş paneli; ödeme altyapısı. Trendyol, Hepsiburada ve N11 başta olmak üzere pazaryerleri aynı panele bağlanır.</p><p class="kim"><b>Kimler için:</b> Kendi sitesinden ve pazaryerlerinden satış yapan üreticiler, markalar, mağazalar.</p></div>
+    <div class="hizmet"><h3>Meta reklam yönetimi</h3><p>Facebook ve Instagram reklamlarının uçtan uca yönetimi: firmaya uygun kitlenin tespiti, işe uygun kampanya kurgusu, reklamların takibi ve iyileştirilmesi.</p><p class="kim"><b>Kimler için:</b> Satışını ya da talep sayısını hızla büyütmek isteyen markalar ve işletmeler.</p></div>
+    <div class="hizmet"><h3>Özel yazılım geliştirme</h3><p>İşletmeye özel yönetim paneli, müşteri takibi (CRM), iş ve görev takibi, rol bazlı yetkiler, WhatsApp bildirim ve mesaj entegrasyonu.</p><p class="kim"><b>Kimler için:</b> İşini tablolar, kâğıt notlar ve dağınık mesajlarla yürüten firmalar.</p></div>
+    <div class="hizmet"><h3>İşletme yazılımları</h3><p>Kendi ürünlerimiz: randevu ve müşteri takibi için ORDER, restoranlar için ORDER POS.</p><p class="kim"><b>Kimler için:</b> Randevuyla çalışan hizmet işletmeleri, restoran ve kafeler.</p></div>
+    <div class="hizmet"><h3>Dijital menü ve NFC</h3><p>QR menü, menü güncelleme paneli, baskılı menü tasarımı, Google yorum ve Instagram için şifre korumalı NFC + QR masa stantları.</p><p class="kim"><b>Kimler için:</b> Kafe, restoran ve fırınlar.</p></div>
+    <div class="hizmet"><h3>SEO ve GEO</h3><p>Sitenin Google'da ve ChatGPT, Gemini, Perplexity gibi yapay zekâ aramalarında doğru okunması için çalışma: teknik SEO, yapılandırılmış veri, soruları doğrudan cevaplayan içerik, Search Console, Google İşletme Profili.</p><p class="kim"><b>Kimler için:</b> Google'da, Haritalar'da ve yapay zekâ aramalarında doğru görünmek isteyen işletmeler.</p></div>
+    <div class="hizmet"><h3>İnteraktif proje tanıtımı</h3><p>Bina üzerinden daire seçici, daire bilgi kartı, etkileşimli kat planı, 360° iç mekân gezisi.</p><p class="kim"><b>Kimler için:</b> Satıştaki konut projelerini internetten tanıtan inşaat ve gayrimenkul firmaları.</p></div>
+  </div>
+  <p class="hizmet-notu">Arama sonuçlarında sıralama ya da yapay zekâ önerisi garantisi vermiyoruz; bunlara Google ve yapay zekâ araçları karar verir. Fotoğraf ve 360° çekim hizmetimiz yok, bu görselleri firmadan alıyoruz.</p>
+
+  <div class="alt"><span class="sol"><img src="../../src/assets/marka/aa-yazilim-isaret-lacivert.svg" alt="" />A&amp;A Yazılım şirket profili</span><span>3</span></div>
+</section>
+
+<!-- 4. Yayındaki ürünler -->
+<section class="sayfa ic">
+  <h2 class="bolum-baslik">Yayındaki ürünlerimiz</h2>
+  <p class="giris" style="margin-top:5mm;width:165mm;font-size:11pt">Altı işimizden beşi kendi ürünümüz ya da projemiz. Bu üçü canlıda, adreslerinden incelenebilir.</p>
+  <div class="proje-liste yay">
+    <article class="proje">
+      <img class="gorsel" src="gorseller/fabrikadann.jpg" alt="fabrikadann.com ana sayfası" />
+      <div>
+        <h3>fabrikadann</h3>
+        <div class="etiketler"><span class="etiket dolu">Yayında</span><span class="etiket gri">Kendi ürünümüz</span></div>
+        <p>Canlıda çalışan e-ticaret platformumuz. Satış sitesi; pazaryeri ve mağaza entegrasyonlarıyla ürün, stok, fiyat ve sipariş verisini çift yönlü, otomatik eşitliyor. Tüm kanalların siparişleri tek panelde. Markanın Meta reklamlarını da biz yönetiyoruz; mobil uygulaması geliştiriliyor.</p>
+        <p class="adres">fabrikadann.com</p>
+      </div>
+    </article>
+    <article class="proje">
+      <img class="gorsel" src="gorseller/order-cabuk-randevu.jpg" alt="ORDER tanıtım sitesi" />
+      <div>
+        <h3>ORDER (Çabuk Randevu)</h3>
+        <div class="etiketler"><span class="etiket dolu">Yayında</span><span class="etiket gri">Kendi ürünümüz</span></div>
+        <p>Hizmet işletmeleri için randevu ve müşteri takip sistemi. Müşteri WhatsApp'ta “randevu” yazınca bağlantı, onay ve hatırlatma otomatik gider. Çalışan, ciro, gider ve komisyon tek yerde; dövme, oto yıkama, spor salonu gibi işletme türlerine özel modüller var.</p>
+        <p class="adres">cabukrandevu.com</p>
+      </div>
+    </article>
+    <article class="proje">
+      <img class="gorsel" src="gorseller/onlinemenu-qr.jpg" alt="onlinemenu-qr.com ana sayfası" />
+      <div>
+        <h3>onlinemenu-qr</h3>
+        <div class="etiketler"><span class="etiket dolu">Yayında</span><span class="etiket gri">Kendi ürünümüz</span></div>
+        <p>Kafe ve restoranlar için QR menü, NFC masa stantları ve menüyle aynı tasarımda mekân siteleri. Türkçe, İngilizce ve Arapça menü; şube bazında ayrı menüler. Cafe Leo Teras ve Leo Lounge kullanıyor.</p>
+        <p class="adres">onlinemenu-qr.com</p>
+      </div>
+    </article>
+  </div>
+  <div class="alt"><span class="sol"><img src="../../src/assets/marka/aa-yazilim-isaret-lacivert.svg" alt="" />A&amp;A Yazılım şirket profili</span><span>4</span></div>
+</section>
+
+<!-- 5. Müşteri projesi ve geliştirdiklerimiz -->
+<section class="sayfa ic">
+  <h2 class="bolum-baslik">Müşteri projesi ve geliştirdiklerimiz</h2>
+  <div class="proje-liste yay">
+    <article class="proje">
+      <img class="gorsel" src="gorseller/konfor-temizlik.jpg" alt="konfortemizlik.com" />
+      <div>
+        <h3>Konfor Temizlik</h3>
+        <div class="etiketler"><span class="etiket dolu">Yayında</span><span class="etiket gri">Müşteri projesi</span></div>
+        <p>Temizlik firması için kurumsal site ile muhasebe, sipariş ve müşteri paneli. WhatsApp Business Platform entegrasyonu sipariş aşamalarını müşteriye otomatik bildiriyor; yazışmalar panelin içinden yürüyor.</p>
+        <p class="adres">konfortemizlik.com</p>
+      </div>
+    </article>
+    <article class="proje">
+      <img class="gorsel" src="gorseller/order-pos.jpg" alt="ORDER POS tanıtım sitesi" />
+      <div>
+        <h3>ORDER POS</h3>
+        <div class="etiketler"><span class="etiket">Geliştiriliyor</span><span class="etiket gri">Kendi ürünümüz</span></div>
+        <p>Restoran ve kafeler için garson mobil uygulaması, mutfak ekranı, kasa ve QR sipariş. onlinemenu-qr ile bağlantılı; ödeme çözümleri Pavo iş birliğiyle.</p>
+        <p class="adres">pos.cabukrandevu.com</p>
+      </div>
+    </article>
+    <article class="proje">
+      <img class="gorsel" src="gorseller/orbit-360.jpg" alt="ORBIT-360 demo binası" />
+      <div>
+        <h3>ORBIT-360</h3>
+        <div class="etiketler"><span class="etiket">Demo</span><span class="etiket gri">Kendi projemiz</span></div>
+        <p>İnşaat projeleri için interaktif web sunumu: binayı dört cepheden inceleme, kat ve daire seçimi, etkileşimli kat planı, 360° iç mekân gezisi.</p>
+        <p class="adres ikincil">Ekranlar hayali bir örnek proje üzerinde gösteriliyor.</p>
+      </div>
+    </article>
+  </div>
+  <div class="alt"><span class="sol"><img src="../../src/assets/marka/aa-yazilim-isaret-lacivert.svg" alt="" />A&amp;A Yazılım şirket profili</span><span>5</span></div>
+</section>
+
+<!-- 6. Bizi kime önerebilirsiniz -->
+<section class="sayfa ic">
+  <h2 class="bolum-baslik">Bizi kime önerebilirsiniz</h2>
+  <p class="giris" style="margin-top:5mm;width:165mm;font-size:11pt">Çevrenizde aşağıdaki sorulardan birini soran biri varsa, A&amp;A Yazılım'a yönlendirebilirsiniz. İlk görüşmede ihtiyacı dinliyor, hangi çözümün uygun olduğunu açıkça söylüyoruz. Hazır bir program işini görüyorsa onu öneriyoruz.</p>
+  <div class="soru-liste yay">
+    <div class="soru"><q>Firmama bir web sitesi lazım, kim yapar?</q><span>Web tasarım ve geliştirme</span></div>
+    <div class="soru"><q>Ürünlerimi internetten satmak istiyorum.</q><span>E-ticaret mağazası ve yönetim paneli</span></div>
+    <div class="soru"><q>Trendyol, Hepsiburada ve N11'de ayrı ayrı stok güncellemekten yoruldum.</q><span>Pazaryeri entegrasyonu, tek panel</span></div>
+    <div class="soru"><q>Reklam veriyorum ama müşteri gelmiyor.</q><span>Meta reklam yönetimi</span></div>
+    <div class="soru"><q>İşlerimi Excel'de ve WhatsApp'ta takip ediyorum, karışıyor.</q><span>Özel yönetim paneli, CRM, WhatsApp entegrasyonu</span></div>
+    <div class="soru"><q>Randevularımı ve çalışanlarımı düzene sokmak istiyorum.</q><span>ORDER</span></div>
+    <div class="soru"><q>Menüde fiyat değişti, yine baskı mı yaptıracağım?</q><span>onlinemenu-qr: QR menü ve NFC stant</span></div>
+    <div class="soru"><q>Restoranda sipariş, mutfak ve kasa birbirinden kopuk.</q><span>ORDER POS</span></div>
+    <div class="soru"><q>Google Haritalar'da işletmem yanlış görünüyor.</q><span>SEO ve GEO, Google İşletme Profili</span></div>
+    <div class="soru"><q>ChatGPT'ye sektörümdeki firmaları sorduğumda bizim adımız geçmiyor.</q><span>SEO ve GEO</span></div>
+    <div class="soru"><q>Satıştaki dairelerimizi internette nasıl gösteririz?</q><span>ORBIT-360 ile interaktif proje tanıtımı</span></div>
+  </div>
+  <div class="alt"><span class="sol"><img src="../../src/assets/marka/aa-yazilim-isaret-lacivert.svg" alt="" />A&amp;A Yazılım şirket profili</span><span>6</span></div>
+</section>
+
+<!-- 7. Arka kapak -->
+<section class="sayfa koyu arka">
+  <img class="isaret" src="../../src/assets/marka/aa-yazilim-isaret-beyaz.svg" alt="" />
+  <h2>İhtiyacınızı yazın, kapsamı birlikte çıkaralım.</h2>
+  <p class="giris">Teklif formunu doldurabilir, e-posta gönderebilir ya da doğrudan arayabilirsiniz.</p>
+  <dl class="iletisim">
+    <dt>Web</dt><dd>aayazilim.com</dd>
+    <dt>Teklif formu</dt><dd>aayazilim.com/iletisim</dd>
+    <dt>E-posta</dt><dd>destek@aayazilim.com</dd>
+    <dt>Telefon</dt><dd>+90 543 817 22 35<br />+90 546 729 57 48</dd>
+    <dt>Konum</dt><dd>Büyükçekmece / İstanbul</dd>
+  </dl>
+  <img class="logo" src="../../src/assets/marka/aa-yazilim-yatay-beyaz.svg" alt="A&amp;A Yazılım" />
+  <p class="diller">Site ve teklif formu Türkçe, İngilizce,<br />Almanca, Fransızca ve İspanyolca.</p>
+</section>
+
+</body>
+</html>
