@@ -1,7 +1,8 @@
 ---
 /**
  * Ana sayfa proje galerisi.
- * Masaüstünde (scroll-driven animations destekleniyorsa): bölüm ekrana sabitlenir, dikey kaydırma kartları yatay kaydırır.
+ * Masaüstünde (scroll-driven animations destekleniyorsa): bölüm ekrana sabitlenir, dikey kaydırma kartları yatay kaydırır;
+ * her kart sol hizaya gelince bir süre yerinde durur (src/scripts/galeri.ts, durak sabitleme).
  * Mobilde ve desteklemeyen tarayıcıda: parmakla kaydırılan, kartların yerine oturduğu yatay şerit.
  * "Hareketi azalt" açıksa sabitleme yapılmaz, şerit elle kaydırılır.
  */
@@ -224,7 +225,7 @@ const a = m.anasayfa.oneCikan;
         padding-block: 0;
       }
       .galeri-pist {
-        height: calc(var(--adet) * 60vh + 100vh);
+        height: calc(var(--adet) * 90vh + 100vh);
         view-timeline-name: --galeri;
       }
       .galeri-sahne {
