@@ -3,6 +3,7 @@ import Temel from '../layouts/Temel.astro';
 import { ROTALAR, firma, hizmetleriAl, metinler, rota, type Dil } from '../i18n';
 import { telBaglantisi, whatsappBaglantisi } from '../lib/iletisim';
 import { LIMITLER, TUZAK_ALANI } from '../sunucu/iletisim/kurallar';
+import { productionMi } from '../lib/ortam';
 
 interface Props {
   dil: Dil;
@@ -19,10 +20,14 @@ const kirintilar = [
   { ad: m.genel.menu.iletisim, yol: ROTALAR.iletisim[dil] },
 ];
 
-// Gerçek anahtar girilene kadar Cloudflare'in test anahtarı kullanılır (docs/isletim.md).
+// Turnstile site anahtarı gizli değildir (sayfaya yazılır). Production build'de
+// gerçek anahtar, yerel/test/preview build'lerde Cloudflare'in her yerde geçen test
+// anahtarı kullanılır. PUBLIC_TURNSTILE_SITE_KEY verilirse ikisinin de önüne geçer.
+const GERCEK_ANAHTAR = '0x4AAAAAAG58scrlpMbUOqjC';
 const TEST_ANAHTARI = '1x00000000000000000000AA';
 const siteAnahtari =
-  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || TEST_ANAHTARI;
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ||
+  (productionMi() ? GERCEK_ANAHTAR : TEST_ANAHTARI);
 
 const istemciMetinleri = {
   hatalar: fm.hatalar,
