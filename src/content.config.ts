@@ -15,6 +15,7 @@ const slug = z.string().regex(/^[a-z0-9-]+$/);
 export const HIZMET_SLUGLARI = [
   'web-tasarim-ve-gelistirme',
   'e-ticaret-cozumleri',
+  'meta-reklam-yonetimi',
   'ozel-yazilim-gelistirme',
   'isletme-yazilimlari',
   'dijital-menu-ve-nfc',

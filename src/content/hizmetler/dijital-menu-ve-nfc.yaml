@@ -1,4 +1,4 @@
-sira: 5
+sira: 6
 yol: { tr: dijital-menu-ve-nfc, en: digital-menu-and-nfc, es: menu-digital-y-nfc, de: digitale-speisekarte-und-nfc, fr: menu-numerique-et-nfc }
 ad: { tr: "Dijital Menü ve NFC", en: "Digital Menu and NFC", es: Menú digital y NFC, de: Digitale Speisekarte und NFC, fr: Menu numérique et NFC }
 kapsamOzet: { tr: "QR menü, baskılı menü, şifre korumalı özel baskılı NFC kart", en: "QR menus, printed menus, password-protected custom-printed NFC cards", es: "Menú QR, menú impreso, tarjeta NFC con impresión personalizada y protegida con contraseña", de: "QR-Speisekarte, gedruckte Speisekarte, passwortgeschützte und individuell bedruckte NFC-Karte", fr: "Menu QR code, menu imprimé, carte NFC imprimée sur mesure et protégée par mot de passe" }

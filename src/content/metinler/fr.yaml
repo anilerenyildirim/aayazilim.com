@@ -36,7 +36,7 @@ genel:
     kabul: "Accepter"
     degistir: "Préférences de cookies"
   footer:
-    aciklama: "Nous développons des sites web, des solutions e-commerce, des logiciels sur mesure et des logiciels métier pour les entreprises."
+    aciklama: "Nous développons des sites web, des solutions e-commerce, des logiciels sur mesure et des logiciels métier pour les entreprises, et gérons leurs publicités Meta."
     sayfalar: "Pages"
     iletisim: "Contact"
     kunye: "Informations légales"
@@ -70,6 +70,7 @@ anasayfa:
     - "Interfaces de gestion"
     - "Prise de rendez-vous"
     - "Intégration aux places de marché"
+    - "Publicités Meta"
     - "Automatisation WhatsApp"
     - "Menus QR code"
     - "Présentations interactives"
@@ -108,7 +109,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Services"
-  seoAciklama: "Nos services : conception web, e-commerce, logiciels sur mesure, logiciels métier, menu numérique et NFC, SEO et présentation interactive de projets."
+  seoAciklama: "Nos services : conception web, e-commerce, publicités Meta, logiciels sur mesure et métier, menu numérique et NFC, SEO et présentation interactive de projets."
   baslik: "Services"
   aciklama: "Ce que nous faisons pour les entreprises. Vous trouverez le périmètre et le déroulement de chaque service sur sa page dédiée."
   detay:
@@ -159,7 +160,7 @@ hakkimizda:
   seoAciklama: "Découvrez A&A Yazılım, son équipe fondatrice et notre façon de mener un projet."
   baslik: "À propos"
   giris:
-    - "A&A Yazılım développe des sites web, des boutiques en ligne, des interfaces de gestion et des logiciels métier pour les entreprises. En plus des projets que nous réalisons pour nos clients, nous développons nos propres produits : la plateforme e-commerce fabrikadann, ORDER, ORDER POS, onlinemenu-qr et ORBIT-360."
+    - "A&A Yazılım développe des sites web, des boutiques en ligne, des interfaces de gestion et des logiciels métier pour les entreprises, et gère aussi des campagnes publicitaires Meta pour des marques. En plus des projets que nous réalisons pour nos clients, nous développons nos propres produits : la plateforme e-commerce fabrikadann, ORDER, ORDER POS, onlinemenu-qr et ORBIT-360."
     - "TEYİT: courte histoire de l’entreprise en français (ses débuts, où elle exerce ; 2 à 3 phrases, sans années ni chiffres)"
   kurucularBaslik: "L’équipe fondatrice"
   yontemBaslik: "Comment nous travaillons"

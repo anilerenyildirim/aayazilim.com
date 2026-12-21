@@ -36,7 +36,7 @@ genel:
     kabul: "Kabul et"
     degistir: "Çerez tercihleri"
   footer:
-    aciklama: "İşletmeler için web sitesi, e-ticaret, özel yazılım ve işletme yazılımları geliştiriyoruz."
+    aciklama: "İşletmeler için web sitesi, e-ticaret, özel yazılım ve işletme yazılımları geliştiriyor, Meta reklamlarını yönetiyoruz."
     sayfalar: "Sayfalar"
     iletisim: "İletişim"
     kunye: "Künye"
@@ -70,6 +70,7 @@ anasayfa:
     - "Yönetim panelleri"
     - "Randevu sistemleri"
     - "Pazaryeri entegrasyonu"
+    - "Meta reklamları"
     - "WhatsApp otomasyonu"
     - "QR menü"
     - "İnteraktif sunumlar"
@@ -108,7 +109,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Hizmetler"
-  seoAciklama: "Web tasarım, e-ticaret, özel yazılım, işletme yazılımları, dijital menü ve NFC, SEO ve interaktif proje tanıtımı hizmetlerimiz."
+  seoAciklama: "Web tasarım, e-ticaret, Meta reklam yönetimi, özel yazılım, işletme yazılımları, dijital menü ve NFC, SEO ve interaktif proje tanıtımı hizmetlerimiz."
   baslik: "Hizmetler"
   aciklama: "İşletmeler için yaptığımız işler. Her hizmetin kapsamını ve nasıl ilerlediğini kendi sayfasında bulabilirsiniz."
   detay:
@@ -159,7 +160,7 @@ hakkimizda:
   seoAciklama: "A&A Yazılım'ı, kurucularını ve bir projeyi nasıl yürüttüğümüzü anlatıyoruz."
   baslik: "Hakkımızda"
   giris:
-    - "A&A Yazılım, işletmeler için web sitesi, e-ticaret mağazası, yönetim paneli ve işletme yazılımları geliştirir. Müşterilerimiz için yaptığımız işlerin yanında kendi ürünlerimizi de geliştiriyoruz: fabrikadann e-ticaret platformu, ORDER, ORDER POS, onlinemenu-qr ve ORBIT-360."
+    - "A&A Yazılım, işletmeler için web sitesi, e-ticaret mağazası, yönetim paneli ve işletme yazılımları geliştirir; markalar için Meta reklam kampanyaları da yönetir. Müşterilerimiz için yaptığımız işlerin yanında kendi ürünlerimizi de geliştiriyoruz: fabrikadann e-ticaret platformu, ORDER, ORDER POS, onlinemenu-qr ve ORBIT-360."
     - "TEYİT: firmanın kısa hikâyesi (nasıl kuruldu, nerede çalışıyor; yıl veya sayı vermeden 2-3 cümle)"
   kurucularBaslik: "Kurucular"
   yontemBaslik: "Nasıl çalışıyoruz"

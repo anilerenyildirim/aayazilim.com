@@ -22,6 +22,7 @@ export type Bagimliliklar = {
 const HIZMET_ADLARI: Record<string, string> = {
   'web-tasarim-ve-gelistirme': 'Web Tasarım ve Geliştirme',
   'e-ticaret-cozumleri': 'E-Ticaret Çözümleri',
+  'meta-reklam-yonetimi': 'Meta Reklam Yönetimi',
   'ozel-yazilim-gelistirme': 'Özel Yazılım Geliştirme',
   'isletme-yazilimlari': 'İşletme Yazılımları (SaaS)',
   'dijital-menu-ve-nfc': 'Dijital Menü ve NFC',

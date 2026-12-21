@@ -36,7 +36,7 @@ genel:
     kabul: "Accept"
     degistir: "Cookie preferences"
   footer:
-    aciklama: "We build websites, online stores, custom software and business software for companies."
+    aciklama: "We build websites, online stores, custom software and business software for companies, and manage their Meta ads."
     sayfalar: "Pages"
     iletisim: "Contact"
     kunye: "Company details"
@@ -70,6 +70,7 @@ anasayfa:
     - "Admin panels"
     - "Booking systems"
     - "Marketplace integration"
+    - "Meta ads"
     - "WhatsApp automation"
     - "QR menus"
     - "Interactive presentations"
@@ -108,7 +109,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Services"
-  seoAciklama: "Web design, e-commerce, custom software, business software, digital menus and NFC, SEO and interactive project presentations."
+  seoAciklama: "Web design, e-commerce, Meta ads management, custom software, business software, digital menus and NFC, SEO and interactive project presentations."
   baslik: "Services"
   aciklama: "What we do for businesses. Each service page explains the scope and how the work proceeds."
   detay:
@@ -159,7 +160,7 @@ hakkimizda:
   seoAciklama: "About A&A Yazılım, its founders and how we run a project."
   baslik: "About us"
   giris:
-    - "A&A Yazılım builds websites, online stores, admin panels and business software for companies. Alongside client work, we build our own products: the fabrikadann e-commerce platform, ORDER, ORDER POS, onlinemenu-qr and ORBIT-360."
+    - "A&A Yazılım builds websites, online stores, admin panels and business software for companies, and also runs Meta ad campaigns for brands. Alongside client work, we build our own products: the fabrikadann e-commerce platform, ORDER, ORDER POS, onlinemenu-qr and ORBIT-360."
     - "TEYİT: short company story in English (how it started, where it works; 2-3 sentences without years or numbers)"
   kurucularBaslik: "Founders"
   yontemBaslik: "How we work"

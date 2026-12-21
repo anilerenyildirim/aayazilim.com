@@ -10,11 +10,11 @@ durumNotu: { tr: "Mobil uygulaması geliştirme aşamasında.", en: "The mobile 
 oneCikan: true
 url: "https://fabrikadann.com"
 ozet:
-  tr: "Canlıda çalışan e-ticaret platformumuz. fabrikadann markası için kurduğumuz satış sitesi, pazaryeri ve mağaza entegrasyonlarıyla çift yönlü, otomatik veri alışverişi yapıyor."
-  en: "Our e-commerce platform, live in production. The store we built for the fabrikadann brand exchanges data automatically and in both directions with its marketplace and store integrations."
-  es: Nuestra plataforma de comercio electrónico, ya en funcionamiento. La tienda en línea que creamos para la marca fabrikadann intercambia datos de forma automática y bidireccional mediante integraciones con marketplaces y tiendas.
-  de: Unsere E-Commerce-Plattform im Live-Betrieb. Der Onlineshop, den wir für die Marke fabrikadann aufgebaut haben, tauscht über Marktplatz- und Shop-Integrationen automatisch Daten in beide Richtungen aus.
-  fr: Notre plateforme e-commerce, actuellement en ligne. Le site de vente que nous avons créé pour la marque fabrikadann échange des données automatiquement et dans les deux sens grâce à ses intégrations avec les places de marché et les boutiques.
+  tr: "Canlıda çalışan e-ticaret platformumuz. fabrikadann markası için kurduğumuz satış sitesi, pazaryeri ve mağaza entegrasyonlarıyla çift yönlü, otomatik veri alışverişi yapıyor. Markanın Facebook ve Instagram reklamlarını da biz yönetiyoruz."
+  en: "Our e-commerce platform, live in production. The store we built for the fabrikadann brand exchanges data automatically and in both directions with its marketplace and store integrations. We also manage the brand's Facebook and Instagram ads."
+  es: Nuestra plataforma de comercio electrónico, ya en funcionamiento. La tienda en línea que creamos para la marca fabrikadann intercambia datos de forma automática y bidireccional mediante integraciones con marketplaces y tiendas. También gestionamos los anuncios de la marca en Facebook e Instagram.
+  de: Unsere E-Commerce-Plattform im Live-Betrieb. Der Onlineshop, den wir für die Marke fabrikadann aufgebaut haben, tauscht über Marktplatz- und Shop-Integrationen automatisch Daten in beide Richtungen aus. Auch die Werbeanzeigen der Marke auf Facebook und Instagram betreuen wir.
+  fr: Notre plateforme e-commerce, actuellement en ligne. Le site de vente que nous avons créé pour la marque fabrikadann échange des données automatiquement et dans les deux sens grâce à ses intégrations avec les places de marché et les boutiques. Nous gérons également les publicités de la marque sur Facebook et Instagram.
 ihtiyac:
   tr: "Markanın ürünlerini hem kendi sitesinden hem de pazaryerlerinden satarken ürün, stok, fiyat ve siparişleri tek merkezden, kanallar arasında tutarsızlık olmadan yönetebilmesi."
   en: "Letting the brand sell on its own site and on marketplaces while managing products, stock, prices and orders from one place, without inconsistencies between channels."
@@ -27,33 +27,38 @@ yapilanlar:
     - "Ürün, stok, fiyat ve sipariş yönetim paneli"
     - "Pazaryeri ve mağaza entegrasyonları: ürün, stok, fiyat ve sipariş verisinin kanallar arasında çift yönlü, otomatik eşitlenmesi"
     - "Tüm kanalların siparişlerinin tek panelde toplanması"
+    - "Meta reklam yönetimi: markaya uygun hedef kitlenin tespiti, Facebook ve Instagram kampanyalarının kurulumu, takibi ve iyileştirilmesi"
     - "Mobil uygulama (geliştirme aşamasında)"
   en:
     - "The fabrikadann.com online store: product listing, cart, payment and order flow"
     - "Admin panel for products, stock, prices and orders"
     - "Marketplace and store integrations: automatic, two-way synchronisation of product, stock, price and order data across channels"
     - "Orders from every channel collected in one panel"
+    - "Meta ads management: identifying the right audience for the brand, and setting up, monitoring and improving Facebook and Instagram campaigns"
     - "Mobile app (in development)"
   es:
     - "Tienda en línea fabrikadann.com: listado de productos, carrito, pago y proceso de pedido"
     - Panel de gestión de productos, stock, precios y pedidos
     - "Integraciones con marketplaces y tiendas: sincronización automática y bidireccional de los datos de productos, stock, precios y pedidos entre canales"
     - Pedidos de todos los canales centralizados en un solo panel
+    - "Gestión de publicidad en Meta: identificación del público adecuado para la marca y creación, seguimiento y optimización de campañas en Facebook e Instagram"
     - Aplicación móvil (en desarrollo)
   de:
     - "Onlineshop fabrikadann.com: Produktlisten, Warenkorb, Bezahlung und Bestellablauf"
     - Verwaltungspanel für Produkte, Lagerbestand, Preise und Bestellungen
     - "Marktplatz- und Shop-Integrationen: automatischer Abgleich von Produkt-, Bestands-, Preis- und Bestelldaten zwischen den Kanälen in beide Richtungen"
     - Bestellungen aus allen Kanälen gebündelt in einem Panel
+    - "Meta-Ads-Betreuung: Ermittlung der passenden Zielgruppe für die Marke sowie Einrichtung, Kontrolle und Optimierung der Kampagnen auf Facebook und Instagram"
     - Mobile App (in Entwicklung)
   fr:
     - "Site e-commerce fabrikadann.com : liste des produits, panier, paiement et tunnel de commande"
     - Interface de gestion des produits, des stocks, des prix et des commandes
     - "Intégrations aux places de marché et aux boutiques : synchronisation automatique et bidirectionnelle des données produits, stocks, prix et commandes entre les canaux"
     - Centralisation des commandes de tous les canaux dans une seule interface
+    - "Gestion des publicités Meta : identification de l’audience adaptée à la marque, création, suivi et optimisation des campagnes Facebook et Instagram"
     - Application mobile (en cours de développement)
 logoIzni: true
-hizmetler: [ e-ticaret-cozumleri ]
+hizmetler: [ e-ticaret-cozumleri, meta-reklam-yonetimi ]
 kapak: ../../assets/projeler/fabrikadann/masaustu-1.png
 kapakAlt: { tr: "fabrikadann.com ana sayfası", en: "The fabrikadann.com home page", es: Página de inicio de fabrikadann.com, de: Startseite von fabrikadann.com, fr: Page d’accueil de fabrikadann.com }
 ekranlar:

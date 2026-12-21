@@ -1,4 +1,4 @@
-sira: 4
+sira: 5
 yol: { tr: isletme-yazilimlari, en: business-software, es: software-de-gestion, de: unternehmenssoftware, fr: logiciels-metier }
 ad: { tr: "İşletme Yazılımları (SaaS)", en: "Business Software (SaaS)", es: Software de gestión (SaaS), de: Unternehmenssoftware (SaaS), fr: Logiciels métier (SaaS) }
 kapsamOzet: { tr: "Randevu/rezervasyon, restoran POS", en: "Appointments and bookings, restaurant POS", es: "Citas y reservas, POS para restaurantes", de: "Termine und Reservierungen, POS für Restaurants", fr: "Rendez-vous et réservations, POS pour restaurants" }

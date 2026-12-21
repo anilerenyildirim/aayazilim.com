@@ -1,0 +1,142 @@
+sira: 3
+yol: { tr: meta-reklam-yonetimi, en: meta-ads-management, es: gestion-de-publicidad-en-meta, de: meta-ads-betreuung, fr: gestion-des-publicites-meta }
+ad: { tr: "Meta Reklam Yönetimi", en: "Meta Ads Management", es: "Gestión de publicidad en Meta", de: "Meta-Ads-Betreuung", fr: "Gestion des publicités Meta" }
+kapsamOzet:
+  tr: "Hedef kitle tespiti, kampanya kurulumu ve yönetimi"
+  en: "Audience research, campaign setup and management"
+  es: "Definición del público, creación y gestión de campañas"
+  de: "Zielgruppenanalyse, Einrichtung und Betreuung von Kampagnen"
+  fr: "Ciblage de l’audience, création et gestion des campagnes"
+seoBaslik:
+  tr: "Meta Reklam Yönetimi: Facebook ve Instagram Reklamları"
+  en: "Meta Ads Management: Facebook and Instagram Advertising"
+  es: "Gestión de publicidad en Meta: Facebook e Instagram"
+  de: "Meta-Ads-Betreuung: Werbung auf Facebook und Instagram"
+  fr: "Gestion des publicités Meta : Facebook et Instagram"
+aciklama:
+  tr: "Facebook ve Instagram reklam yönetimi: firmanıza uygun hedef kitlenin tespiti, işinize uygun kampanya kurgusu, reklamların takibi ve iyileştirilmesi."
+  en: "Facebook and Instagram ads management: finding the right audience for your business, building campaigns around your goals, and monitoring and improving your ads."
+  es: "Gestión de sus anuncios en Facebook e Instagram: identificación del público adecuado para su empresa, campañas diseñadas según sus objetivos y seguimiento y optimización de los anuncios."
+  de: "Betreuung Ihrer Werbeanzeigen auf Facebook und Instagram: Ermittlung der passenden Zielgruppe, Kampagnen nach Ihren Zielen sowie laufende Kontrolle und Optimierung der Anzeigen."
+  fr: "Gestion de vos publicités Facebook et Instagram : identification de l’audience adaptée à votre entreprise, campagnes conçues selon vos objectifs, suivi et optimisation des annonces."
+giris:
+  tr: "Facebook ve Instagram reklamlarınızı baştan sona yönetiyoruz. Önce firmanıza ve ürününüze uygun hedef kitleyi tespit ediyor, ardından işinize uygun kampanyaları kurup yönetiyoruz. Amacımız müşteri ve talep artışını hızla desteklemek."
+  en: "We manage your Facebook and Instagram ads from start to finish. First we identify the right audience for your business and product, then we set up and run campaigns that fit your goals. Our aim is to help you win more customers and enquiries, fast."
+  es: "Gestionamos sus anuncios en Facebook e Instagram de principio a fin. Primero identificamos el público adecuado para su empresa y su producto; después creamos y gestionamos campañas acordes con sus objetivos. Lo que buscamos es ayudarle a conseguir más clientes y solicitudes en poco tiempo."
+  de: "Wir betreuen Ihre Werbung auf Facebook und Instagram von Anfang bis Ende. Zuerst ermitteln wir die passende Zielgruppe für Ihr Unternehmen und Ihr Produkt, dann richten wir Kampagnen ein, die zu Ihren Zielen passen, und steuern sie laufend. Unser Ziel ist, Ihnen schnell zu mehr Kunden und Anfragen zu verhelfen."
+  fr: "Nous gérons vos publicités Facebook et Instagram de bout en bout. Nous identifions d’abord l’audience adaptée à votre entreprise et à votre produit, puis nous créons et pilotons des campagnes adaptées à vos objectifs. Notre but : vous aider à gagner rapidement plus de clients et de demandes."
+kimIcin:
+  tr: "Satışlarını ya da talep sayısını kısa sürede artırmak isteyen markalar, e-ticaret mağazaları ve hizmet işletmeleri için."
+  en: "For brands, online stores and service businesses that want to grow their sales or number of enquiries quickly."
+  es: "Para marcas, tiendas en línea y negocios de servicios que quieren aumentar sus ventas o el número de solicitudes en poco tiempo."
+  de: "Für Marken, Onlineshops und Dienstleister, die ihren Umsatz oder die Zahl ihrer Anfragen kurzfristig steigern möchten."
+  fr: "Pour les marques, les boutiques en ligne et les entreprises de services qui veulent augmenter rapidement leurs ventes ou leur nombre de demandes."
+kapsam:
+  tr:
+    - "Firmaya ve ürüne uygun hedef kitlenin tespiti"
+    - "İşe uygun kampanya kurgusu: satış, talep toplama, mesaj veya trafik hedefli kampanyalar"
+    - "Reklamların Facebook ve Instagram'da kurulması ve yayına alınması"
+    - "Bütçenin kampanyalara dağıtılması ve harcamanın takibi"
+    - "Satış ve taleplerin reklam hesabında ölçülmesi için gereken site ayarları"
+    - "Sonuçların düzenli takibi: iyi çalışan reklamların büyütülmesi, çalışmayanların değiştirilmesi"
+    - "Harcama ve sonuçların düzenli raporlanması"
+  en:
+    - "Identifying the right audience for your business and product"
+    - "Campaigns built around your goal: sales, lead generation, messages or traffic"
+    - "Setting up and launching ads on Facebook and Instagram"
+    - "Allocating the budget across campaigns and tracking spend"
+    - "The site settings needed to measure sales and enquiries in your ad account"
+    - "Regular monitoring: scaling the ads that work and replacing those that don't"
+    - "Regular reports on spend and results"
+  es:
+    - "Identificación del público adecuado para la empresa y el producto"
+    - "Campañas según su objetivo: ventas, captación de clientes potenciales, mensajes o tráfico"
+    - "Creación y publicación de los anuncios en Facebook e Instagram"
+    - "Reparto del presupuesto entre campañas y control del gasto"
+    - "Ajustes del sitio web necesarios para medir ventas y solicitudes en su cuenta publicitaria"
+    - "Seguimiento periódico: se amplían los anuncios que funcionan y se sustituyen los que no"
+    - "Informes periódicos sobre el gasto y los resultados"
+  de:
+    - "Ermittlung der passenden Zielgruppe für Unternehmen und Produkt"
+    - "Kampagnen nach Ihrem Ziel: Verkäufe, Leadgenerierung, Nachrichten oder Traffic"
+    - "Einrichtung und Veröffentlichung der Anzeigen auf Facebook und Instagram"
+    - "Verteilung des Budgets auf die Kampagnen und Kontrolle der Ausgaben"
+    - "Website-Einstellungen, damit Verkäufe und Anfragen im Werbekonto gemessen werden"
+    - "Laufende Kontrolle: Anzeigen, die funktionieren, werden ausgebaut, die übrigen ersetzt"
+    - "Regelmäßige Berichte zu Ausgaben und Ergebnissen"
+  fr:
+    - "Identification de l’audience adaptée à l’entreprise et au produit"
+    - "Campagnes conçues selon votre objectif : ventes, génération de prospects, messages ou trafic"
+    - "Création et mise en ligne des annonces sur Facebook et Instagram"
+    - "Répartition du budget entre les campagnes et suivi des dépenses"
+    - "Réglages du site nécessaires pour mesurer les ventes et les demandes dans votre compte publicitaire"
+    - "Suivi régulier : les annonces qui fonctionnent sont renforcées, les autres remplacées"
+    - "Rapports réguliers sur les dépenses et les résultats"
+surec:
+  tr:
+    - "İşletmenizi, ürünlerinizi ve reklamdan beklediğiniz sonucu konuşuruz."
+    - "Firmanıza uygun hedef kitleyi tespit eder, kampanya planını çıkarır, teklif veririz."
+    - "Kampanyaları kurar, onayınızla yayına alırız."
+    - "Sonuçları düzenli takip eder, reklamları iyileştiririz."
+    - "Harcamayı ve sonuçları size düzenli olarak raporlarız."
+  en:
+    - "We talk about your business, your products and what you expect from advertising."
+    - "We identify the right audience, draw up a campaign plan and send a quote."
+    - "We set up the campaigns and launch them once you approve."
+    - "We monitor the results regularly and improve the ads."
+    - "We report spend and results to you regularly."
+  es:
+    - "Hablamos de su negocio, de sus productos y de lo que espera de la publicidad."
+    - "Identificamos el público adecuado, preparamos un plan de campañas y le enviamos un presupuesto."
+    - "Creamos las campañas y las publicamos cuando usted las aprueba."
+    - "Hacemos un seguimiento periódico de los resultados y optimizamos los anuncios."
+    - "Le informamos periódicamente del gasto y de los resultados."
+  de:
+    - "Wir sprechen über Ihr Unternehmen, Ihre Produkte und darüber, was Sie von der Werbung erwarten."
+    - "Wir ermitteln die passende Zielgruppe, erstellen einen Kampagnenplan und schicken Ihnen ein Angebot."
+    - "Wir richten die Kampagnen ein und schalten sie nach Ihrer Freigabe live."
+    - "Wir kontrollieren die Ergebnisse regelmäßig und optimieren die Anzeigen."
+    - "Über Ausgaben und Ergebnisse berichten wir Ihnen regelmäßig."
+  fr:
+    - "Nous parlons de votre entreprise, de vos produits et de ce que vous attendez de la publicité."
+    - "Nous identifions l’audience adaptée, établissons un plan de campagne et vous envoyons un devis."
+    - "Nous créons les campagnes et les mettons en ligne après votre accord."
+    - "Nous suivons régulièrement les résultats et optimisons les annonces."
+    - "Nous vous rendons compte régulièrement des dépenses et des résultats."
+sss:
+  - soru:
+      tr: "Hangi platformlarda reklam yönetiyorsunuz?"
+      en: "Which platforms do you manage ads on?"
+      es: "¿En qué plataformas gestionan anuncios?"
+      de: "Auf welchen Plattformen betreuen Sie Anzeigen?"
+      fr: "Sur quelles plateformes gérez-vous les publicités ?"
+    cevap:
+      tr: "Facebook ve Instagram başta olmak üzere Meta'nın reklam alanlarında çalışıyoruz."
+      en: "We work across Meta's ad placements, mainly Facebook and Instagram."
+      es: "En los espacios publicitarios de Meta, principalmente Facebook e Instagram."
+      de: "Auf den Werbeplätzen von Meta, vor allem auf Facebook und Instagram."
+      fr: "Sur les emplacements publicitaires de Meta, principalement Facebook et Instagram."
+  - soru:
+      tr: "Satış ya da talep artışını garanti ediyor musunuz?"
+      en: "Do you guarantee more sales or enquiries?"
+      es: "¿Garantizan más ventas o solicitudes?"
+      de: "Garantieren Sie mehr Verkäufe oder Anfragen?"
+      fr: "Garantissez-vous une hausse des ventes ou des demandes ?"
+    cevap:
+      tr: "Hayır. Reklamın sonucunu ürün, fiyat, rekabet ve bütçe birlikte belirler; kimse garanti veremez. Biz doğru kitleye uygun kampanyayla ulaşmak ve sonuçları düzenli takip ederek reklamları iyileştirmek için çalışıyoruz."
+      en: "No. Results depend on the product, price, competition and budget together, and no one can guarantee them. We work to reach the right audience with the right campaign and keep improving the ads by monitoring results regularly."
+      es: "No. El resultado depende a la vez del producto, el precio, la competencia y el presupuesto, y nadie puede garantizarlo. Trabajamos para llegar al público adecuado con la campaña adecuada y mejoramos los anuncios con un seguimiento periódico de los resultados."
+      de: "Nein. Das Ergebnis hängt von Produkt, Preis, Wettbewerb und Budget zusammen ab, und niemand kann es garantieren. Wir arbeiten daran, die richtige Zielgruppe mit der passenden Kampagne zu erreichen, und verbessern die Anzeigen fortlaufend anhand der Ergebnisse."
+      fr: "Non. Le résultat dépend à la fois du produit, du prix, de la concurrence et du budget, et personne ne peut le garantir. Nous travaillons à toucher la bonne audience avec la bonne campagne et améliorons les annonces en suivant régulièrement les résultats."
+  - soru:
+      tr: "Reklam yönetimini e-ticaret sitesiyle birlikte alabilir miyim?"
+      en: "Can I get ads management together with an online store?"
+      es: "¿Puedo contratar la gestión de anuncios junto con una tienda en línea?"
+      de: "Kann ich die Anzeigenbetreuung zusammen mit einem Onlineshop beauftragen?"
+      fr: "Puis-je confier la gestion des publicités en même temps que la création de ma boutique en ligne ?"
+    cevap:
+      tr: "Evet. fabrikadann'da olduğu gibi mağazayı, pazaryeri entegrasyonlarını ve Meta reklamlarını birlikte yürütebiliyoruz."
+      en: "Yes. As we do for fabrikadann, we can run the store, the marketplace integrations and the Meta ads together."
+      es: "Sí. Como hacemos con fabrikadann, podemos gestionar a la vez la tienda, las integraciones con marketplaces y los anuncios en Meta."
+      de: "Ja. Wie bei fabrikadann können wir den Shop, die Marktplatz-Integrationen und die Meta-Anzeigen gemeinsam betreuen."
+      fr: "Oui. Comme pour fabrikadann, nous pouvons gérer ensemble la boutique, les intégrations aux places de marché et les publicités Meta."

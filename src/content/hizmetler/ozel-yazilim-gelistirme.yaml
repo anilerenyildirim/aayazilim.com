@@ -1,4 +1,4 @@
-sira: 3
+sira: 4
 yol: { tr: ozel-yazilim-gelistirme, en: custom-software-development, es: desarrollo-de-software-a-medida, de: individuelle-softwareentwicklung, fr: developpement-logiciel-sur-mesure }
 ad: { tr: "Özel Yazılım Geliştirme", en: "Custom Software Development", es: Desarrollo de software a medida, de: Individuelle Softwareentwicklung, fr: Développement logiciel sur mesure }
 kapsamOzet: { tr: "Yönetim paneli, CRM, iş takibi, WhatsApp entegrasyonu", en: "Admin panels, CRM, job tracking, WhatsApp integration", es: "Panel de administración, CRM, seguimiento de trabajos, integración con WhatsApp", de: "Verwaltungspanel, CRM, Auftragsverwaltung, WhatsApp-Integration", fr: "Interface de gestion, CRM, suivi d’activité, intégration WhatsApp" }

@@ -36,7 +36,7 @@ genel:
     kabul: "Akzeptieren"
     degistir: "Cookie-Einstellungen"
   footer:
-    aciklama: "Wir entwickeln für Firmen Websites, E-Commerce-Lösungen, Individualsoftware und Unternehmenssoftware."
+    aciklama: "Wir entwickeln für Firmen Websites, E-Commerce-Lösungen, Individualsoftware und Unternehmenssoftware und betreuen ihre Meta-Werbeanzeigen."
     sayfalar: "Seiten"
     iletisim: "Kontakt"
     kunye: "Firmenangaben"
@@ -70,6 +70,7 @@ anasayfa:
     - "Verwaltungspanels"
     - "Terminsysteme"
     - "Marktplatz-Integration"
+    - "Meta-Ads"
     - "WhatsApp-Automatisierung"
     - "QR-Speisekarten"
     - "Interaktive Präsentationen"
@@ -108,7 +109,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Leistungen"
-  seoAciklama: "Unsere Leistungen: Webdesign, E-Commerce, Individualsoftware, Unternehmenssoftware, digitale Speisekarten und NFC, SEO sowie interaktive Projektpräsentationen."
+  seoAciklama: "Unsere Leistungen: Webdesign, E-Commerce, Meta-Ads, Individual- und Unternehmenssoftware, digitale Speisekarten und NFC, SEO sowie interaktive Projektpräsentationen."
   baslik: "Leistungen"
   aciklama: "Was wir für Unternehmen umsetzen. Umfang und Ablauf jeder Leistung finden Sie auf der jeweiligen Seite."
   detay:
@@ -159,7 +160,7 @@ hakkimizda:
   seoAciklama: "Wir stellen A&A Yazılım und das Gründungsteam vor und zeigen, wie wir ein Projekt umsetzen."
   baslik: "Über uns"
   giris:
-    - "A&A Yazılım entwickelt für Firmen Websites, Onlineshops, Verwaltungspanels und Unternehmenssoftware. Neben Projekten für unsere Kunden entwickeln wir auch eigene Produkte: die E-Commerce-Plattform fabrikadann, ORDER, ORDER POS, onlinemenu-qr und ORBIT-360."
+    - "A&A Yazılım entwickelt für Firmen Websites, Onlineshops, Verwaltungspanels und Unternehmenssoftware und betreut außerdem Meta-Werbekampagnen für Marken. Neben Projekten für unsere Kunden entwickeln wir auch eigene Produkte: die E-Commerce-Plattform fabrikadann, ORDER, ORDER POS, onlinemenu-qr und ORBIT-360."
     - "TEYİT: kurze Firmengeschichte auf Deutsch (wie das Unternehmen entstanden ist, wo es tätig ist; 2–3 Sätze ohne Jahreszahlen oder andere Zahlen)"
   kurucularBaslik: "Gründungsteam"
   yontemBaslik: "So arbeiten wir"

@@ -14,6 +14,7 @@ export const LIMITLER = {
 export const HIZMET_DEGERLERI = [
   'web-tasarim-ve-gelistirme',
   'e-ticaret-cozumleri',
+  'meta-reklam-yonetimi',
   'ozel-yazilim-gelistirme',
   'isletme-yazilimlari',
   'dijital-menu-ve-nfc',

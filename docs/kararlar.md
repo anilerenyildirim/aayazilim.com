@@ -109,3 +109,6 @@ Masaüstü ekran görüntüleri 16:10 çerçeveye kırpılmadan, üst/alt kenar 
 - API yanıtlarında nosniff, no-store, `default-src 'none'` CSP, CORP, HSTS. Statik sayfalarda HSTS (`max-age=31536000; includeSubDomains`).
 - `/.well-known/security.txt` (RFC 9116), son geçerlilik 21.12.2027: yıllık yenilenmeli.
 - Cloudflare alan adı ayarları: Always Use HTTPS açık, en düşük TLS 1.2.
+
+### K27. Meta reklam yönetimi hizmeti (21.12.2026)
+Sekizinci hizmet olarak eklendi (`meta-reklam-yonetimi`, sıra 3, e-ticaretin arkasında). fabrikadann'ın Meta (Facebook ve Instagram) reklamlarını A&A Yazılım yönetiyor; proje sayfasına bu iş ve hizmet bağlantısı işlendi. Metinde sonuç rakamı ya da garanti yok; SSS'de garanti verilmediği açıkça yazıyor. Ana sayfa bandı, altbilgi tanıtımı, hakkımızda girişi ve hizmetler sayfası açıklaması beş dilde güncellendi.
