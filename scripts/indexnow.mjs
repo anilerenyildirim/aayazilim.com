@@ -1,7 +1,7 @@
 // IndexNow: canlı site haritasındaki adresleri Bing, Yandex, Seznam vb. arama motorlarına bildirir.
 // Hesap gerekmez; anahtar dosyası sitede durur (public/<anahtar>.txt), anahtar gizli değildir.
 // Kullanım (yayından sonra): node scripts/indexnow.mjs            → tüm adresler
-//                            node scripts/indexnow.mjs /hizmetler/seo-ve-geo/ ...  → yalnız verilenler
+//                            node scripts/indexnow.mjs rehber/geo-nedir/ ...  → yalnız verilenler
 const SITE = 'https://aayazilim.com';
 const ANAHTAR = 'a455c2b22e0c022c340f510006a9cf94';
 
@@ -16,7 +16,20 @@ async function siteHaritasiAdresleri() {
   return adresler;
 }
 
-const verilen = process.argv.slice(2).map((y) => (y.startsWith('http') ? y : `${SITE}${y}`));
+// Git Bash, "/" ile başlayan argümanları Windows yoluna çevirir ("/rehber/x/" → "C:/Program Files/Git/rehber/x/").
+// Bu yüzden adresler başında "/" olmadan da verilebilir: rehber/geo-nedir/
+const verilen = process.argv.slice(2).map((y) => {
+  if (/^[A-Za-z]:[\\/]/.test(y)) {
+    console.error(`indexnow: "${y}" bir Windows yoluna çevrilmiş. Adresi başında "/" olmadan (rehber/x/) ya da tam URL olarak verin.`);
+    process.exit(1);
+  }
+  return y.startsWith('http') ? y : `${SITE}/${y.replace(/^\/+/, '')}`;
+});
+const yabanci = verilen.filter((u) => !u.startsWith(`${SITE}/`));
+if (yabanci.length) {
+  console.error(`indexnow: bu adresler aayazilim.com'a ait değil: ${yabanci.join(', ')}`);
+  process.exit(1);
+}
 const adresler = verilen.length ? verilen : await siteHaritasiAdresleri();
 
 // Anahtar dosyası yayında mı? Değilse arama motoru bildirimi reddeder.

@@ -120,7 +120,7 @@ Sekizinci hizmet olarak eklendi (`meta-reklam-yonetimi`, sıra 3, e-ticaretin ar
 - Google Search Console: `aayazilim.com` alan adı mülkü, Cloudflare DNS'te TXT kaydıyla doğrulandı (kaydı silmeyin); site haritası (`/sitemap-index.xml`) gönderildi.
 - Yapılandırılmış veri yalnız sayfada görünen bilgilerden: kurumda tanıtım cümlesi, kurucular, hizmet kataloğu, "AA Yazılım" alternatif adı; hizmet sayfalarında kapsam ve sık sorulan sorular (FAQPage); proje sayfalarında CreativeWork; hakkımızda AboutPage.
 - `/llms.txt` içerikten build'de üretilir (Google gerektirmez; bazı yapay zekâ araçları okur).
-- IndexNow: anahtar `public/a455c2b22e0c022c340f510006a9cf94.txt` (gizli değil). Yayından sonra `npm run seo:indexnow` (ya da yalnız değişen adreslerle `node scripts/indexnow.mjs /yol/`) Bing, Yandex vb.'ye bildirir.
+- IndexNow: anahtar `public/a455c2b22e0c022c340f510006a9cf94.txt` (gizli değil). Yayından sonra `npm run seo:indexnow` (ya da yalnız değişen adreslerle `node scripts/indexnow.mjs yol/`) Bing, Yandex vb.'ye bildirir.
 - Site haritasına `lastmod` eklenmedi: her build'de tüm sayfalara aynı tarih yazmak yanlış olur, Google bu durumda tarihi yok sayar.
 - Bekleyen (kullanıcı kararı): Google Analytics (yeni hesap = hizmet şartları), Bing Webmaster Tools (hesap), Google İşletme Profili (hesap + doğrulama), Cloudflare Crawler Hints (ek şartlar).
 
@@ -129,4 +129,4 @@ Sekizinci hizmet olarak eklendi (`meta-reklam-yonetimi`, sıra 3, e-ticaretin ar
 - Yazı kuralı: başlıktaki soru, sayfanın başındaki "Kısa cevap" kutusunda (frontmatter `ozet`) doğrudan cevaplanır; bölümler soru başlıklarıyla ilerler; uydurma rakam yok; yasal konular yalnız kesin yükümlülüklerle ve "danışmanlık değildir" notuyla.
 - Yapılandırılmış veri: Article (yazar ve yayıncı A&A Yazılım) + sayfada görünen SSS için FAQPage. Hizmet sayfalarında (TR) "Rehberden ilgili yazılar"; `llms.txt`'de Rehber bölümü.
 - Tablolar dar ekranda yatay kayan, klavyeyle odaklanabilen bir alana sarılır (RehberYazi.astro betiği; Astro 7'nin Markdown işleyicisi rehype eklentisi için ek paket istediğinden betikle).
-- Yeni yazı: `src/content/rehber/<adres>.md`; yayından sonra `node scripts/indexnow.mjs /rehber/<adres>/` ve Search Console'da "dizine eklenmesini iste".
+- Yeni yazı: `src/content/rehber/<adres>.md`; yayından sonra `node scripts/indexnow.mjs rehber/<adres>/` (başında / olmadan; Git Bash / ile başlayanı Windows yoluna çevirir) ve Search Console'da "dizine eklenmesini iste".
