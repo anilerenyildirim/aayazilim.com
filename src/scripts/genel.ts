@@ -59,6 +59,26 @@ function dilMenusunuBaglat(): void {
   });
 }
 
+/**
+ * Bölüm sabitlemesi: kaydırma bir bölümün başına yakın bırakılınca sayfa o bölümün başına oturur.
+ * "proximity" kullanılır: uzun bölümlerin ortasında okurken araya girmez, yalnızca geçişlerde oturur.
+ * Proje galerisi (yatay kayan, sabitlenmiş bölüm) başına ve sonuna oturur; içinde serbest kalır.
+ */
+function bolumSabitlemesiniBaglat(lenis: Lenis, Snap: typeof import('lenis/snap').default): void {
+  const bolumler = [...document.querySelectorAll<HTMLElement>('main > section')];
+  if (bolumler.length < 2) return;
+  const snap = new Snap(lenis, {
+    type: 'proximity',
+    distanceThreshold: '25%',
+    debounce: 250,
+    duration: 0.9,
+    easing: (t) => 1 - Math.pow(1 - t, 3),
+  });
+  for (const b of bolumler) {
+    snap.addElement(b, { align: b.classList.contains('galeri') ? ['start', 'end'] : ['start'] });
+  }
+}
+
 export function genelBaglat(): void {
   temayiBaglat();
   dilMenusunuBaglat();
@@ -83,6 +103,7 @@ export function genelBaglat(): void {
       syncTouch: false,
     });
     window.aaLenis = lenis;
+    void import('lenis/snap').then(({ default: Snap }) => bolumSabitlemesiniBaglat(lenis, Snap)).catch(() => {});
   }
 
   // Header: aşağı kaydırırken gizlenir, yukarı kaydırınca geri gelir. Menü açıkken hep görünür.
