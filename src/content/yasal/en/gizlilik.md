@@ -9,7 +9,7 @@ This policy explains how your data is processed when you visit the website at aa
 
 ## Cookies
 
-This site does not use advertising or tracking cookies. On your first visit you choose "Necessary only" or "Accept" in the strip at the bottom; your choice is stored in your browser. Visit statistics (Cloudflare Web Analytics, which does not use cookies) run only if you choose "Accept". See the [cookie policy](/en/cookie-policy/) for details.
+This site does not use advertising cookies. On your first visit you choose "Necessary only" or "Accept" in the strip at the bottom; your choice is stored in your browser. Visit statistics (Google Analytics) run only if you choose "Accept". See the [cookie policy](/en/cookie-policy/) for details.
 
 ## Contact form
 
@@ -21,7 +21,7 @@ Cloudflare Turnstile protects the form against automated submissions. Turnstile 
 
 ## Visit statistics
 
-If you choose "Accept", Cloudflare Web Analytics measures aggregate information such as page visited, referring site, browser type and country, without identifying you and without cookies.
+If you choose "Accept", Google Analytics uses cookies to measure information such as pages visited, visit duration, referring site, device and browser type, and approximate location. Advertising and personalisation features are turned off, and Google Analytics does not store your IP address. The data is processed by Google Ireland Limited and Google LLC on servers outside Turkey, and event-level data is deleted after 2 months. If you choose "Necessary only", Google Analytics is not loaded.
 
 ## Retention
 

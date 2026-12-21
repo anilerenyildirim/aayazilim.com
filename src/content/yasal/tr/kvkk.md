@@ -15,15 +15,15 @@ guncelleme: "TEYİT: yürürlük tarihi"
 
 **Güvenlik için işlenen teknik veriler:** formu gönderdiğinizde IP adresiniz, kısa süreli gönderim sınırı uygulamak için gizli bir anahtarla geri döndürülemez biçimde dönüştürülür (HMAC). Ham IP adresiniz kaydedilmez. Bot koruması için Cloudflare Turnstile, tarayıcınıza ve bağlantınıza ait teknik sinyalleri işler.
 
-**Site kullanım verileri:** yalnızca çerez şeridinde "Kabul et" seçilirse, Cloudflare Web Analytics ile çerez kullanmadan, kimliğinizi belirlemeye yönelik olmayan toplu ziyaret istatistikleri (ziyaret edilen sayfa, yönlendiren site, tarayıcı türü, ülke gibi) tutulur.
+**Site kullanım verileri:** yalnızca çerez şeridinde "Kabul et" seçilirse, Google Analytics ile ziyaret edilen sayfalar, ziyaret süresi, yönlendiren site, cihaz ve tarayıcı türü ve yaklaşık konum gibi kullanım verileri, çerezler ve çevrim içi tanımlayıcılarla işlenir. Google Analytics IP adresinizi kaydetmez.
 
-Sitede reklam veya takip çerezi kullanılmaz. Ayrıntılar için [çerez politikasını](/cerez-politikasi/) okuyabilirsiniz.
+Sitede reklam çerezi kullanılmaz. Ayrıntılar için [çerez politikasını](/cerez-politikasi/) okuyabilirsiniz.
 
 ## Hangi amaçla ve hangi hukuki sebeple
 
 - Teklif ve iletişim talebinize dönüş yapmak, talebinizle ilgili görüşmeyi yürütmek: KVKK m.5/2-c (bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması) ve m.5/2-f (meşru menfaat).
 - Formun kötüye kullanılmasını ve otomatik gönderimleri engellemek, sitenin güvenliğini sağlamak: KVKK m.5/2-f (meşru menfaat).
-- Sitenin nasıl kullanıldığını toplu olarak görmek ve geliştirmek: KVKK m.5/2-f (meşru menfaat).
+- Sitenin nasıl kullanıldığını ölçmek ve geliştirmek (Google Analytics): çerez şeridinde verdiğiniz açık rıza (KVKK m.5/1). Rızanızı aynı şeritten istediğiniz zaman geri alabilirsiniz.
 
 Verileriniz pazarlama amacıyla kullanılmaz.
 
@@ -31,8 +31,9 @@ Verileriniz pazarlama amacıyla kullanılmaz.
 
 Verileriniz, aşağıdaki hizmet sağlayıcılar aracılığıyla işlenir:
 
-- **Cloudflare, Inc.** (ABD): sitenin barındırılması, form kayıtlarının saklanması (Cloudflare D1), bot koruması (Turnstile) ve çerezsiz ziyaret istatistikleri (Web Analytics).
+- **Cloudflare, Inc.** (ABD): sitenin barındırılması, form kayıtlarının saklanması (Cloudflare D1) ve bot koruması (Turnstile).
 - **Resend** (ABD): form gönderildiğinde A&A Yazılım'a bildirim e-postasının iletilmesi.
+- **Google Ireland Limited** ve **Google LLC** (İrlanda, ABD): yalnızca "Kabul et" seçilirse ziyaret istatistikleri (Google Analytics).
 
 Bu sağlayıcıların sunucuları yurt dışında bulunabileceğinden verileriniz yurt dışına aktarılmaktadır.
 
@@ -40,7 +41,7 @@ Verileriniz, kanunen yetkili kamu kurumlarının talebi dışında üçüncü ki
 
 ## Ne kadar süre saklıyoruz
 
-Form kayıtları, talebinizi yanıtlamak ve varsa sonrasındaki iş ilişkisini yürütmek için gereken süre boyunca saklanır, ardından silinir. Gönderim sınırı için tutulan dönüştürülmüş IP değerleri 10 dakikalık sınır süresi dolduktan sonra yapılan ilk form gönderiminde silinir.
+Form kayıtları, talebinizi yanıtlamak ve varsa sonrasındaki iş ilişkisini yürütmek için gereken süre boyunca saklanır, ardından silinir. Gönderim sınırı için tutulan dönüştürülmüş IP değerleri 10 dakikalık sınır süresi dolduktan sonra yapılan ilk form gönderiminde silinir. Google Analytics'te olay düzeyindeki veriler 2 ay sonra silinir.
 
 ## Haklarınız
 

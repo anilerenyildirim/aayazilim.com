@@ -9,7 +9,7 @@ Diese Datenschutzerklärung beschreibt, wie Ihre Daten verarbeitet werden, wenn 
 
 ## Cookies
 
-Diese Website verwendet keine Werbe- oder Tracking-Cookies. Bei Ihrem ersten Besuch wählen Sie im Banner am unteren Seitenrand „Nur notwendige“ oder „Akzeptieren“; Ihre Auswahl wird in Ihrem Browser gespeichert. Besuchsstatistiken (Cloudflare Web Analytics, ohne Cookies) sind nur aktiv, wenn Sie „Akzeptieren“ wählen. Einzelheiten finden Sie in der [Cookie-Richtlinie](/de/cookie-richtlinie/).
+Diese Website verwendet keine Werbe-Cookies. Bei Ihrem ersten Besuch wählen Sie im Banner am unteren Seitenrand „Nur notwendige“ oder „Akzeptieren“; Ihre Auswahl wird in Ihrem Browser gespeichert. Besuchsstatistiken (Google Analytics) sind nur aktiv, wenn Sie „Akzeptieren“ wählen. Einzelheiten finden Sie in der [Cookie-Richtlinie](/de/cookie-richtlinie/).
 
 ## Kontaktformular
 
@@ -21,7 +21,7 @@ Zum Schutz des Formulars vor automatisierten Übermittlungen wird Cloudflare Tur
 
 ## Besuchsstatistiken
 
-Wenn Sie „Akzeptieren“ wählen, misst Cloudflare Web Analytics zusammengefasste Informationen wie besuchte Seite, verweisende Website, Browsertyp und Land, ohne Sie zu identifizieren und ohne Cookies zu verwenden.
+Wenn Sie „Akzeptieren“ wählen, misst Google Analytics mithilfe von Cookies Angaben wie besuchte Seiten, Besuchsdauer, verweisende Website, Geräte- und Browsertyp sowie den ungefähren Standort. Werbe- und Personalisierungsfunktionen sind deaktiviert, und Google Analytics speichert Ihre IP-Adresse nicht. Die Daten werden von Google Ireland Limited und Google LLC auf Servern außerhalb der Türkei verarbeitet; Daten auf Ereignisebene werden nach 2 Monaten gelöscht. Wenn Sie „Nur notwendige“ wählen, wird Google Analytics nicht geladen.
 
 ## Speicherdauer
 

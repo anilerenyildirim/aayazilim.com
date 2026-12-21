@@ -12,7 +12,7 @@ Diese Seite erklärt, was in Ihrem Browser gespeichert wird, wenn Sie aayazilim.
 Diese Website verwendet keine Cookies für Werbung oder Marketing und keine Cookies, die Sie über Websites hinweg verfolgen. Bei Ihrem ersten Besuch wählen Sie im Banner am unteren Seitenrand eine von zwei Optionen:
 
 - **Nur notwendige:** Die Website nutzt nur, was sie für ihren Betrieb braucht. Besuchsstatistiken werden nicht aktiviert.
-- **Akzeptieren:** Zusätzlich zum Notwendigen werden Besuchsstatistiken ohne Cookies (Cloudflare Web Analytics) aktiviert.
+- **Akzeptieren:** Zusätzlich zum Notwendigen werden für Besuchsstatistiken Cookies von Google Analytics verwendet.
 
 ## Notwendig
 
@@ -27,12 +27,15 @@ Folgendes ist für den Betrieb und die Sicherheit der Website erforderlich und h
 
 ## Optional (nur mit „Akzeptieren“)
 
-| Name | Zweck | Speicherort |
-|---|---|---|
-| Cloudflare Web Analytics | Zusammengefasste Statistiken wie besuchte Seite, verweisende Website, Browsertyp und Land. Sie werden dabei nicht identifiziert. | Verwendet weder Cookies noch lokalen Speicher |
+| Name | Zweck | Speicherort | Dauer |
+|---|---|---|---|
+| `_ga` | Google Analytics: unterscheidet Besuche aus demselben Browser | Cookie (aayazilim.com) | 2 Jahre |
+| `_ga_70W39HYR4R` | Google Analytics: speichert den Sitzungsstatus | Cookie (aayazilim.com) | 2 Jahre |
+
+Google Analytics misst Angaben wie besuchte Seiten, Besuchsdauer, verweisende Website, Geräte- und Browsertyp sowie den ungefähren Standort (Land, Stadt). Werbe- und Personalisierungsfunktionen sind deaktiviert, und Google Analytics speichert Ihre IP-Adresse nicht. Die Daten werden auf Servern von Google verarbeitet; Daten auf Ereignisebene werden nach 2 Monaten gelöscht.
 
 ## Ihre Einstellung ändern
 
-Über den Link **Cookie-Einstellungen** unten auf der Seite können Sie das Banner erneut öffnen und Ihre Auswahl ändern. Wenn Sie die Besuchsstatistiken deaktivieren, gilt die Änderung ab dem nächsten Seitenaufruf. Sie können Ihre Auswahl auch zurücksetzen, indem Sie in den Einstellungen Ihres Browsers die gespeicherten Daten dieser Website löschen.
+Über den Link **Cookie-Einstellungen** unten auf der Seite können Sie das Banner erneut öffnen und Ihre Auswahl ändern. Wenn Sie zu „Nur notwendige“ wechseln, werden die Cookies von Google Analytics gelöscht, und die Messung endet ab dem nächsten Seitenaufruf. Sie können Ihre Auswahl auch zurücksetzen, indem Sie in den Einstellungen Ihres Browsers die gespeicherten Daten dieser Website löschen.
 
 Informationen zur Verarbeitung Ihrer personenbezogenen Daten finden Sie im [Datenschutzhinweis (KVKK)](/de/datenschutzhinweis/) und in der [Datenschutzerklärung](/de/datenschutzerklaerung/). Bei Fragen: destek@aayazilim.com.

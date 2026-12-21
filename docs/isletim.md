@@ -35,7 +35,7 @@ Cloudflare Pages build hedefini `CF_PAGES_BRANCH` değişkeninden okur: `main` p
 
 - Workers & Pages → Worker → Settings → Build:
   - Build command: `npm run build`, Deploy command: `npx wrangler deploy`, production dalı: `main`
-  - Build değişkenleri: `NODE_VERSION=22`, `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_CF_ANALYTICS_TOKEN`
+  - Build değişkenleri: `NODE_VERSION=22`, `PUBLIC_TURNSTILE_SITE_KEY`
   - TEYİT'ler kapanmadan yalnızca bakmak için geçici olarak `BUILD_TARGET=preview` (gerçek yayından önce kaldırın)
 - Settings → Variables and Secrets (Secret): `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `IP_HMAC_SECRET`
 - `wrangler.toml`'daki `name`, paneldeki Worker adıyla aynı olmalı.
@@ -82,7 +82,7 @@ Mail gitmese de kayıt D1'de durur; bu sorguyla kaçan talepler bulunur. Functio
 ## Turnstile
 
 - Cloudflare > Turnstile'da `aayazilim.com` için bir site oluşturun, site ve gizli anahtarı ortam değişkenlerine girin.
-- Web Analytics beacon'ı yalnızca ziyaretçi çerez şeridinde "Kabul et" derse yüklenir (`src/scripts/cerez.ts`). Cloudflare panelinde Web Analytics'in otomatik enjeksiyonunu kapalı tutun.
+- Google Analytics (ölçüm kimliği `G-70W39HYR4R`, `src/lib/ortam.ts`) yalnızca ziyaretçi çerez şeridinde "Kabul et" derse ve yalnız aayazilim.com'da yüklenir (`src/scripts/cerez.ts`); reklam ve kişiselleştirme sinyalleri kapalı, "Sadece zorunlu olanlar"a geçilince `_ga` çerezleri silinir. Cloudflare panelinde Web Analytics'in otomatik enjeksiyonunu kapalı tutun.
 - Preview build'de anahtar yoksa Cloudflare'in her zaman geçen test anahtarı kullanılır. Production build'de anahtar yoksa sayfaya TEYİT yazılır ve build durur.
 
 ## Alan adı

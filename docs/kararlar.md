@@ -130,3 +130,10 @@ Sekizinci hizmet olarak eklendi (`meta-reklam-yonetimi`, sıra 3, e-ticaretin ar
 - Yapılandırılmış veri: Article (yazar ve yayıncı A&A Yazılım) + sayfada görünen SSS için FAQPage. Hizmet sayfalarında (TR) "Rehberden ilgili yazılar"; `llms.txt`'de Rehber bölümü.
 - Tablolar dar ekranda yatay kayan, klavyeyle odaklanabilen bir alana sarılır (RehberYazi.astro betiği; Astro 7'nin Markdown işleyicisi rehype eklentisi için ek paket istediğinden betikle).
 - Yeni yazı: `src/content/rehber/<adres>.md`; yayından sonra `node scripts/indexnow.mjs rehber/<adres>/` (başında / olmadan; Git Bash / ile başlayanı Windows yoluna çevirir) ve Search Console'da "dizine eklenmesini iste".
+
+### K31. Google Analytics, Bing ve Google İşletme Profili (21.12.2026)
+- Google Analytics: "A&A Yazılım" hesabı, "aayazilim.com" mülkü, ölçüm kimliği `G-70W39HYR4R` (Türkiye saati, TRY). İsteğe bağlı veri paylaşımları kapalı; Veri İşleme Şartları kabul edildi; veri saklama varsayılan 2 ay.
+- Sitede yalnız çerez şeridinde "Kabul et" ile ve yalnız aayazilim.com / www'da yüklenir (yerel testler istatistiğe karışmaz). Consent Mode: analytics granted, reklam sinyalleri denied; Google Signals ve reklam kişiselleştirme kapalı. "Sadece zorunlu olanlar"a geçince `_ga` çerezleri silinir. CSP'ye yalnız Google'ın GA4 için belgelediği alanlar eklendi. Kullanılmayan Cloudflare Web Analytics kodu ve metinleri kaldırıldı.
+- Çerez, gizlilik ve KVKK metinleri 5 dilde güncellendi: Google Analytics çerezleri (`_ga`, `_ga_70W39HYR4R`, 2 yıl), hukuki sebep açık rıza (KVKK m.5/1), aktarılan taraf Google Ireland Limited ve Google LLC. Hukukçu kontrolü bekliyor (özellikle yurt dışına aktarım).
+- Bing Webmaster Tools: site elle eklendi, DNS CNAME ile doğrulandı (Cloudflare'deki `d5008fe6…` CNAME kaydını silmeyin), site haritası gönderildi.
+- Google İşletme Profili: "A&A Yazılım", kategori Yazılım şirketi, hizmet bölgesi İstanbul, adres gösterilmez; doğrulama kullanıcıda (posta adresi + Google'ın seçtiği yöntem).

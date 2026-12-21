@@ -12,7 +12,7 @@ Cette page explique ce qui est enregistré dans votre navigateur lorsque vous co
 Ce site n’utilise aucun cookie publicitaire, marketing ou destiné à vous suivre d’un site à l’autre. Lors de votre première visite, vous choisissez l’une des deux options du bandeau en bas de page :
 
 - **Uniquement le nécessaire :** le site utilise seulement ce dont il a besoin pour fonctionner. Les statistiques de visite ne sont pas activées.
-- **Accepter :** en plus des éléments nécessaires, les statistiques de visite sans cookies (Cloudflare Web Analytics) sont activées.
+- **Accepter :** en plus des éléments nécessaires, des cookies Google Analytics sont utilisés pour les statistiques de visite.
 
 ## Éléments nécessaires
 
@@ -27,12 +27,15 @@ Ils sont indispensables au fonctionnement et à la sécurité du site et ne dép
 
 ## Éléments facultatifs (uniquement avec « Accepter »)
 
-| Nom | Finalité | Lieu de stockage |
-|---|---|---|
-| Cloudflare Web Analytics | Statistiques agrégées, comme la page consultée, le site référent, le type de navigateur et le pays. Cet outil ne vous identifie pas. | N’utilise ni cookie ni stockage local |
+| Nom | Finalité | Lieu de stockage | Durée |
+|---|---|---|---|
+| `_ga` | Google Analytics : distingue les visites provenant d’un même navigateur | Cookie (aayazilim.com) | 2 ans |
+| `_ga_70W39HYR4R` | Google Analytics : conserve l’état de la session | Cookie (aayazilim.com) | 2 ans |
+
+Google Analytics mesure des informations comme les pages consultées, la durée de la visite, le site référent, le type d’appareil et de navigateur ainsi que la localisation approximative (pays, ville). Les fonctions publicitaires et de personnalisation sont désactivées, et Google Analytics n’enregistre pas votre adresse IP. Les données sont traitées sur les serveurs de Google ; les données au niveau des événements sont supprimées au bout de 2 mois.
 
 ## Modifier votre préférence
 
-Le lien **Préférences de cookies**, en bas de page, vous permet de rouvrir le bandeau et de modifier votre choix. Si vous désactivez les statistiques de visite, la modification s’applique au prochain chargement de page. Vous pouvez aussi réinitialiser votre choix en supprimant les données enregistrées par ce site dans les paramètres de votre navigateur.
+Le lien **Préférences de cookies**, en bas de page, vous permet de rouvrir le bandeau et de modifier votre choix. Si vous passez à « Uniquement le nécessaire », les cookies Google Analytics sont supprimés et la mesure s’arrête à partir du prochain chargement de page. Vous pouvez aussi réinitialiser votre choix en supprimant les données enregistrées par ce site dans les paramètres de votre navigateur.
 
 Pour en savoir plus sur le traitement de vos données personnelles, consultez l’[avis de confidentialité (KVKK)](/fr/avis-de-confidentialite/) et la [politique de confidentialité](/fr/politique-de-confidentialite/). Pour toute question : destek@aayazilim.com.

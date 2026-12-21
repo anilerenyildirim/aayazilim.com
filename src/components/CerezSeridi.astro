@@ -4,9 +4,10 @@ import { ROTALAR, type Dil, type Metinler } from '../i18n';
 interface Props {
   dil: Dil;
   m: Metinler;
-  analitikToken?: string;
+  /** Google Analytics ölçüm kimliği (gizli değil); yalnız "Kabul et" ile ve canlı alan adında yüklenir. */
+  gaKimligi?: string;
 }
-const { dil, m, analitikToken } = Astro.props;
+const { dil, m, gaKimligi } = Astro.props;
 const c = m.genel.cerez;
 ---
 
@@ -14,7 +15,7 @@ const c = m.genel.cerez;
   id="cerez-seridi"
   class="cerez-seridi border-t border-cizgi bg-zemin"
   aria-label={c.etiket}
-  data-analitik={analitikToken || undefined}
+  data-ga={gaKimligi || undefined}
   hidden
 >
   <div class="kap flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-4">

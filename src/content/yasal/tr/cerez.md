@@ -12,7 +12,7 @@ Bu sayfa, aayazilim.com'u ziyaret ettiğinizde tarayıcınızda neyin saklandı�
 Bu site reklam, pazarlama veya sizi siteler arasında takip eden çerez kullanmaz. Siteye ilk girişinizde alttaki şeritten iki seçenekten birini seçersiniz:
 
 - **Sadece zorunlu olanlar:** Site yalnızca çalışması için gerekenleri kullanır. Ziyaret istatistikleri açılmaz.
-- **Kabul et:** Zorunlu olanlara ek olarak, çerez kullanmayan ziyaret istatistikleri (Cloudflare Web Analytics) açılır.
+- **Kabul et:** Zorunlu olanlara ek olarak, ziyaret istatistikleri için Google Analytics çerezleri kullanılır.
 
 ## Zorunlu olanlar
 
@@ -27,12 +27,15 @@ Bunlar sitenin çalışması ve güvenliği için gereklidir, onayınıza bağl�
 
 ## İsteğe bağlı olanlar (yalnızca "Kabul et" ile)
 
-| Ad | Ne işe yarar | Nerede saklanır |
-|---|---|---|
-| Cloudflare Web Analytics | Ziyaret edilen sayfa, yönlendiren site, tarayıcı türü ve ülke gibi toplu istatistikler. Sizi tanımlamaz. | Çerez veya yerel depo kullanmaz |
+| Ad | Ne işe yarar | Nerede saklanır | Süre |
+|---|---|---|---|
+| `_ga` | Google Analytics: aynı tarayıcıdan gelen ziyaretleri birbirinden ayırt eder | Çerez (aayazilim.com) | 2 yıl |
+| `_ga_70W39HYR4R` | Google Analytics: oturum bilgisini tutar | Çerez (aayazilim.com) | 2 yıl |
+
+Google Analytics; ziyaret edilen sayfalar, ziyaret süresi, yönlendiren site, cihaz ve tarayıcı türü ve yaklaşık konum (ülke, şehir) gibi bilgileri ölçer. Reklam ve kişiselleştirme özellikleri kapalıdır; Google Analytics IP adresinizi kaydetmez. Veriler Google'ın sunucularında işlenir; olay düzeyindeki veriler 2 ay sonra silinir.
 
 ## Tercihinizi değiştirme
 
-Sayfanın altındaki **Çerez tercihleri** bağlantısıyla şeridi yeniden açıp seçiminizi değiştirebilirsiniz. Ziyaret istatistiklerini kapattığınızda değişiklik bir sonraki sayfa yüklemesinde geçerli olur. Tarayıcınızın ayarlarından bu sitenin depolanan verilerini silerek de seçiminizi sıfırlayabilirsiniz.
+Sayfanın altındaki **Çerez tercihleri** bağlantısıyla şeridi yeniden açıp seçiminizi değiştirebilirsiniz. "Sadece zorunlu olanlar"a geçtiğinizde Google Analytics çerezleri silinir ve ölçüm bir sonraki sayfa yüklemesinden itibaren durur. Tarayıcınızın ayarlarından bu sitenin depolanan verilerini silerek de seçiminizi sıfırlayabilirsiniz.
 
 Kişisel verilerinizin işlenmesine ilişkin bilgi için [KVKK aydınlatma metnini](/kvkk-aydinlatma-metni/) ve [gizlilik politikasını](/gizlilik-politikasi/) okuyabilirsiniz. Sorularınız için: destek@aayazilim.com.

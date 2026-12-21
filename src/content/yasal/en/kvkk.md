@@ -17,15 +17,15 @@ Under Turkish Personal Data Protection Law No. 6698 ("KVKK"), the data controlle
 
 **Technical data processed for security:** when you submit the form, your IP address is irreversibly transformed with a secret key (HMAC) to apply a short-term submission limit. Your raw IP address is not stored. For bot protection, Cloudflare Turnstile processes technical signals from your browser and connection.
 
-**Site usage data:** only if you choose "Accept" in the cookie strip, Cloudflare Web Analytics records aggregate visit statistics (such as page visited, referring site, browser type and country) without cookies and without identifying you.
+**Site usage data:** only if you choose "Accept" in the cookie strip, usage data such as pages visited, visit duration, referring site, device and browser type, and approximate location is processed with Google Analytics using cookies and online identifiers. Google Analytics does not store your IP address.
 
-The site does not use advertising or tracking cookies. See the [cookie policy](/en/cookie-policy/) for details.
+The site does not use advertising cookies. See the [cookie policy](/en/cookie-policy/) for details.
 
 ## Purposes and legal grounds
 
 - Responding to your quote or contact request and carrying out the related discussion: KVKK Art. 5/2-c (directly related to entering into or performing a contract) and Art. 5/2-f (legitimate interest).
 - Preventing abuse of the form and automated submissions, and keeping the site secure: KVKK Art. 5/2-f (legitimate interest).
-- Understanding aggregate site usage and improving the site: KVKK Art. 5/2-f (legitimate interest).
+- Measuring and improving how the site is used (Google Analytics): your explicit consent given in the cookie strip (KVKK Art. 5/1). You can withdraw your consent at any time from the same strip.
 
 Your data is not used for marketing.
 
@@ -33,8 +33,9 @@ Your data is not used for marketing.
 
 Your data is processed through the following service providers:
 
-- **Cloudflare, Inc.** (USA): site hosting, storage of form submissions (Cloudflare D1), bot protection (Turnstile) and cookieless visit statistics (Web Analytics).
+- **Cloudflare, Inc.** (USA): site hosting, storage of form submissions (Cloudflare D1) and bot protection (Turnstile).
 - **Resend** (USA): delivering the notification email to A&A Yazılım when the form is submitted.
+- **Google Ireland Limited** and **Google LLC** (Ireland, USA): visit statistics (Google Analytics), only if you choose "Accept".
 
 As these providers' servers may be located abroad, your data is transferred outside Turkey.
 
@@ -42,7 +43,7 @@ Your data is not shared with third parties, except at the request of authorised 
 
 ## How long we keep it
 
-Form submissions are kept for as long as needed to respond to your request and, where applicable, to carry out any resulting business relationship, and are then deleted. Transformed IP values kept for the submission limit are deleted with the first form submission after the 10-minute limit period has ended.
+Form submissions are kept for as long as needed to respond to your request and, where applicable, to carry out any resulting business relationship, and are then deleted. Transformed IP values kept for the submission limit are deleted with the first form submission after the 10-minute limit period has ended. Event-level data in Google Analytics is deleted after 2 months.
 
 ## Your rights
 

@@ -9,7 +9,7 @@ Esta política explica cómo se tratan sus datos cuando visita el sitio web aaya
 
 ## Cookies
 
-Este sitio no utiliza cookies publicitarias ni de seguimiento. En su primera visita, usted elige «Solo lo necesario» o «Aceptar» en la barra de la parte inferior; su elección se guarda en su navegador. Las estadísticas de visitas (Cloudflare Web Analytics, que no usa cookies) solo funcionan si elige «Aceptar». Para más información, puede leer la [política de cookies](/es/politica-de-cookies/).
+Este sitio no utiliza cookies publicitarias. En su primera visita, usted elige «Solo lo necesario» o «Aceptar» en la barra de la parte inferior; su elección se guarda en su navegador. Las estadísticas de visitas (Google Analytics) solo funcionan si elige «Aceptar». Para más información, puede leer la [política de cookies](/es/politica-de-cookies/).
 
 ## Formulario de contacto
 
@@ -21,7 +21,7 @@ Para proteger el formulario frente a los envíos automatizados, se utiliza Cloud
 
 ## Estadísticas de visitas
 
-Si elige «Aceptar», Cloudflare Web Analytics mide información agregada, como la página visitada, el sitio de procedencia, el tipo de navegador y el país, sin determinar su identidad y sin usar cookies.
+Si elige «Aceptar», Google Analytics mide, mediante cookies, información como las páginas visitadas, la duración de la visita, el sitio de procedencia, el tipo de dispositivo y de navegador y la ubicación aproximada. Las funciones de publicidad y personalización están desactivadas, y Google Analytics no guarda su dirección IP. Los datos los tratan Google Ireland Limited y Google LLC en servidores situados fuera de Turquía; los datos a nivel de evento se eliminan a los 2 meses. Si elige «Solo lo necesario», Google Analytics no se carga.
 
 ## Plazo de conservación
 

@@ -17,6 +17,7 @@ import {
   type Dil,
 } from '../i18n';
 import { kurumSemasi, kirintiSemasi, jsonGuvenli, type Kirinti } from '../lib/jsonld';
+import { GA_OLCUM_KIMLIGI } from '../lib/ortam';
 
 interface Props {
   dil: Dil;
@@ -61,7 +62,7 @@ const sema = {
   '@context': 'https://schema.org',
   '@graph': [...kurumSemasi(f, kurumEk), ...(kirintilar ? [kirintiSemasi(kirintilar)] : []), ...ekSema],
 };
-const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+
 ---
 
 <!doctype html>
@@ -125,7 +126,7 @@ const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
       <slot />
     </main>
     <Footer dil={dil} m={m} />
-    <CerezSeridi dil={dil} m={m} analitikToken={analitik} />
+    <CerezSeridi dil={dil} m={m} gaKimligi={GA_OLCUM_KIMLIGI} />
     <script>
       import { genelBaglat } from '../scripts/genel';
       genelBaglat();

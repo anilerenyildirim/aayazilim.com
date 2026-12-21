@@ -12,7 +12,7 @@ This page explains what is stored in your browser when you visit aayazilim.com a
 This site does not use advertising, marketing or cross-site tracking cookies. On your first visit you choose one of two options in the strip at the bottom:
 
 - **Necessary only:** The site uses only what it needs to work. Visit statistics stay off.
-- **Accept:** In addition to the necessary items, cookieless visit statistics (Cloudflare Web Analytics) are enabled.
+- **Accept:** In addition to the necessary items, Google Analytics cookies are used for visit statistics.
 
 ## Necessary
 
@@ -27,12 +27,15 @@ These are needed for the site to work and stay secure, and do not depend on your
 
 ## Optional (only with "Accept")
 
-| Name | Purpose | Where it is stored |
-|---|---|---|
-| Cloudflare Web Analytics | Aggregate statistics such as page visited, referring site, browser type and country. It does not identify you. | Uses no cookies or local storage |
+| Name | Purpose | Where it is stored | Duration |
+|---|---|---|---|
+| `_ga` | Google Analytics: tells visits from the same browser apart | Cookie (aayazilim.com) | 2 years |
+| `_ga_70W39HYR4R` | Google Analytics: keeps session state | Cookie (aayazilim.com) | 2 years |
+
+Google Analytics measures information such as pages visited, visit duration, referring site, device and browser type, and approximate location (country, city). Advertising and personalisation features are turned off, and Google Analytics does not store your IP address. The data is processed on Google's servers, and event-level data is deleted after 2 months.
 
 ## Changing your preference
 
-Use the **Cookie preferences** link at the bottom of the page to reopen the strip and change your choice. If you turn visit statistics off, the change applies from the next page load. You can also reset your choice by clearing this site's stored data in your browser settings.
+Use the **Cookie preferences** link at the bottom of the page to reopen the strip and change your choice. If you switch to "Necessary only", the Google Analytics cookies are deleted and measurement stops from the next page load. You can also reset your choice by clearing this site's stored data in your browser settings.
 
 For information on how your personal data is processed, see the [privacy notice](/en/privacy-notice/) and the [privacy policy](/en/privacy-policy/). Questions: destek@aayazilim.com.

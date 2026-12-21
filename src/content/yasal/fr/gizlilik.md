@@ -9,7 +9,7 @@ Cette politique explique comment vos données sont traitées lorsque vous consul
 
 ## Cookies
 
-Ce site n’utilise ni cookies publicitaires ni cookies de suivi. Lors de votre première visite, vous choisissez « Uniquement le nécessaire » ou « Accepter » dans le bandeau en bas de page ; votre choix est enregistré dans votre navigateur. Les statistiques de visite (Cloudflare Web Analytics, qui n’utilise pas de cookies) ne fonctionnent que si vous choisissez « Accepter ». Pour en savoir plus, consultez la [politique de cookies](/fr/politique-de-cookies/).
+Ce site n’utilise pas de cookies publicitaires. Lors de votre première visite, vous choisissez « Uniquement le nécessaire » ou « Accepter » dans le bandeau en bas de page ; votre choix est enregistré dans votre navigateur. Les statistiques de visite (Google Analytics) ne fonctionnent que si vous choisissez « Accepter ». Pour en savoir plus, consultez la [politique de cookies](/fr/politique-de-cookies/).
 
 ## Formulaire de contact
 
@@ -21,7 +21,7 @@ Cloudflare Turnstile est utilisé pour protéger le formulaire contre les envois
 
 ## Statistiques de visite
 
-Si vous choisissez « Accepter », Cloudflare Web Analytics mesure des informations agrégées, comme la page consultée, le site référent, le type de navigateur et le pays, sans vous identifier et sans utiliser de cookies.
+Si vous choisissez « Accepter », Google Analytics mesure, à l’aide de cookies, des informations comme les pages consultées, la durée de la visite, le site référent, le type d’appareil et de navigateur ainsi que la localisation approximative. Les fonctions publicitaires et de personnalisation sont désactivées, et Google Analytics n’enregistre pas votre adresse IP. Les données sont traitées par Google Ireland Limited et Google LLC sur des serveurs situés hors de Turquie ; les données au niveau des événements sont supprimées au bout de 2 mois. Si vous choisissez « Uniquement le nécessaire », Google Analytics n’est pas chargé.
 
 ## Durée de conservation
 

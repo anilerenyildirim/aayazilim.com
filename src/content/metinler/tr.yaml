@@ -29,7 +29,7 @@ genel:
     interaktif: "İnteraktif tanıtım"
   cerez:
     etiket: "Çerez tercihi"
-    metin: "Bu site, çalışması için gereken zorunlu teknik verileri kullanır. Kabul ederseniz çerez kullanmayan ziyaret istatistikleri de açılır."
+    metin: "Bu site, çalışması için gereken zorunlu teknik verileri kullanır. Kabul ederseniz ziyaret istatistikleri için Google Analytics çerezleri de kullanılır."
     politika: "Çerez politikası"
     kvkk: "KVKK aydınlatma metni"
     zorunlu: "Sadece zorunlu olanlar"

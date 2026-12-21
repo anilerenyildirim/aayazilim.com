@@ -29,7 +29,7 @@ genel:
     interaktif: "Interactive presentation"
   cerez:
     etiket: "Cookie preference"
-    metin: "This site uses technical data it needs to work. If you accept, cookieless visit statistics are also enabled."
+    metin: "This site uses technical data it needs to work. If you accept, Google Analytics cookies are also used for visit statistics."
     politika: "Cookie policy"
     kvkk: "Privacy notice"
     zorunlu: "Necessary only"

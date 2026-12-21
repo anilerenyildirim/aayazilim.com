@@ -9,7 +9,7 @@ Bu politika, aayazilim.com adresindeki web sitesini ziyaret ettiğinizde ve ilet
 
 ## Çerezler
 
-Bu site reklam veya takip çerezi kullanmaz. Siteye ilk girişinizde alttaki şeritten "Sadece zorunlu olanlar" ya da "Kabul et" seçeneğini seçersiniz; seçiminiz tarayıcınızda saklanır. Ziyaret istatistikleri (çerez kullanmayan Cloudflare Web Analytics) yalnızca "Kabul et" seçildiğinde çalışır. Ayrıntılar için [çerez politikasını](/cerez-politikasi/) okuyabilirsiniz.
+Bu site reklam çerezi kullanmaz. Siteye ilk girişinizde alttaki şeritten "Sadece zorunlu olanlar" ya da "Kabul et" seçeneğini seçersiniz; seçiminiz tarayıcınızda saklanır. Ziyaret istatistikleri (Google Analytics) yalnızca "Kabul et" seçildiğinde çalışır. Ayrıntılar için [çerez politikasını](/cerez-politikasi/) okuyabilirsiniz.
 
 ## İletişim formu
 
@@ -21,7 +21,7 @@ Formun otomatik gönderimlere karşı korunması için Cloudflare Turnstile kull
 
 ## Ziyaret istatistikleri
 
-"Kabul et" seçildiğinde Cloudflare Web Analytics; ziyaret edilen sayfa, yönlendiren site, tarayıcı türü ve ülke gibi toplu bilgileri, sizi tanımlamadan ve çerez kullanmadan ölçer.
+"Kabul et" seçildiğinde Google Analytics; ziyaret edilen sayfalar, ziyaret süresi, yönlendiren site, cihaz ve tarayıcı türü ve yaklaşık konum gibi bilgileri çerezlerle ölçer. Reklam ve kişiselleştirme özellikleri kapalıdır ve Google Analytics IP adresinizi kaydetmez. Veriler Google Ireland Limited ve Google LLC tarafından yurt dışındaki sunucularda işlenir; olay düzeyindeki veriler 2 ay sonra silinir. "Sadece zorunlu olanlar"ı seçerseniz Google Analytics yüklenmez.
 
 ## Saklama süresi
 

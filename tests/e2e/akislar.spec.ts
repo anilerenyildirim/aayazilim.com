@@ -133,7 +133,7 @@ test.describe('çerez şeridi', () => {
     await expect(serit).toBeHidden();
     await page.goto('/projeler/');
     await expect(page.getByRole('region', { name: 'Çerez tercihi' })).toBeHidden();
-    expect(await page.locator('script[src*="cloudflareinsights"]').count()).toBe(0);
+    expect(await page.locator('script[src*="googletagmanager"]').count()).toBe(0);
   });
 
   test('çerez: "Kabul et" seçimi saklanır, footer bağlantısı şeridi yeniden açar', async ({ page }) => {
@@ -143,6 +143,15 @@ test.describe('çerez şeridi', () => {
     expect(kayit).toBe('kabul');
     await page.getByRole('button', { name: 'Çerez tercihleri' }).click();
     await expect(page.getByRole('region', { name: 'Çerez tercihi' })).toBeVisible();
+  });
+
+  test('çerez: Google Analytics yalnız canlı alan adında yüklenir, yerel testler istatistiğe karışmaz', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#cerez-seridi')).toHaveAttribute('data-ga', /^G-[A-Z0-9]+$/);
+    await page.getByRole('button', { name: 'Kabul et' }).click();
+    await page.goto('/hizmetler/');
+    expect(await page.locator('script[src*="googletagmanager"]').count()).toBe(0);
+    expect(await page.evaluate(() => typeof (window as { gtag?: unknown }).gtag)).toBe('undefined');
   });
 });
 
