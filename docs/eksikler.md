@@ -36,6 +36,6 @@ Leo mekânları onlinemenu-qr sayfasında logolarıyla gösteriliyor. Ana sayfad
 
 ## Teknik
 
-- `wrangler.toml` → D1 `database_id`
+- ~~`wrangler.toml` → D1 `database_id`~~ (tamam: 21.12.2026, EEUR, tablolar kuruldu)
 - Cloudflare Pages ortam değişkenleri: `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_CF_ANALYTICS_TOKEN`, `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `IP_HMAC_SECRET`
 - Resend'de `send.aayazilim.com` alan adı doğrulaması
