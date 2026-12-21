@@ -101,18 +101,51 @@ export function hizmetSemasi(h: HizmetVerisi, yol: string, dil: Dil) {
         itemListElement: h.kapsam.map((k) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: k } })),
       },
     },
-    {
-      '@type': 'FAQPage',
-      '@id': `${url}#sss`,
-      url,
-      inLanguage: SEMA_DIL[dil],
-      mainEntity: h.sss.map((s) => ({
-        '@type': 'Question',
-        name: s.soru,
-        acceptedAnswer: { '@type': 'Answer', text: s.cevap },
-      })),
-    },
+    sssSemasi(url, dil, h.sss),
   ];
+}
+
+/** Sayfada görünen sık sorulan sorular. */
+export function sssSemasi(url: string, dil: Dil, sss: { soru: string; cevap: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#sss`,
+    url,
+    inLanguage: SEMA_DIL[dil],
+    mainEntity: sss.map((s) => ({
+      '@type': 'Question',
+      name: s.soru,
+      acceptedAnswer: { '@type': 'Answer', text: s.cevap },
+    })),
+  };
+}
+
+type MakaleVerisi = {
+  baslik: string;
+  aciklama: string;
+  yayin: string;
+  guncelleme?: string;
+  hizmetler: string[];
+};
+
+/** Rehber yazısı: yazar ve yayıncı A&A Yazılım. */
+export function makaleSemasi(m: MakaleVerisi, yol: string, dil: Dil) {
+  const url = `${SITE}${yol}`;
+  return {
+    '@type': 'Article',
+    '@id': `${url}#makale`,
+    headline: m.baslik,
+    description: m.aciklama,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: SEMA_DIL[dil],
+    datePublished: m.yayin,
+    dateModified: m.guncelleme ?? m.yayin,
+    author: { '@id': `${SITE}/#organization` },
+    publisher: { '@id': `${SITE}/#organization` },
+    image: `${SITE}/og-image.png`,
+    about: m.hizmetler.map((h) => ({ '@type': 'Thing', name: h })),
+  };
 }
 
 type ProjeVerisi = {

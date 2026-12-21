@@ -16,6 +16,7 @@ import {
 } from '../i18n';
 import { projeleriAl } from '../lib/projeler';
 import { hizmetSemasi } from '../lib/jsonld';
+import { REHBER, rehberYolu, rehberleriAl } from '../lib/rehber';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -27,6 +28,9 @@ const m = await metinler(dil);
 const d = m.hizmetlerSayfasi.detay;
 const ilgili = (await projeleriAl()).filter((p) => p.hizmetler.includes(h.yol.tr)).slice(0, 3);
 const digerleri = (await hizmetleriAl()).filter((x) => x.yol.tr !== h.yol.tr);
+// Yazılım Rehberi yalnız Türkçe: ilgili yazılar yalnız Türkçe hizmet sayfasında.
+const rehberYazilari =
+  dil === 'tr' ? (await rehberleriAl()).filter((y) => y.data.hizmetler.includes(h.yol.tr)).slice(0, 4) : [];
 const yol = hizmetYolu(h, dil);
 const kirintilar = [
   { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa[dil] },
@@ -149,6 +153,22 @@ const kirintilar = [
 
   <section class="pb-20 lg:pb-28">
     <div class="kap">
+      {
+        rehberYazilari.length > 0 && (
+          <div class="mb-12">
+            <h2 class="bas-3">{REHBER.ilgiliYazilar}</h2>
+            <ul class="mt-4">
+              {rehberYazilari.map((y) => (
+                <li>
+                  <a href={rehberYolu(y.id)} class="baglanti inline-flex min-h-11 items-center py-1">
+                    {y.data.baslik}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
       <h2 class="bas-3">{d.digerHizmetler}</h2>
       <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
         {

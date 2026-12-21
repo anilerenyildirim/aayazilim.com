@@ -1,0 +1,59 @@
+---
+import Temel from '../layouts/Temel.astro';
+import Kirinti from '../components/Kirinti.astro';
+import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import { ROTALAR, metinler } from '../i18n';
+import { REHBER, REHBER_YOLU, isoTarih, rehberAlternatifleri, rehberYolu, rehberleriAl, tarihTr } from '../lib/rehber';
+
+const m = await metinler('tr');
+const yazilar = await rehberleriAl();
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa.tr },
+  { ad: REHBER.baslik, yol: REHBER_YOLU },
+];
+---
+
+<Temel
+  dil="tr"
+  baslik={REHBER.seoBaslik}
+  aciklama={REHBER.seoAciklama}
+  alternatifler={rehberAlternatifleri(REHBER_YOLU)}
+  kirintilar={kirintilar}
+  yalnizTr
+>
+  <section class="pt-6 pb-14 lg:pb-20" aria-labelledby="sayfa-baslik">
+    <div class="kap">
+      <Kirinti kirintilar={kirintilar} etiket={m.genel.anaSayfa} />
+      <h1 id="sayfa-baslik" class="bas-dev mt-8 max-w-[16em] lg:mt-12">{REHBER.baslik}</h1>
+      <p class="giris mt-6">{REHBER.giris}</p>
+    </div>
+  </section>
+
+  <section class="bolum border-t border-cizgi" aria-label={REHBER.baslik}>
+    <div class="kap">
+      <ul class="grid gap-x-10 md:grid-cols-2">
+        {
+          yazilar.map((y) => (
+            <li class="border-b border-cizgi py-8 first:pt-0 md:[&:nth-child(2)]:pt-0">
+              <article>
+                <h2 class="bas-3">
+                  <a href={rehberYolu(y.id)} class="hover:underline hover:underline-offset-4">
+                    {y.data.baslik}
+                  </a>
+                </h2>
+                <p class="mt-3 olcu">{y.data.aciklama}</p>
+                <p class="ikincil mt-3 text-[0.9375rem]">
+                  <time datetime={isoTarih(y.data.guncelleme ?? y.data.yayin)}>
+                    {tarihTr(y.data.guncelleme ?? y.data.yayin)}
+                  </time>
+                </p>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <TeklifCagrisi dil="tr" m={m} baslik={REHBER.cagriBaslik} aciklama={REHBER.cagriAciklama} />
+</Temel>

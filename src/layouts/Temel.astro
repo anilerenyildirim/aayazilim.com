@@ -29,6 +29,8 @@ interface Props {
   tamBaslik?: boolean;
   noindex?: boolean;
   ogGorsel?: string;
+  /** Sayfa yalnız Türkçe (Yazılım Rehberi): hreflang yalnız tr, diğer dil sürümü yok. */
+  yalnizTr?: boolean;
 }
 
 const {
@@ -41,7 +43,9 @@ const {
   tamBaslik = false,
   noindex = false,
   ogGorsel = '/og-image.png',
+  yalnizTr = false,
 } = Astro.props;
+const hreflangDilleri = yalnizTr ? (['tr'] as Dil[]) : DILLER;
 
 const m = await metinler(dil);
 const f = await firma();
@@ -75,7 +79,7 @@ const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     {
       alternatifler && (
         <>
-          {DILLER.map((d) => (
+          {hreflangDilleri.map((d) => (
             <link rel="alternate" hreflang={HTML_DIL[d]} href={`${SITE}${alternatifler[d]}`} />
           ))}
           <link rel="alternate" hreflang="x-default" href={`${SITE}${alternatifler.tr}`} />
@@ -103,7 +107,7 @@ const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A&A Yazılım" />
     <meta property="og:locale" content={OG_YEREL[dil]} />
-    {DILLER.filter((d) => d !== dil).map((d) => <meta property="og:locale:alternate" content={OG_YEREL[d]} />)}
+    {hreflangDilleri.filter((d) => d !== dil).map((d) => <meta property="og:locale:alternate" content={OG_YEREL[d]} />)}
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={jsonGuvenli(sema)} />

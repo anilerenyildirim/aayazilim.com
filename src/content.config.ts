@@ -88,6 +88,25 @@ const projeler = defineCollection({
     }),
 });
 
+/**
+ * Yazılım Rehberi yazıları (yalnız Türkçe). Yapay zekâ özetlerinde ve aramada alıntılanabilsin diye
+ * her yazı başlıktaki soruyu ilk paragrafta (ozet) doğrudan cevaplar; uydurma rakam ve kaynaksız iddia yok.
+ */
+const rehber = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/rehber' }),
+  schema: z.object({
+    baslik: z.string().min(10).max(90),
+    /** Arama sonucu açıklaması. */
+    aciklama: z.string().min(50).max(160),
+    /** Başlıktaki soruya 2-3 cümlelik doğrudan cevap; yazının başında görünür. */
+    ozet: z.string().min(80).max(600),
+    yayin: z.coerce.date(),
+    guncelleme: z.coerce.date().optional(),
+    hizmetler: z.array(z.enum(HIZMET_SLUGLARI)).min(1),
+    sss: z.array(z.object({ soru: z.string().min(5), cevap: z.string().min(20) })).max(6).default([]),
+  }),
+});
+
 const yasal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/yasal' }),
   schema: z.object({
@@ -204,4 +223,4 @@ const metinler = defineCollection({
   }),
 });
 
-export const collections = { hizmetler, projeler, yasal, firma, metinler };
+export const collections = { hizmetler, projeler, rehber, yasal, firma, metinler };

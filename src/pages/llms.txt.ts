@@ -6,14 +6,16 @@
 import type { APIRoute } from 'astro';
 import { ROTALAR, SITE, ce, firma, hizmetYolu, hizmetleriAl, metinler, projeYolu, teyitMi } from '../i18n';
 import { gecerliUrl, projeleriAl } from '../lib/projeler';
+import { rehberYolu, rehberleriAl } from '../lib/rehber';
 
 const tek = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 export const GET: APIRoute = async () => {
-  const [f, hizmetler, projeler, tr, en] = await Promise.all([
+  const [f, hizmetler, projeler, rehber, tr, en] = await Promise.all([
     firma(),
     hizmetleriAl(),
     projeleriAl(),
+    rehberleriAl(),
     metinler('tr'),
     metinler('en'),
   ]);
@@ -39,6 +41,12 @@ export const GET: APIRoute = async () => {
     satirlar.push(
       `- [${p.ad}](${SITE}${projeYolu(p.slug, 'tr')}): ${tek(ce(p.ozet, 'tr'))}${canli ? ` Canlı adres: ${canli}` : ''}`,
     );
+  }
+  satirlar.push('');
+
+  satirlar.push('## Yazılım Rehberi', '');
+  for (const y of rehber) {
+    satirlar.push(`- [${y.data.baslik}](${SITE}${rehberYolu(y.id)}): ${tek(y.data.ozet)}`);
   }
   satirlar.push('');
 

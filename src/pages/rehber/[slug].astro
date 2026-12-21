@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import RehberYazi from '../../sayfalar/RehberYazi.astro';
+import { rehberleriAl } from '../../lib/rehber';
+
+export const getStaticPaths = (async () => {
+  const yazilar = await rehberleriAl();
+  return yazilar.map((yazi) => ({ params: { slug: yazi.id }, props: { yazi } }));
+}) satisfies GetStaticPaths;
+
+const { yazi } = Astro.props;
+---
+
+<RehberYazi yazi={yazi} />

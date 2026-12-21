@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { ROTALAR, doldur, firma, type Dil, type Metinler } from '../i18n';
+import { REHBER, REHBER_YOLU } from '../lib/rehber';
 import { telBaglantisi, whatsappBaglantisi } from '../lib/iletisim';
 
 interface Props {
@@ -13,6 +14,8 @@ const wa = whatsappBaglantisi(f.whatsapp);
 const sayfalar = [
   { yol: ROTALAR.hizmetler[dil], ad: m.genel.menu.hizmetler },
   { yol: ROTALAR.projeler[dil], ad: m.genel.menu.projeler },
+  // Yazılım Rehberi yalnız Türkçe.
+  ...(dil === 'tr' ? [{ yol: REHBER_YOLU, ad: REHBER.menu }] : []),
   { yol: ROTALAR.hakkimizda[dil], ad: m.genel.menu.hakkimizda },
   { yol: ROTALAR.iletisim[dil], ad: m.genel.menu.iletisim },
 ];

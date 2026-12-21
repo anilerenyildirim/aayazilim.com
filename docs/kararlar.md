@@ -123,3 +123,10 @@ Sekizinci hizmet olarak eklendi (`meta-reklam-yonetimi`, sıra 3, e-ticaretin ar
 - IndexNow: anahtar `public/a455c2b22e0c022c340f510006a9cf94.txt` (gizli değil). Yayından sonra `npm run seo:indexnow` (ya da yalnız değişen adreslerle `node scripts/indexnow.mjs /yol/`) Bing, Yandex vb.'ye bildirir.
 - Site haritasına `lastmod` eklenmedi: her build'de tüm sayfalara aynı tarih yazmak yanlış olur, Google bu durumda tarihi yok sayar.
 - Bekleyen (kullanıcı kararı): Google Analytics (yeni hesap = hizmet şartları), Bing Webmaster Tools (hesap), Google İşletme Profili (hesap + doğrulama), Cloudflare Crawler Hints (ek şartlar).
+
+### K30. Yazılım Rehberi (21.12.2026)
+- `/rehber/`: işletmelerin yazılımla ilgili sorularını cevaplayan yazılar; yalnız Türkçe (hedef kitle ve yapay zekâ özetleri Türkçe aramalarda). Türkçe menüde ve altbilgide "Rehber"; diğer dillerde görünmez. Rehber sayfalarında hreflang yalnız `tr` (Temel: `yalnizTr`); dil menüsü diğer dillerde o dilin ana sayfasına gider.
+- Yazı kuralı: başlıktaki soru, sayfanın başındaki "Kısa cevap" kutusunda (frontmatter `ozet`) doğrudan cevaplanır; bölümler soru başlıklarıyla ilerler; uydurma rakam yok; yasal konular yalnız kesin yükümlülüklerle ve "danışmanlık değildir" notuyla.
+- Yapılandırılmış veri: Article (yazar ve yayıncı A&A Yazılım) + sayfada görünen SSS için FAQPage. Hizmet sayfalarında (TR) "Rehberden ilgili yazılar"; `llms.txt`'de Rehber bölümü.
+- Tablolar dar ekranda yatay kayan, klavyeyle odaklanabilen bir alana sarılır (RehberYazi.astro betiği; Astro 7'nin Markdown işleyicisi rehype eklentisi için ek paket istediğinden betikle).
+- Yeni yazı: `src/content/rehber/<adres>.md`; yayından sonra `node scripts/indexnow.mjs /rehber/<adres>/` ve Search Console'da "dizine eklenmesini iste".

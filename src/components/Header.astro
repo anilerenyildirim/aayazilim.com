@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { DILLER, DIL_ADLARI, HTML_DIL, ROTALAR, type Dil, type Alternatifler, type Metinler } from '../i18n';
+import { REHBER, REHBER_YOLU } from '../lib/rehber';
 
 interface Props {
   dil: Dil;
@@ -12,6 +13,8 @@ const yol = Astro.url.pathname;
 const ogeler = [
   { yol: ROTALAR.hizmetler[dil], ad: m.genel.menu.hizmetler },
   { yol: ROTALAR.projeler[dil], ad: m.genel.menu.projeler },
+  // Yazılım Rehberi yalnız Türkçe.
+  ...(dil === 'tr' ? [{ yol: REHBER_YOLU, ad: REHBER.menu }] : []),
   { yol: ROTALAR.hakkimizda[dil], ad: m.genel.menu.hakkimizda },
   { yol: ROTALAR.iletisim[dil], ad: m.genel.menu.iletisim },
 ];
@@ -20,7 +23,7 @@ const aktifMi = (o: string) => (yol === o ? 'page' : yol.startsWith(o) ? 'true' 
 
 <header class="ust border-b border-cizgi bg-zemin">
   <span class="ust-ilerleme" aria-hidden="true"></span>
-  <div class="kap flex min-h-[4.75rem] flex-wrap items-center justify-between gap-x-3 lg:gap-x-8">
+  <div class="kap flex min-h-[4.75rem] flex-wrap items-center justify-between gap-x-3 lg:gap-x-5 xl:gap-x-8">
     <a href={ROTALAR.anasayfa[dil]} class="-ml-2 inline-flex p-2">
       <Logo class="h-auto w-[150px] sm:w-[176px]" />
     </a>
@@ -59,7 +62,7 @@ const aktifMi = (o: string) => (yol === o ? 'page' : yol.startsWith(o) ? 'true' 
               <a
                 href={o.yol}
                 aria-current={aktifMi(o.yol)}
-                class="menu-oge flex min-h-12 items-center border-b border-cizgi py-2 font-medium lg:min-h-11 lg:border-0 lg:px-3"
+                class="menu-oge flex min-h-12 items-center border-b border-cizgi py-2 font-medium lg:min-h-11 lg:border-0 lg:px-2 xl:px-3"
               >
                 {o.ad}
               </a>
@@ -70,7 +73,7 @@ const aktifMi = (o: string) => (yol === o ? 'page' : yol.startsWith(o) ? 'true' 
           alternatifler && (
             <li class="dil-oge">
               <details class="dil-menu" data-dil-menu>
-                <summary class="menu-oge flex min-h-12 cursor-pointer items-center gap-2 border-b border-cizgi py-2 font-medium lg:min-h-11 lg:border-0 lg:px-3">
+                <summary class="menu-oge flex min-h-12 cursor-pointer items-center gap-2 border-b border-cizgi py-2 font-medium lg:min-h-11 lg:border-0 lg:px-2 xl:px-3">
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20">
                     <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6" />
                     <path d="M2 10h16M10 2c2.5 2.6 2.5 13.4 0 16M10 2c-2.5 2.6-2.5 13.4 0 16" fill="none" stroke="currentColor" stroke-width="1.6" />

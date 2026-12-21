@@ -1,0 +1,247 @@
+---
+import { render } from 'astro:content';
+import Temel from '../layouts/Temel.astro';
+import Kirinti from '../components/Kirinti.astro';
+import TeklifCagrisi from '../components/TeklifCagrisi.astro';
+import { ROTALAR, hizmetYolu, hizmetleriAl, metinler } from '../i18n';
+import { makaleSemasi, sssSemasi } from '../lib/jsonld';
+import {
+  REHBER,
+  REHBER_YOLU,
+  isoTarih,
+  rehberAlternatifleri,
+  rehberYolu,
+  rehberleriAl,
+  tarihTr,
+  type RehberYazisi,
+} from '../lib/rehber';
+import { SITE } from '../i18n';
+
+interface Props {
+  yazi: RehberYazisi;
+}
+const { yazi } = Astro.props;
+const v = yazi.data;
+const { Content } = await render(yazi);
+const m = await metinler('tr');
+const yol = rehberYolu(yazi.id);
+const hizmetler = (await hizmetleriAl()).filter((h) => v.hizmetler.includes(h.yol.tr));
+const digerleri = (await rehberleriAl()).filter((y) => y.id !== yazi.id).slice(0, 4);
+const kirintilar = [
+  { ad: m.genel.anaSayfa, yol: ROTALAR.anasayfa.tr },
+  { ad: REHBER.baslik, yol: REHBER_YOLU },
+  { ad: v.baslik, yol },
+];
+const sema: Record<string, unknown>[] = [
+  makaleSemasi(
+    {
+      baslik: v.baslik,
+      aciklama: v.aciklama,
+      yayin: isoTarih(v.yayin),
+      guncelleme: v.guncelleme ? isoTarih(v.guncelleme) : undefined,
+      hizmetler: hizmetler.map((h) => h.ad.tr),
+    },
+    yol,
+    'tr',
+  ),
+  ...(v.sss.length ? [sssSemasi(`${SITE}${yol}`, 'tr', v.sss)] : []),
+];
+---
+
+<Temel
+  dil="tr"
+  baslik={v.baslik}
+  aciklama={v.aciklama}
+  alternatifler={rehberAlternatifleri(yol)}
+  kirintilar={kirintilar}
+  ekSema={sema}
+  yalnizTr
+>
+  <article>
+    <header class="pt-6 pb-10 lg:pb-14">
+      <div class="kap">
+        <Kirinti kirintilar={kirintilar} etiket={m.genel.anaSayfa} />
+        <h1 class="bas-1 mt-8 max-w-[22em] lg:mt-12">{v.baslik}</h1>
+        <p class="ikincil mt-5 text-[0.9375rem]">
+          {REHBER.yazar}{' · '}{REHBER.yayin}: <time datetime={isoTarih(v.yayin)}>{tarihTr(v.yayin)}</time>
+          {
+            v.guncelleme && (
+              <>
+                · {REHBER.guncelleme}: <time datetime={isoTarih(v.guncelleme)}>{tarihTr(v.guncelleme)}</time>
+              </>
+            )
+          }
+        </p>
+        <div class="kisa-cevap mt-8 max-w-[44rem] border-l-4 border-marka pl-5">
+          <p class="text-[0.9375rem] font-medium">{REHBER.kisaCevap}</p>
+          <p class="giris mt-2">{v.ozet}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="kap pb-16 lg:pb-20">
+      <div class="duz-metin max-w-[44rem]">
+        <Content />
+      </div>
+    </div>
+
+    {
+      v.sss.length > 0 && (
+        <section class="bolum border-t border-cizgi" aria-labelledby="sss-baslik">
+          <div class="kap grid gap-10 lg:grid-cols-12">
+            <h2 id="sss-baslik" class="bas-2 lg:col-span-4">
+              {REHBER.sss}
+            </h2>
+            <div class="lg:col-span-8">
+              {v.sss.map((s) => (
+                <details class="sss border-b border-cizgi first:border-t">
+                  <summary class="bas-3 flex min-h-14 cursor-pointer items-center justify-between gap-6 py-5">
+                    {s.soru}
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="ok shrink-0">
+                      <path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                  </summary>
+                  <p class="olcu pb-6">{s.cevap}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </article>
+
+  <section class="bolum border-t border-cizgi">
+    <div class="kap grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h2 class="bas-3">{REHBER.ilgiliHizmetler}</h2>
+        <ul class="mt-4">
+          {
+            hizmetler.map((h) => (
+              <li>
+                <a href={hizmetYolu(h, 'tr')} class="baglanti inline-flex min-h-11 items-center">
+                  {h.ad.tr}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {
+        digerleri.length > 0 && (
+          <div class="lg:col-span-7">
+            <h2 class="bas-3">{REHBER.digerYazilar}</h2>
+            <ul class="mt-4">
+              {digerleri.map((y) => (
+                <li>
+                  <a href={rehberYolu(y.id)} class="baglanti inline-flex min-h-11 items-center py-1">
+                    {y.data.baslik}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <TeklifCagrisi dil="tr" m={m} baslik={REHBER.cagriBaslik} aciklama={REHBER.cagriAciklama} />
+</Temel>
+
+<script>
+  // Tabloları yatay kaydırılabilir, klavyeyle odaklanabilen bir alana sarar (dar ekranda sütunlar ezilmesin).
+  for (const tablo of document.querySelectorAll<HTMLTableElement>('.duz-metin table')) {
+    if (tablo.parentElement?.classList.contains('tablo-kap')) continue;
+    const kap = document.createElement('div');
+    kap.className = 'tablo-kap';
+    kap.tabIndex = 0;
+    kap.setAttribute('role', 'region');
+    kap.setAttribute('aria-label', 'Tablo');
+    tablo.replaceWith(kap);
+    kap.append(tablo);
+  }
+</script>
+
+<style>
+  .duz-metin :global(h2) {
+    font-size: 1.625rem;
+    line-height: 1.25;
+    font-weight: 700;
+    margin-top: 3rem;
+  }
+  .duz-metin :global(h3) {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-top: 2rem;
+  }
+  .duz-metin :global(p),
+  .duz-metin :global(ul),
+  .duz-metin :global(ol),
+  .duz-metin :global(.tablo-kap) {
+    margin-top: 1rem;
+  }
+  /* Dar ekranda tablo ezilmez, alan yatay kayar. Sarmalayıcıyı aşağıdaki betik ekler;
+     betik çalışmazsa tablo eskisi gibi sayfaya sığar. */
+  .duz-metin :global(.tablo-kap) {
+    overflow-x: auto;
+  }
+  .duz-metin :global(.tablo-kap table) {
+    min-width: 34rem;
+  }
+  .duz-metin :global(> :first-child) {
+    margin-top: 0;
+  }
+  .duz-metin :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .duz-metin :global(ol) {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .duz-metin :global(li + li) {
+    margin-top: 0.5rem;
+  }
+  .duz-metin :global(strong) {
+    font-weight: 700;
+  }
+  .duz-metin :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .duz-metin :global(table) {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .duz-metin :global(.tablo-kap table) {
+    margin-top: 0;
+  }
+  .duz-metin :global(th),
+  .duz-metin :global(td) {
+    border: 1px solid var(--cizgi);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  .duz-metin :global(th) {
+    font-weight: 700;
+  }
+  .sss summary {
+    list-style: none;
+  }
+  .sss summary::-webkit-details-marker {
+    display: none;
+  }
+  .sss[open] .ok {
+    transform: rotate(180deg);
+  }
+  .sss summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>
