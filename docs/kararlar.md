@@ -112,3 +112,14 @@ Masaüstü ekran görüntüleri 16:10 çerçeveye kırpılmadan, üst/alt kenar 
 
 ### K27. Meta reklam yönetimi hizmeti (21.12.2026)
 Sekizinci hizmet olarak eklendi (`meta-reklam-yonetimi`, sıra 3, e-ticaretin arkasında). fabrikadann'ın Meta (Facebook ve Instagram) reklamlarını A&A Yazılım yönetiyor; proje sayfasına bu iş ve hizmet bağlantısı işlendi. Metinde sonuç rakamı ya da garanti yok; SSS'de garanti verilmediği açıkça yazıyor. Ana sayfa bandı, altbilgi tanıtımı, hakkımızda girişi ve hizmetler sayfası açıklaması beş dilde güncellendi.
+
+### K28. SEO hizmeti "SEO ve GEO" olarak genişletildi (21.12.2026)
+"SEO ve Google İşletme Profili" hizmeti, yapay zekâ aramaları için GEO'yu (generative engine optimization) kapsayacak şekilde "SEO ve GEO" oldu; Google İşletme Profili kapsamda kaldı. Ayrı bir GEO hizmeti açılmadı, çünkü SEO iki yerde görünürdü. Adresler değişti (`seo-ve-geo`, `seo-and-geo`, `seo-und-geo`, `seo-et-geo`, `seo-y-geo`); eski beş adres `public/_redirects` ile 301 yönlenir. Metin Google'ın yapay zekâ özellikleri rehberine dayanır (özel bir işaretleme ya da dosya gerekmez; yapılandırılmış veri sayfadaki görünür bilgiyle örtüşmeli). Ne sıralama ne de yapay zekâ önerisi garanti edilir. Kendi sitemiz yapay zekâ tarayıcılarına açık (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot 200 alıyor).
+
+### K29. SEO/GEO teknik temeli (21.12.2026)
+- Google Search Console: `aayazilim.com` alan adı mülkü, Cloudflare DNS'te TXT kaydıyla doğrulandı (kaydı silmeyin); site haritası (`/sitemap-index.xml`) gönderildi.
+- Yapılandırılmış veri yalnız sayfada görünen bilgilerden: kurumda tanıtım cümlesi, kurucular, hizmet kataloğu, "AA Yazılım" alternatif adı; hizmet sayfalarında kapsam ve sık sorulan sorular (FAQPage); proje sayfalarında CreativeWork; hakkımızda AboutPage.
+- `/llms.txt` içerikten build'de üretilir (Google gerektirmez; bazı yapay zekâ araçları okur).
+- IndexNow: anahtar `public/a455c2b22e0c022c340f510006a9cf94.txt` (gizli değil). Yayından sonra `npm run seo:indexnow` (ya da yalnız değişen adreslerle `node scripts/indexnow.mjs /yol/`) Bing, Yandex vb.'ye bildirir.
+- Site haritasına `lastmod` eklenmedi: her build'de tüm sayfalara aynı tarih yazmak yanlış olur, Google bu durumda tarihi yok sayar.
+- Bekleyen (kullanıcı kararı): Google Analytics (yeni hesap = hizmet şartları), Bing Webmaster Tools (hesap), Google İşletme Profili (hesap + doğrulama), Cloudflare Crawler Hints (ek şartlar).

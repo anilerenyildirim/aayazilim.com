@@ -71,6 +71,7 @@ anasayfa:
     - "Randevu sistemleri"
     - "Pazaryeri entegrasyonu"
     - "Meta reklamları"
+    - "SEO ve GEO"
     - "WhatsApp otomasyonu"
     - "QR menü"
     - "İnteraktif sunumlar"
@@ -109,7 +110,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Hizmetler"
-  seoAciklama: "Web tasarım, e-ticaret, Meta reklam yönetimi, özel yazılım, işletme yazılımları, dijital menü ve NFC, SEO ve interaktif proje tanıtımı hizmetlerimiz."
+  seoAciklama: "Web tasarım, e-ticaret, Meta reklam yönetimi, özel yazılım, işletme yazılımları, dijital menü ve NFC, SEO ve GEO, interaktif proje tanıtımı hizmetlerimiz."
   baslik: "Hizmetler"
   aciklama: "İşletmeler için yaptığımız işler. Her hizmetin kapsamını ve nasıl ilerlediğini kendi sayfasında bulabilirsiniz."
   detay:

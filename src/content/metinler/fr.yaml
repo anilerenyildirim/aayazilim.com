@@ -71,6 +71,7 @@ anasayfa:
     - "Prise de rendez-vous"
     - "Intégration aux places de marché"
     - "Publicités Meta"
+    - "SEO et GEO"
     - "Automatisation WhatsApp"
     - "Menus QR code"
     - "Présentations interactives"
@@ -109,7 +110,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Services"
-  seoAciklama: "Nos services : conception web, e-commerce, publicités Meta, logiciels sur mesure et métier, menu numérique et NFC, SEO et présentation interactive de projets."
+  seoAciklama: "Nos services : conception web, e-commerce, publicités Meta, logiciels sur mesure et métier, menu numérique et NFC, SEO et GEO, présentation interactive de projets."
   baslik: "Services"
   aciklama: "Ce que nous faisons pour les entreprises. Vous trouverez le périmètre et le déroulement de chaque service sur sa page dédiée."
   detay:

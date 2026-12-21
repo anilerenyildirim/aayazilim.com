@@ -26,7 +26,7 @@ const HIZMET_ADLARI: Record<string, string> = {
   'ozel-yazilim-gelistirme': 'Özel Yazılım Geliştirme',
   'isletme-yazilimlari': 'İşletme Yazılımları (SaaS)',
   'dijital-menu-ve-nfc': 'Dijital Menü ve NFC',
-  'seo-ve-google-isletme-profili': 'SEO ve Google İşletme Profili',
+  'seo-ve-geo': 'SEO ve GEO',
   'interaktif-proje-tanitimi': 'İnteraktif Proje Tanıtımı',
   diger: 'Diğer / emin değil',
 };

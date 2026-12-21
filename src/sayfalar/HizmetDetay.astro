@@ -41,7 +41,16 @@ const kirintilar = [
   aciklama={h.aciklama[dil]}
   alternatifler={hizmetAlternatifleri(h)}
   kirintilar={kirintilar}
-  ekSema={[hizmetSemasi(h.ad[dil], h.aciklama[dil], yol, dil)]}
+  ekSema={hizmetSemasi(
+    {
+      ad: h.ad[dil],
+      aciklama: h.aciklama[dil],
+      kapsam: h.kapsam[dil],
+      sss: h.sss.map((s) => ({ soru: s.soru[dil], cevap: s.cevap[dil] })),
+    },
+    yol,
+    dil,
+  )}
 >
   <section class="pt-6 pb-14 lg:pb-20" aria-labelledby="sayfa-baslik">
     <div class="kap">

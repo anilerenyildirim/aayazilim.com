@@ -71,6 +71,7 @@ anasayfa:
     - "Sistemas de citas"
     - "Integración con marketplaces"
     - "Publicidad en Meta"
+    - "SEO y GEO"
     - "Automatización de WhatsApp"
     - "Menús QR"
     - "Presentaciones interactivas"
@@ -109,7 +110,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Servicios"
-  seoAciklama: "Nuestros servicios: diseño web, comercio electrónico, publicidad en Meta, software a medida y de gestión, menú digital y NFC, SEO y presentación interactiva de proyectos."
+  seoAciklama: "Diseño web, comercio electrónico, publicidad en Meta, software a medida y de gestión, menú digital y NFC, SEO y GEO, y presentación interactiva de proyectos."
   baslik: "Servicios"
   aciklama: "Lo que hacemos para las empresas. En la página de cada servicio encontrará su alcance y cómo se desarrolla el trabajo."
   detay:

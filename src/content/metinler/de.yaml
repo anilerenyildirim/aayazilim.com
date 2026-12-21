@@ -71,6 +71,7 @@ anasayfa:
     - "Terminsysteme"
     - "Marktplatz-Integration"
     - "Meta-Ads"
+    - "SEO und GEO"
     - "WhatsApp-Automatisierung"
     - "QR-Speisekarten"
     - "Interaktive Präsentationen"
@@ -109,7 +110,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Leistungen"
-  seoAciklama: "Unsere Leistungen: Webdesign, E-Commerce, Meta-Ads, Individual- und Unternehmenssoftware, digitale Speisekarten und NFC, SEO sowie interaktive Projektpräsentationen."
+  seoAciklama: "Webdesign, E-Commerce, Meta-Ads, Individual- und Unternehmenssoftware, digitale Speisekarten und NFC, SEO und GEO sowie interaktive Projektpräsentationen."
   baslik: "Leistungen"
   aciklama: "Was wir für Unternehmen umsetzen. Umfang und Ablauf jeder Leistung finden Sie auf der jeweiligen Seite."
   detay:

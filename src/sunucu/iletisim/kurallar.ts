@@ -18,7 +18,7 @@ export const HIZMET_DEGERLERI = [
   'ozel-yazilim-gelistirme',
   'isletme-yazilimlari',
   'dijital-menu-ve-nfc',
-  'seo-ve-google-isletme-profili',
+  'seo-ve-geo',
   'interaktif-proje-tanitimi',
   'diger',
 ] as const;

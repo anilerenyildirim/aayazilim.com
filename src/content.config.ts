@@ -19,7 +19,7 @@ export const HIZMET_SLUGLARI = [
   'ozel-yazilim-gelistirme',
   'isletme-yazilimlari',
   'dijital-menu-ve-nfc',
-  'seo-ve-google-isletme-profili',
+  'seo-ve-geo',
   'interaktif-proje-tanitimi',
 ] as const;
 

@@ -8,6 +8,7 @@ import TeklifCagrisi from '../components/TeklifCagrisi.astro';
 import EkranGalerisi from '../components/EkranGalerisi.astro';
 import { ROTALAR, ce, hizmetYolu, hizmetleriAl, metinler, projeAlternatifleri, projeYolu, type Dil } from '../i18n';
 import { gecerliUrl, gorunenAdres, projeleriAl, type Proje } from '../lib/projeler';
+import { projeSemasi } from '../lib/jsonld';
 
 interface Props {
   dil: Dil;
@@ -34,6 +35,19 @@ const kirintilar = [
   aciklama={ce(p.ozet, dil)}
   alternatifler={projeAlternatifleri(p.slug)}
   kirintilar={kirintilar}
+  ekSema={[
+    projeSemasi(
+      {
+        ad: p.ad,
+        ozet: ce(p.ozet, dil),
+        sektor: ce(p.sektor, dil),
+        canliUrl: url,
+        hizmetler: hizmetler.map((h) => h.ad[dil]),
+      },
+      projeYolu(p.slug, dil),
+      dil,
+    ),
+  ]}
 >
   <section class="pt-6 pb-12 lg:pb-16" aria-labelledby="sayfa-baslik">
     <div class="kap">

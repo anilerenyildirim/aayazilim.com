@@ -71,6 +71,7 @@ anasayfa:
     - "Booking systems"
     - "Marketplace integration"
     - "Meta ads"
+    - "SEO and GEO"
     - "WhatsApp automation"
     - "QR menus"
     - "Interactive presentations"
@@ -109,7 +110,7 @@ anasayfa:
 
 hizmetlerSayfasi:
   seoBaslik: "Services"
-  seoAciklama: "Web design, e-commerce, Meta ads management, custom software, business software, digital menus and NFC, SEO and interactive project presentations."
+  seoAciklama: "Web design, e-commerce, Meta ads management, custom software, business software, digital menus and NFC, SEO and GEO, interactive project presentations."
   baslik: "Services"
   aciklama: "What we do for businesses. Each service page explains the scope and how the work proceeds."
   detay:

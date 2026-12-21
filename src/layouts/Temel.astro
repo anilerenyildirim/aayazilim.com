@@ -4,7 +4,18 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CerezSeridi from '../components/CerezSeridi.astro';
 import AcilisEkrani from '../components/AcilisEkrani.astro';
-import { DILLER, HTML_DIL, OG_YEREL, SITE, firma, metinler, type Alternatifler, type Dil } from '../i18n';
+import {
+  DILLER,
+  HTML_DIL,
+  OG_YEREL,
+  SITE,
+  firma,
+  hizmetYolu,
+  hizmetleriAl,
+  metinler,
+  type Alternatifler,
+  type Dil,
+} from '../i18n';
 import { kurumSemasi, kirintiSemasi, jsonGuvenli, type Kirinti } from '../lib/jsonld';
 
 interface Props {
@@ -36,9 +47,15 @@ const m = await metinler(dil);
 const f = await firma();
 const sayfaBasligi = tamBaslik ? baslik : `${baslik} | A&A Yazılım`;
 const kanonik = alternatifler ? `${SITE}${alternatifler[dil]}` : undefined;
+const kurumEk = {
+  dil,
+  aciklama: m.genel.footer.aciklama,
+  katalogAdi: m.hizmetlerSayfasi.baslik,
+  hizmetler: (await hizmetleriAl()).map((h) => ({ ad: h.ad[dil], yol: hizmetYolu(h, dil) })),
+};
 const sema = {
   '@context': 'https://schema.org',
-  '@graph': [...kurumSemasi(f), ...(kirintilar ? [kirintiSemasi(kirintilar)] : []), ...ekSema],
+  '@graph': [...kurumSemasi(f, kurumEk), ...(kirintilar ? [kirintiSemasi(kirintilar)] : []), ...ekSema],
 };
 const analitik = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---

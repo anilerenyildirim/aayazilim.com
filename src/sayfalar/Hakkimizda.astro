@@ -2,6 +2,7 @@
 import Temel from '../layouts/Temel.astro';
 import TeklifCagrisi from '../components/TeklifCagrisi.astro';
 import { ROTALAR, ce, firma, metinler, rota, teyitMi, type Dil } from '../i18n';
+import { hakkimizdaSemasi } from '../lib/jsonld';
 
 interface Props {
   dil: Dil;
@@ -16,7 +17,14 @@ const kirintilar = [
 ];
 ---
 
-<Temel dil={dil} baslik={h.seoBaslik} aciklama={h.seoAciklama} alternatifler={rota('hakkimizda')} kirintilar={kirintilar}>
+<Temel
+  dil={dil}
+  baslik={h.seoBaslik}
+  aciklama={h.seoAciklama}
+  alternatifler={rota('hakkimizda')}
+  kirintilar={kirintilar}
+  ekSema={[hakkimizdaSemasi(h.baslik, ROTALAR.hakkimizda[dil], dil)]}
+>
   <section class="pt-12 pb-16 sm:pt-16 lg:pt-24 lg:pb-24" aria-labelledby="sayfa-baslik">
     <div class="kap grid gap-10 lg:grid-cols-12">
       <h1 id="sayfa-baslik" class="bas-dev lg:col-span-5">{h.baslik}</h1>
